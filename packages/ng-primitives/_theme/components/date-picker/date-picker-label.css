@@ -1,0 +1,10 @@
+@layer components {
+  .mgnp-date-picker-label {
+    @apply font-semibold;
+  }
+
+  /* Variant */
+  .mgnp-date-picker-label-variant-default {
+    @apply text-default-foreground;
+  }
+}

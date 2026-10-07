@@ -1,0 +1,8 @@
+@layer components {
+  .mgnp-date-picker-grid {
+    @apply mgnp-base;
+    @apply table-auto w-full;
+  }
+
+  /* Variant */
+}

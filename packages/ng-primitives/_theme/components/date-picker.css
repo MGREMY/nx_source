@@ -1,52 +1,6 @@
-@import './date-picker/color.css';
-
-@layer components {
-  .mgnp-date-picker {
-    @apply inline-block w-full;
-    @apply rounded-lg shadow-sm;
-    @apply p-3;
-  }
-
-  .mgnp-date-picker-date-button {
-    all: unset;
-    @apply mgnp-focus;
-    @apply flex size-full items-center justify-center;
-    @apply rounded-md;
-  }
-
-  .mgnp-date-picker-grid {
-    @apply mgnp-base;
-    @apply table-auto w-full;
-  }
-
-  .mgnp-date-picker-header {
-    @apply flex items-center justify-between;
-    @apply h-9 mb-4;
-  }
-
-  .mgnp-date-picker-label {
-    @apply font-semibold;
-  }
-
-  .mgnp-date-picker-previous-month {
-    all: unset;
-    @apply mgnp-focus;
-    @apply bg-ui;
-    @apply flex items-center justify-center size-8;
-    @apply rounded-md border;
-  }
-
-  .mgnp-date-picker-next-month {
-    all: unset;
-    @apply mgnp-focus;
-    @apply bg-ui;
-    @apply flex items-center justify-center size-8;
-    @apply rounded-md border;
-  }
-
-  .mgnp-date-range-picker {
-    @apply inline-block w-full;
-    @apply rounded-lg shadow-sm;
-    @apply p-3;
-  }
-}
+@import './date-picker/date-picker-date-button.css';
+@import './date-picker/date-picker-grid.css';
+@import './date-picker/date-picker-header.css';
+@import './date-picker/date-picker-label.css';
+@import './date-picker/date-picker-privious-month.css';
+@import './date-picker/date-picker.css';

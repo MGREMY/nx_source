@@ -1,0 +1,8 @@
+@layer components {
+  .mgnp-date-picker-header {
+    @apply flex items-center justify-between;
+    @apply h-9 mb-4;
+  }
+
+  /* Variant */
+}

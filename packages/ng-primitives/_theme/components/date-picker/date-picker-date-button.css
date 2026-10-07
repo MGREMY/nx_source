@@ -1,13 +1,12 @@
 @layer components {
-  .mgnp-date-picker-variant-default,
-  .mgnp-date-range-picker-variant-default {
-    @apply bg-default;
+  .mgnp-date-picker-date-button {
+    all: unset;
+    @apply mgnp-focus;
+    @apply flex size-full items-center justify-center;
+    @apply rounded-md;
   }
 
-  .mgnp-date-picker-label-variant-default {
-    @apply text-default-foreground;
-  }
-
+  /* Variant */
   .mgnp-date-picker-date-button-variant-default {
     @apply text-default-foreground/75;
 
@@ -45,23 +44,6 @@
     @variant data-range-between {
       @apply rounded-none;
       @apply bg-muted/25;
-    }
-  }
-
-  .mgnp-date-picker-next-month-variant-default,
-  .mgnp-date-picker-previous-month-variant-default {
-    @apply border-border;
-
-    @variant data-hover {
-      @apply bg-muted/25;
-    }
-
-    @variant data-press {
-      @apply bg-muted/50;
-    }
-
-    @variant data-disabled {
-      @apply opacity-50;
     }
   }
 }
