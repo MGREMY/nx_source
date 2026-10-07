@@ -1,12 +1,1 @@
-@import './button/variant.css';
-@import './button/size.css';
-
-@layer components {
-  .mgnp-button {
-    @apply select-none mgnp-focus;
-    @apply inline-flex items-center justify-center;
-    @apply rounded-md;
-
-    @apply data-disabled:opacity-50;
-  }
-}
+@import './button/button.css';
