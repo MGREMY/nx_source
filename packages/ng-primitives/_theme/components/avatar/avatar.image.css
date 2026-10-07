@@ -1,0 +1,9 @@
+@layer components {
+  .mgnp-avatar-image {
+    @apply size-full;
+    @apply rounded-full;
+    @apply object-cover object-[center_bottom];
+  }
+
+  /* Variant */
+}
