@@ -1,0 +1,10 @@
+@layer components {
+  .mgnp-breadcrumb-list {
+    @apply flex flex-wrap items-center gap-2;
+    @apply list-none;
+    @apply m-0 p-0;
+    @apply text-sm;
+  }
+
+  /* Variant */
+}

@@ -1,0 +1,50 @@
+@layer components {
+  .mgnp-breadcrumb-link {
+    @apply mgnp-focus;
+    @apply inline-flex items-center gap-1;
+    @apply decoration-0;
+  }
+
+  /* Variant */
+  .mgnp-breadcrumb-link-variant-default {
+    @variant hover {
+      @apply text-default-foreground;
+    }
+  }
+
+  .mgnp-breadcrumb-link-variant-primary {
+    @variant hover {
+      @apply text-primary-foreground;
+    }
+  }
+
+  .mgnp-breadcrumb-link-variant-accent {
+    @variant hover {
+      @apply text-accent-foreground;
+    }
+  }
+
+  .mgnp-breadcrumb-link-variant-info {
+    @variant hover {
+      @apply text-info-foreground;
+    }
+  }
+
+  .mgnp-breadcrumb-link-variant-success {
+    @variant hover {
+      @apply text-success-foreground;
+    }
+  }
+
+  .mgnp-breadcrumb-link-variant-warning {
+    @variant hover {
+      @apply text-warning-foreground;
+    }
+  }
+
+  .mgnp-breadcrumb-link-variant-danger {
+    @variant hover {
+      @apply text-danger-foreground;
+    }
+  }
+}
