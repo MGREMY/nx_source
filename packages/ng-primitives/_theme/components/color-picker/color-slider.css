@@ -1,0 +1,10 @@
+@layer components {
+  .mgnp-color-slider {
+    @apply mgnp-base;
+    @apply relative;
+    @apply w-full h-4;
+    @apply touch-none select-none;
+  }
+
+  /* Variant */
+}

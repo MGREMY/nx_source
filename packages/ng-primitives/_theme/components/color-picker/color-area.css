@@ -1,0 +1,12 @@
+@layer components {
+  .mgnp-color-area {
+    @apply relative;
+    @apply w-full h-40;
+    @apply rounded-lg shadow-xs;
+    @apply touch-none select-none;
+
+    background: var(--ngp-color-area-background);
+  }
+
+  /* Variant */
+}
