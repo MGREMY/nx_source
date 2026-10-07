@@ -1,0 +1,21 @@
+@layer components {
+  .mgnp-accordion {
+    @apply border rounded-lg;
+    @apply shadow-sm;
+  }
+
+  /* Variant */
+  .mgnp-accordion-variant-default {
+    @apply bg-default;
+    @apply border-border;
+  }
+
+  /* Orientation */
+  .mgnp-accordion-orientation-vertical {
+    @apply block w-full max-w-96;
+  }
+
+  .mgnp-accordion-orientation-horizontal {
+    @apply flex flex-row h-full max-h-96;
+  }
+}

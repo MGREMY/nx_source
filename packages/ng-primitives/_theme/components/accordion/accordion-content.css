@@ -1,0 +1,39 @@
+@layer components {
+  .mgnp-accordion-content {
+    @apply overflow-auto;
+  }
+
+  /* Variant */
+  .mgnp-accordion-content-variant-default {
+    @apply border-border;
+  }
+
+  /* Orientation */
+  .mgnp-accordion-content-orientation-vertical {
+    @apply not-last:border-b;
+
+    @variant data-open {
+      animation: accordion-show-vertical var(--default-transition-duration)
+        var(--default-transition-timing-function) forwards;
+    }
+
+    @variant data-closed {
+      animation: accordion-hide-vertical var(--default-transition-duration)
+        var(--default-transition-timing-function) forwards;
+    }
+  }
+
+  .mgnp-accordion-content-orientation-horizontal {
+    @apply not-last:border-r;
+
+    @variant data-open {
+      animation: accordion-show-horizontal var(--default-transition-duration)
+        var(--default-transition-timing-function) forwards;
+    }
+
+    @variant data-closed {
+      animation: accordion-hide-horizontal var(--default-transition-duration)
+        var(--default-transition-timing-function) forwards;
+    }
+  }
+}

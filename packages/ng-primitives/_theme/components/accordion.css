@@ -1,44 +1,42 @@
-@import './accordion/variant.css';
-@import './accordion/orientation.css';
+@import './accordion/accordion-content.css';
+@import './accordion/accordion-item.css';
+@import './accordion/accordion-trigger.css';
+@import './accordion/accordion.css';
 
-@layer components {
-  .mgnp-accordion {
-    @apply border rounded-lg;
-    @apply shadow-sm;
-  }
-
-  .mgnp-accordion-content {
-    @apply overflow-auto;
-  }
-
-  .mgnp-accordion-item {
-    @apply flex;
-
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-      @apply m-0;
+@theme {
+  @keyframes accordion-show-vertical {
+    from {
+      max-height: 0;
+    }
+    to {
+      max-height: var(--ngp-accordion-content-height);
     }
   }
 
-  .mgnp-accordion-trigger {
-    --mgnp-rotate-icon: 0deg;
-
-    @apply mgnp-focus;
-    @apply flex justify-between items-center;
-    @apply shadow-none;
-    @apply font-medium text-base;
-
-    ng-icon {
-      @apply motion-safe:transition-transform;
-      @apply rotate-(--mgnp-rotate-icon);
+  @keyframes accordion-hide-vertical {
+    from {
+      max-height: var(--ngp-accordion-content-height);
     }
+    to {
+      max-height: 0;
+    }
+  }
 
-    @variant data-open {
-      --mgnp-rotate-icon: 180deg;
+  @keyframes accordion-show-horizontal {
+    from {
+      max-width: 0;
+    }
+    to {
+      max-width: var(--ngp-accordion-content-width);
+    }
+  }
+
+  @keyframes accordion-hide-horizontal {
+    from {
+      max-width: var(--ngp-accordion-content-width);
+    }
+    to {
+      max-width: 0;
     }
   }
 }

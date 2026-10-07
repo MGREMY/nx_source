@@ -1,0 +1,39 @@
+@layer components {
+  .mgnp-accordion-trigger {
+    --mgnp-rotate-icon: 0deg;
+
+    @apply mgnp-focus;
+    @apply flex justify-between items-center;
+    @apply shadow-none;
+    @apply font-medium text-base;
+
+    ng-icon {
+      @apply motion-safe:transition-transform;
+      @apply rotate-(--mgnp-rotate-icon);
+    }
+
+    @variant data-open {
+      --mgnp-rotate-icon: 180deg;
+    }
+  }
+
+  /* Variant */
+  .mgnp-accordion-trigger-variant-default {
+    @apply bg-transparent text-default-foreground;
+    @apply border-border;
+  }
+
+  /* Orientation */
+  .mgnp-accordion-trigger-orientation-vertical {
+    @apply w-full h-11 py-0 px-4;
+    @apply not-group-last/mgnp-accordion-item:border-b;
+  }
+
+  .mgnp-accordion-trigger-orientation-horizontal {
+    writing-mode: sideways-lr;
+    text-orientation: sideways;
+
+    @apply w-11 h-full py-0 px-4;
+    @apply not-group-last/mgnp-accordion-item:border-r;
+  }
+}
