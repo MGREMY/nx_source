@@ -1,4 +1,17 @@
 @layer components {
+  .mgnp-checkbox {
+    @apply mgnp-focus;
+    @apply cursor-pointer;
+    @apply flex flex-none items-center justify-center;
+    @apply border;
+    @apply text-base;
+
+    @variant not-data-pristine:data-invalid {
+      @apply border-danger;
+    }
+  }
+
+  /* Variant */
   .mgnp-checkbox-variant-default {
     @apply text-default;
     @apply border-border;
@@ -88,5 +101,27 @@
     @variant data-indeterminate {
       @apply bg-danger/50;
     }
+  }
+
+  /* Size */
+  .mgnp-checkbox-size-xs {
+    @apply size-3;
+    @apply rounded-sm;
+  }
+  .mgnp-checkbox-size-sm {
+    @apply size-4;
+    @apply rounded-sm;
+  }
+  .mgnp-checkbox-size-md {
+    @apply size-5;
+    @apply rounded-md;
+  }
+  .mgnp-checkbox-size-lg {
+    @apply size-6;
+    @apply rounded-lg;
+  }
+  .mgnp-checkbox-size-xl {
+    @apply size-7;
+    @apply rounded-lg;
   }
 }

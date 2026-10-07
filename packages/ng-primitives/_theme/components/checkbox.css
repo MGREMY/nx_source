@@ -1,16 +1,1 @@
-@import './checkbox/size.css';
-@import './checkbox/variant.css';
-
-@layer components {
-  .mgnp-checkbox {
-    @apply mgnp-focus;
-    @apply cursor-pointer;
-    @apply flex flex-none items-center justify-center;
-    @apply border;
-    @apply text-base;
-
-    @variant not-data-pristine:data-invalid {
-      @apply border-danger;
-    }
-  }
-}
+@import './checkbox/checkbox.css';
