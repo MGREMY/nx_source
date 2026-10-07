@@ -1,5 +1,7 @@
 import { MgnpDateRangePicker } from '../mgnp-date-range-picker/mgnp-date-range-picker';
-import { MgnpDatePicker } from './../mgnp-date-picker/mgnp-date-picker';
+import { MgnpDatePicker, MgnpDatePickerCva } from './../mgnp-date-picker/mgnp-date-picker';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -8,14 +10,17 @@ import {
   provideDatePickerCellState,
 } from 'ng-primitives/date-picker';
 
+export type MgnpDatePickerCellCva = MgnpDatePickerCva;
+
+export const [
+  mgnpDatePickerCelllVariants,
+  provideMgnpDatePickerCellConfig,
+  injectMgnpDatePickerCellConfig,
+] = createMgnpComponent<MgnpDatePickerCellCva>('date-picker-cell', { variant: 'default' });
+
 @Directive({
   selector: '[mgnpDatePickerCell]',
   providers: [provideDatePickerCellState()],
-  host: {
-    class: 'mgnp-date-picker-cell mgnp-c-date-picker-cell',
-    'data-mgnp-date-picker-cell': '',
-    '[attr.data-mgnp-date-picker-cell-color]': 'datePicker?.color() ?? dateRangePicker?.color()',
-  },
   hostDirectives: [
     {
       directive: NgpDatePickerCell,
@@ -29,5 +34,15 @@ export class MgnpDatePickerCell {
   protected readonly datePicker = inject(MgnpDatePicker, { optional: true });
   protected readonly dateRangePicker = inject(MgnpDateRangePicker, { optional: true });
 
-  readonly state = injectDatePickerCellState();
+  public readonly config = injectMgnpDatePickerCellConfig();
+  public readonly state = injectDatePickerCellState();
+
+  public constructor() {
+    classes(() =>
+      mgnpDatePickerCelllVariants({
+        variant:
+          this.datePicker?.variant() ?? this.dateRangePicker?.variant() ?? this.config.variant,
+      })
+    );
+  }
 }

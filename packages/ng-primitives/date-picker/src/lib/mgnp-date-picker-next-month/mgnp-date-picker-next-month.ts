@@ -1,5 +1,7 @@
-import { MgnpDatePicker } from '../mgnp-date-picker/mgnp-date-picker';
+import { MgnpDatePicker, MgnpDatePickerCva } from '../mgnp-date-picker/mgnp-date-picker';
 import { MgnpDateRangePicker } from '../mgnp-date-range-picker/mgnp-date-range-picker';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -8,15 +10,19 @@ import {
   provideDatePickerNextMonthState,
 } from 'ng-primitives/date-picker';
 
+export type MgnpDatePickerNextMonthCva = MgnpDatePickerCva;
+
+export const [
+  mgnpDatePickerNextMonthVariants,
+  provideMgnpDatePickerNextMonthConfig,
+  injectMgnpDatePickerNextMonthConfig,
+] = createMgnpComponent<MgnpDatePickerNextMonthCva>('mgnp-date-picker-next-month', {
+  variant: 'default',
+});
+
 @Directive({
   selector: '[mgnpDatePickerNextMonth]',
   providers: [provideDatePickerNextMonthState()],
-  host: {
-    class: 'mgnp-date-picker-next-month mgnp-c-date-picker-next-month',
-    'data-mgnp-date-picker-next-month': '',
-    '[attr.data-mgnp-date-picker-next-month-color]':
-      'datePicker?.color() ?? dateRangePicker?.color()',
-  },
   hostDirectives: [
     {
       directive: NgpDatePickerNextMonth,
@@ -30,5 +36,15 @@ export class MgnpDatePickerNextMonth {
   protected readonly datePicker = inject(MgnpDatePicker, { optional: true });
   protected readonly dateRangePicker = inject(MgnpDateRangePicker, { optional: true });
 
-  readonly state = injectDatePickerNextMonthState();
+  public readonly config = injectMgnpDatePickerNextMonthConfig();
+  public readonly state = injectDatePickerNextMonthState();
+
+  public constructor() {
+    classes(() =>
+      mgnpDatePickerNextMonthVariants({
+        variant:
+          this.datePicker?.variant() ?? this.dateRangePicker?.variant() ?? this.config.variant,
+      })
+    );
+  }
 }

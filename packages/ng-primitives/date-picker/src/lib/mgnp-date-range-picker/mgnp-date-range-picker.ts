@@ -1,5 +1,7 @@
+import { MgnpDatePickerCva } from '../mgnp-date-picker/mgnp-date-picker';
 import { MgnpDateRange } from '../mgnp-date-range';
-import { PropertyType } from '@mgremy/ng-primitives';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -11,17 +13,20 @@ import {
 } from 'ng-primitives/date-picker';
 import { ChangeFn, provideValueAccessor, TouchedFn } from 'ng-primitives/utils';
 
-export type MgnpDateRangePickerColor = PropertyType<
-  'ui' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger'
->;
+export type MgnpDateRangePickerCva = MgnpDatePickerCva;
+
+export const [
+  mgnpDateRangePickerVariants,
+  provideMgnpDateRangePickerConfig,
+  injectMgnpDateRangePickerConfig,
+] = createMgnpComponent<MgnpDateRangePickerCva>('date-range-picker', {
+  variant: 'default',
+});
 
 @Directive({
   selector: '[mgnpDateRangePicker]',
   providers: [provideDateRangePickerState(), provideValueAccessor(MgnpDateRangePicker)],
   host: {
-    class: 'mgnp-date-range-picker mgnp-c-date-range-picker',
-    'data-mgnp-date-range-picker': '',
-    '[attr.data-mgnp-date-picker-color]': 'color()',
     '(focusout)': 'onTouchedFn?.()',
   },
   hostDirectives: [
@@ -50,14 +55,17 @@ export type MgnpDateRangePickerColor = PropertyType<
   exportAs: 'mgnpDateRangePicker',
 })
 export class MgnpDateRangePicker<T = Date> implements ControlValueAccessor {
-  readonly state = injectDateRangePickerState<T>();
+  public readonly config = injectMgnpDateRangePickerConfig();
+  public readonly state = injectDateRangePickerState<T>();
 
-  readonly color = input<MgnpDateRangePickerColor>('ui');
+  readonly variant = input<MgnpDateRangePickerCva['variant']>(this.config.variant);
 
   protected onChangeFn?: ChangeFn<MgnpDateRange<T>>;
   protected onTouchedFn?: TouchedFn;
 
-  constructor() {
+  public constructor() {
+    classes(() => mgnpDateRangePickerVariants({ variant: this.variant() }));
+
     this.state()
       .startDateChange.pipe(takeUntilDestroyed())
       .subscribe((value) => this.onChangeFn?.({ start: value, end: this.state().endDate() }));
@@ -67,20 +75,20 @@ export class MgnpDateRangePicker<T = Date> implements ControlValueAccessor {
       .subscribe((value) => this.onChangeFn?.({ start: this.state().startDate(), end: value }));
   }
 
-  writeValue(value: MgnpDateRange<T>): void {
+  public writeValue(value: MgnpDateRange<T>): void {
     this.state().setStart(value.start);
     this.state().setEnd(value.end);
   }
 
-  registerOnChange(fn: ChangeFn<MgnpDateRange<T>>): void {
+  public registerOnChange(fn: ChangeFn<MgnpDateRange<T>>): void {
     this.onChangeFn = fn;
   }
 
-  registerOnTouched(fn: TouchedFn): void {
+  public registerOnTouched(fn: TouchedFn): void {
     this.onTouchedFn = fn;
   }
 
-  setDisabledState(isDisabled: boolean): void {
+  public setDisabledState(isDisabled: boolean): void {
     this.state().setDisabled(isDisabled);
   }
 }

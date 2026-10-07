@@ -1,5 +1,7 @@
-import { MgnpDatePicker } from '../mgnp-date-picker/mgnp-date-picker';
+import { MgnpDatePicker, MgnpDatePickerCva } from '../mgnp-date-picker/mgnp-date-picker';
 import { MgnpDateRangePicker } from '../mgnp-date-range-picker/mgnp-date-range-picker';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -8,15 +10,19 @@ import {
   provideDatePickerPreviousMonthState,
 } from 'ng-primitives/date-picker';
 
+export type MgnpDatePickerPreviousMonthCva = MgnpDatePickerCva;
+
+export const [
+  mgnpDatePickerPreviousMonthVariants,
+  provideMgnpDatePickerPreviousMonthConfig,
+  injectMgnpDatePickerPreviousMonthConfig,
+] = createMgnpComponent<MgnpDatePickerPreviousMonthCva>('mgnp-date-picker-previous-month', {
+  variant: 'default',
+});
+
 @Directive({
   selector: '[mgnpDatePickerPreviousMonth]',
   providers: [provideDatePickerPreviousMonthState()],
-  host: {
-    class: 'mgnp-date-picker-previous-month mgnp-c-date-picker-previous-month',
-    'data-mgnp-date-picker-previous-month': '',
-    '[attr.data-mgnp-date-picker-previous-month-color]':
-      'datePicker?.color() ?? dateRangePicker?.color()',
-  },
   hostDirectives: [
     {
       directive: NgpDatePickerPreviousMonth,
@@ -30,5 +36,15 @@ export class MgnpDatePickerPreviousMonth {
   protected readonly datePicker = inject(MgnpDatePicker, { optional: true });
   protected readonly dateRangePicker = inject(MgnpDateRangePicker, { optional: true });
 
-  readonly state = injectDatePickerPreviousMonthState();
+  public readonly config = injectMgnpDatePickerPreviousMonthConfig();
+  public readonly state = injectDatePickerPreviousMonthState();
+
+  public constructor() {
+    classes(() =>
+      mgnpDatePickerPreviousMonthVariants({
+        variant:
+          this.datePicker?.variant() ?? this.dateRangePicker?.variant() ?? this.config.variant,
+      })
+    );
+  }
 }
