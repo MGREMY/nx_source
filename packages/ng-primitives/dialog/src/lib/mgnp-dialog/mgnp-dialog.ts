@@ -1,18 +1,25 @@
-import { MgnpDialogOverlay } from '../mgnp-dialog-overlay/mgnp-dialog-overlay';
+import {
+  MgnpDialogOverlay,
+  MgnpDialogOverlayCva,
+} from '../mgnp-dialog-overlay/mgnp-dialog-overlay';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import { injectDialogState, NgpDialog, provideDialogState } from 'ng-primitives/dialog';
 
+export type MgnpDialogCva = MgnpDialogOverlayCva;
+
+export const [mgnpDialogVariants, provideMgnpDialogConfig, injectMgnpDialogConfig] =
+  createMgnpComponent<MgnpDialogCva>('dialog', {
+    variant: 'default',
+    mode: 'modal',
+    position: 'end',
+  });
+
 @Directive({
   selector: '[mgnpDialog]',
   providers: [provideDialogState()],
-  host: {
-    class: 'mgnp-dialog mgnp-c-dialog',
-    'data-mgnp-dialog': '',
-    '[attr.data-mgnp-dialog-color]': 'overlay.color()',
-    '[attr.data-mgnp-dialog-position]': 'overlay.drawerPosition()',
-    '[attr.data-mgnp-dialog-mode]': 'overlay.mode()',
-  },
   hostDirectives: [
     {
       directive: NgpDialog,
@@ -23,7 +30,17 @@ import { injectDialogState, NgpDialog, provideDialogState } from 'ng-primitives/
   exportAs: 'mgnpDialog',
 })
 export class MgnpDialog {
-  protected readonly overlay = inject(MgnpDialogOverlay);
+  private readonly _overlay = inject(MgnpDialogOverlay);
 
-  readonly state = injectDialogState();
+  public readonly state = injectDialogState();
+
+  public constructor() {
+    classes(() =>
+      mgnpDialogVariants({
+        variant: this._overlay.variant(),
+        mode: this._overlay.mode(),
+        position: this._overlay.drawerPosition(),
+      })
+    );
+  }
 }

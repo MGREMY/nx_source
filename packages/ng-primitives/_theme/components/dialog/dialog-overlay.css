@@ -1,0 +1,37 @@
+@layer components {
+  .mgnp-dialog-overlay {
+    @apply flex;
+    @apply fixed;
+    @apply z-9999;
+    @apply backdrop-blur-sm;
+    @apply inset-0;
+  }
+
+  /* Variant */
+  /* Mode */
+  .mgnp-dialog-overlay-mode-modal {
+    @apply animate-mg-fade-in;
+
+    @variant data-exit {
+      @apply animate-mg-fade-out;
+    }
+
+    @apply items-center justify-center;
+  }
+
+  .mgnp-dialog-overlay-mode-drawer {
+    @apply animate-mg-fade-in;
+
+    @variant data-exit {
+      @apply animate-mg-fade-out;
+    }
+
+    @variant [.mgnp-dialog-overlay-position-start] {
+      @apply justify-start;
+    }
+
+    @variant [.mgnp-dialog-overlay-position-end] {
+      @apply justify-end;
+    }
+  }
+}

@@ -20,8 +20,8 @@ import { Component } from '@angular/core';
           <h1 mgnpDialogTitle>Publish this article?</h1>
           <p mgnpDialogDescription>Are you sure you want to publish this article? This action is irreversible.</p>
           <div class="flex gap-2 justify-end items-center mt-4">
-            <button (click)="close()" mgnpButton variant="outline" color="danger">Cancel</button>
-            <button (click)="close()" mgnpButton color="success">Confirm</button>
+            <button (click)="close()" mgnpButton variant="danger">Cancel</button>
+            <button (click)="close()" mgnpButton variant="ghost">Confirm</button>
           </div>
         </div>
       </div>

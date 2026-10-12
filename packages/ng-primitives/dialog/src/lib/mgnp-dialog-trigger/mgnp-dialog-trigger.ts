@@ -8,10 +8,6 @@ import {
 @Directive({
   selector: '[mgnpDialogTrigger]',
   providers: [provideDialogTriggerState()],
-  host: {
-    class: 'mgnp-dialog-trigger mgnp-c-dialog-trigger',
-    'data-mgnp-dialog-trigger': '',
-  },
   hostDirectives: [
     {
       directive: NgpDialogTrigger,
@@ -26,5 +22,5 @@ import {
   exportAs: 'mgnpDialogTrigger',
 })
 export class MgnpDialogTrigger {
-  readonly state = injectDialogTriggerState();
+  public readonly state = injectDialogTriggerState();
 }

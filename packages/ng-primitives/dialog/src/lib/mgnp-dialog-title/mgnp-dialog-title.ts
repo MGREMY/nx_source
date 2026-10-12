@@ -1,4 +1,9 @@
-import { MgnpDialogOverlay } from '../mgnp-dialog-overlay/mgnp-dialog-overlay';
+import {
+  MgnpDialogOverlay,
+  MgnpDialogOverlayCva,
+} from '../mgnp-dialog-overlay/mgnp-dialog-overlay';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -7,16 +12,18 @@ import {
   provideDialogTitleState,
 } from 'ng-primitives/dialog';
 
+export type MgnpDialogTitleCva = MgnpDialogOverlayCva;
+
+export const [mgnpDialogTitleVariants, provideMgnpDialogTitleConfig, injectMgnpDialogTitleConfig] =
+  createMgnpComponent<MgnpDialogTitleCva>('dialog-title', {
+    variant: 'default',
+    mode: 'modal',
+    position: 'end',
+  });
+
 @Directive({
   selector: '[mgnpDialogTitle]',
   providers: [provideDialogTitleState()],
-  host: {
-    class: 'mgnp-dialog-title mgnp-c-dialog-title',
-    'data-mgnp-dialog-title': '',
-    '[attr.data-mgnp-dialog-title-color]': 'overlay.color()',
-    '[attr.data-mgnp-dialog-title-mode]': 'overlay.mode()',
-    '[attr.data-mgnp-dialog-title-position]': 'overlay.drawerPosition()',
-  },
   hostDirectives: [
     {
       directive: NgpDialogTitle,
@@ -27,7 +34,18 @@ import {
   exportAs: 'mgnpDialogTitle',
 })
 export class MgnpDialogTitle {
-  protected readonly overlay = inject(MgnpDialogOverlay);
+  private readonly _overlay = inject(MgnpDialogOverlay);
 
-  readonly state = injectDialogTitleState();
+  public readonly config = injectMgnpDialogTitleConfig();
+  public readonly state = injectDialogTitleState();
+
+  public constructor() {
+    classes(() =>
+      mgnpDialogTitleVariants({
+        variant: this._overlay.variant(),
+        mode: this._overlay.mode(),
+        position: this._overlay.drawerPosition(),
+      })
+    );
+  }
 }
