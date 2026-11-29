@@ -1,0 +1,13 @@
+@layer components {
+  .mgnp-table {
+    @apply table table-auto;
+    @apply w-full;
+    @apply text-left text-sm;
+    @apply border-collapse;
+  }
+
+  /* Variant */
+  .mgnp-table-variant-default {
+    @apply text-default-foreground;
+  }
+}

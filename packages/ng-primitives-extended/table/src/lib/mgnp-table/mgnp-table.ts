@@ -1,9 +1,15 @@
-import { PropertyType } from '@mgremy/ng-primitives';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, TemplateRef } from '@angular/core';
 
-export type MgnpTableColor = PropertyType<'ui'>;
+export type MgnpTableCva = {
+  variant: 'default';
+};
+
+export const [mgnpTableVariants, provideMgnpTableConfig, injectMgnpTableConfig] =
+  createMgnpComponent<MgnpTableCva>('table', { variant: 'default' });
 
 @Component({
   selector: 'mgnp-table, table[mgnpTable]',
@@ -25,17 +31,18 @@ export type MgnpTableColor = PropertyType<'ui'>;
   `,
   providers: [],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    'data-mgnp-table': '',
-    class: 'mgnp-table mgnp-c-table',
-    '[attr.data-mgnp-table-color]': 'color()',
-  },
 })
 export class MgnpTable {
-  readonly color = input<MgnpTableColor>('ui');
+  readonly config = injectMgnpTableConfig();
+
+  readonly variant = input<MgnpTableCva['variant']>(this.config.variant);
   readonly tableHeader = input<TemplateRef<unknown>>();
   readonly tableBody = input<TemplateRef<unknown>>();
   readonly tableFooter = input<TemplateRef<unknown>>();
 
   readonly data = input<unknown[]>();
+
+  constructor() {
+    classes(() => mgnpTableVariants({ variant: this.variant() }));
+  }
 }
