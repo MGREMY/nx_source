@@ -40,16 +40,16 @@ export const [mgnpCheckboxVariants, provideMgnpCheckboxConfig, injectMgnpCheckbo
   exportAs: 'mgnpCheckbox',
 })
 export class MgnpCheckbox implements ControlValueAccessor {
-  public readonly config = injectMgnpCheckboxConfig();
-  public readonly state = injectCheckboxState();
+  readonly config = injectMgnpCheckboxConfig();
+  readonly state = injectCheckboxState();
 
   protected onChangeFn?: ChangeFn<boolean>;
   protected onTouchedFn?: TouchedFn;
 
-  public readonly variant = input<MgnpCheckboxCva['variant']>(this.config.variant);
-  public readonly size = input<MgnpCheckboxCva['size']>(this.config.size);
+  readonly variant = input<MgnpCheckboxCva['variant']>(this.config.variant);
+  readonly size = input<MgnpCheckboxCva['size']>(this.config.size);
 
-  public constructor() {
+  constructor() {
     classes(() => mgnpCheckboxVariants({ variant: this.variant(), size: this.size() }));
 
     this.state()
@@ -57,19 +57,19 @@ export class MgnpCheckbox implements ControlValueAccessor {
       .subscribe((value) => this.onChangeFn?.(value));
   }
 
-  public writeValue(value: boolean): void {
+  writeValue(value: boolean): void {
     this.state().setChecked(value);
   }
 
-  public registerOnChange(fn: ChangeFn<boolean>): void {
+  registerOnChange(fn: ChangeFn<boolean>): void {
     this.onChangeFn = fn;
   }
 
-  public registerOnTouched(fn: TouchedFn): void {
+  registerOnTouched(fn: TouchedFn): void {
     this.onTouchedFn = fn;
   }
 
-  public setDisabledState(value: boolean): void {
+  setDisabledState(value: boolean): void {
     this.state().setDisabled(value);
   }
 }

@@ -22,5 +22,5 @@ import {
   exportAs: 'mgnpDialogTrigger',
 })
 export class MgnpDialogTrigger {
-  public readonly state = injectDialogTriggerState();
+  readonly state = injectDialogTriggerState();
 }

@@ -32,10 +32,12 @@ export const [
 export class MgnpAvatarFallback {
   private readonly _avatar = inject(MgnpAvatar);
 
-  public readonly config = injectMgnpAvatarFallbackConfig();
-  public readonly state = injectAvatarFallbackState();
+  readonly config = injectMgnpAvatarFallbackConfig();
+  readonly state = injectAvatarFallbackState();
 
-  public constructor() {
-    classes(() => mgnpAvatarFallbackVariants({ variant: this._avatar.variant() }));
+  readonly variant = this._avatar.variant;
+
+  constructor() {
+    classes(() => mgnpAvatarFallbackVariants({ variant: this.variant() }));
   }
 }

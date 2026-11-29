@@ -28,13 +28,13 @@ export const [mgnpButtonVariants, provideMgnpButtonConfig, injectMgnpButtonConfi
   exportAs: 'mgnpButton',
 })
 export class MgnpButton {
-  public readonly config = injectMgnpButtonConfig();
-  public readonly state = injectButtonState();
+  readonly config = injectMgnpButtonConfig();
+  readonly state = injectButtonState();
 
-  public readonly variant = input<MgnpButtonCva['variant']>(this.config.variant);
-  public readonly size = input<MgnpButtonCva['size']>(this.config.size);
+  readonly variant = input<MgnpButtonCva['variant']>(this.config.variant);
+  readonly size = input<MgnpButtonCva['size']>(this.config.size);
 
-  public constructor() {
+  constructor() {
     classes(() => mgnpButtonVariants({ variant: this.variant(), size: this.size() }));
   }
 }

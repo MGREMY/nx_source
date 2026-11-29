@@ -32,10 +32,12 @@ export const [
 export class MgnpBreadcrumbSeparator {
   private readonly _breadcrumb = inject(MgnpBreadcrumb);
 
-  public readonly config = injectMgnpBreadcrumbSeparatorConfig();
-  public readonly state = injectBreadcrumbSeparatorState();
+  readonly config = injectMgnpBreadcrumbSeparatorConfig();
+  readonly state = injectBreadcrumbSeparatorState();
 
-  public constructor() {
-    classes(() => mgnpBreadcrumbSeparatorVariants({ variant: this._breadcrumb.variant() }));
+  readonly variant = this._breadcrumb.variant;
+
+  constructor() {
+    classes(() => mgnpBreadcrumbSeparatorVariants({ variant: this.variant() }));
   }
 }

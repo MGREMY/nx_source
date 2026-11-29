@@ -33,9 +33,11 @@ export const [
 export class MgnpComboboxOption {
   private readonly _combobox = inject(MgnpCombobox);
 
-  public readonly config = injectMgnpComboboxOptionConfig();
+  readonly config = injectMgnpComboboxOptionConfig();
 
-  public constructor() {
-    classes(() => mgnpComboboxOptionVariants({ variant: this._combobox.variant() }));
+  readonly variant = this._combobox.variant;
+
+  constructor() {
+    classes(() => mgnpComboboxOptionVariants({ variant: this.variant() }));
   }
 }

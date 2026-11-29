@@ -46,15 +46,15 @@ export const [mgnpComboboxVariants, provideMgnpComboboxConfig, injectMgnpCombobo
   exportAs: 'mgnpCombobox',
 })
 export class MgnpCombobox<T> implements ControlValueAccessor {
-  public readonly config = injectMgnpComboboxConfig();
-  public readonly state = injectComboboxState();
+  readonly config = injectMgnpComboboxConfig();
+  readonly state = injectComboboxState();
 
-  public readonly variant = input<MgnpComboboxCva['variant']>(this.config.variant);
+  readonly variant = input<MgnpComboboxCva['variant']>(this.config.variant);
 
   protected onChangeFn?: ChangeFn<T>;
   protected onTouchedFn?: TouchedFn;
 
-  public constructor() {
+  constructor() {
     classes(() => mgnpComboboxVariants({ variant: this.variant() }));
 
     this.state()
@@ -62,19 +62,19 @@ export class MgnpCombobox<T> implements ControlValueAccessor {
       .subscribe((value) => this.onChangeFn?.(value));
   }
 
-  public writeValue(value: T): void {
+  writeValue(value: T): void {
     this.state().value.set(value);
   }
 
-  public registerOnChange(fn: ChangeFn<T>): void {
+  registerOnChange(fn: ChangeFn<T>): void {
     this.onChangeFn = fn;
   }
 
-  public registerOnTouched(fn: TouchedFn): void {
+  registerOnTouched(fn: TouchedFn): void {
     this.onTouchedFn = fn;
   }
 
-  public setDisabledState(value: boolean): void {
+  setDisabledState(value: boolean): void {
     this.state().disabled.set(value);
   }
 }

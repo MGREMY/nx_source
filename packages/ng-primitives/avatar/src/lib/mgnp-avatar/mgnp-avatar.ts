@@ -24,12 +24,12 @@ export const [mgnpAvatarVariants, provideMgnpAvatarConfig, injectMgnpAvatarConfi
   exportAs: 'mgnpAvatar',
 })
 export class MgnpAvatar {
-  public readonly config = injectMgnpAvatarConfig();
-  public readonly state = injectAvatarState();
+  readonly config = injectMgnpAvatarConfig();
+  readonly state = injectAvatarState();
 
-  public readonly variant = input<MgnpAvatarCva['variant']>(this.config.variant);
+  readonly variant = input<MgnpAvatarCva['variant']>(this.config.variant);
 
-  public constructor() {
+  constructor() {
     classes(() => mgnpAvatarVariants({ variant: this.variant() }));
   }
 }

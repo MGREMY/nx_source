@@ -2,7 +2,7 @@ import { MgnpColorPicker, MgnpColorPickerCva } from '../mgnp-color-picker/mgnp-c
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
 
-import { Directive, inject } from '@angular/core';
+import { computed, Directive, inject } from '@angular/core';
 import {
   injectColorSliderTrackState,
   NgpColorSliderTrack,
@@ -34,12 +34,12 @@ export const [
 export class MgnpColorSliderTrack {
   private readonly _colorPicker = inject(MgnpColorPicker, { optional: true });
 
-  public readonly config = injectMgnpColorSliderTrackConfig();
-  public readonly state = injectColorSliderTrackState();
+  readonly config = injectMgnpColorSliderTrackConfig();
+  readonly state = injectColorSliderTrackState();
 
-  public constructor() {
-    classes(() =>
-      mgnpColorSliderTrackVariants({ variant: this._colorPicker?.variant() ?? this.config.variant })
-    );
+  readonly variant = computed(() => this._colorPicker?.variant() ?? this.config.variant);
+
+  constructor() {
+    classes(() => mgnpColorSliderTrackVariants({ variant: this.variant() }));
   }
 }

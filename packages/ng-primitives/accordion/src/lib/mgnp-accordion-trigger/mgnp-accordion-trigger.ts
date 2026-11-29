@@ -1,16 +1,18 @@
-import { MgnpAccordion, MgnpAccordionCva } from '../mgnp-accordion/mgnp-accordion';
+import {
+  MgnpAccordionItem,
+  MgnpAccordionItemCva,
+} from '../mgnp-accordion-item/mgnp-accordion-item';
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
-  injectAccordionState,
   injectAccordionTriggerState,
   NgpAccordionTrigger,
   provideAccordionTriggerState,
 } from 'ng-primitives/accordion';
 
-export type MgnpAccordionTriggerCva = MgnpAccordionCva;
+export type MgnpAccordionTriggerCva = MgnpAccordionItemCva;
 
 export const [
   mgnpAccordionTriggerVariants,
@@ -34,17 +36,19 @@ export const [
   exportAs: 'mgnpAccordionTrigger',
 })
 export class MgnpAccordionTrigger {
-  private readonly _ngpAccordion = injectAccordionState();
-  private readonly _accordion = inject(MgnpAccordion);
+  private readonly _accordionItem = inject(MgnpAccordionItem);
 
-  public readonly config = injectMgnpAccordionTriggerConfig();
-  public readonly state = injectAccordionTriggerState();
+  readonly config = injectMgnpAccordionTriggerConfig();
+  readonly state = injectAccordionTriggerState();
 
-  public constructor() {
+  readonly variant = this._accordionItem.variant;
+  readonly orientation = this._accordionItem.orientation;
+
+  constructor() {
     classes(() =>
       mgnpAccordionTriggerVariants({
-        variant: this._accordion.variant(),
-        orientation: this._ngpAccordion().orientation(),
+        variant: this.variant(),
+        orientation: this.orientation(),
       })
     );
   }

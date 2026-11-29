@@ -40,15 +40,15 @@ export const [mgnpColorPickerVariants, provideMgnpColorPiclerConfig, injectMgnpC
   exportAs: 'mgnpColorPicker',
 })
 export class MgnpColorPicker implements ControlValueAccessor {
-  public readonly config = injectMgnpColorPickerConfig();
-  public readonly state = injectColorPickerState();
+  readonly config = injectMgnpColorPickerConfig();
+  readonly state = injectColorPickerState();
 
   protected onChangeFn?: ChangeFn<Color>;
   protected onTouchedFn?: TouchedFn;
 
-  public readonly variant = input<MgnpColorPickerCva['variant']>(this.config.variant);
+  readonly variant = input<MgnpColorPickerCva['variant']>(this.config.variant);
 
-  public constructor() {
+  constructor() {
     classes(() => mgnpColorPickerVariants({ variant: this.variant() }));
 
     this.state()
@@ -56,16 +56,16 @@ export class MgnpColorPicker implements ControlValueAccessor {
       .subscribe((value) => this.onChangeFn?.(value));
   }
 
-  public writeValue(value: Color | string): void {
+  writeValue(value: Color | string): void {
     if (typeof value === 'string') this.state().setValue(Color.parse(value));
     else this.state().setValue(value);
   }
 
-  public registerOnChange(fn: ChangeFn<Color>): void {
+  registerOnChange(fn: ChangeFn<Color>): void {
     this.onChangeFn = fn;
   }
 
-  public registerOnTouched(fn: TouchedFn): void {
+  registerOnTouched(fn: TouchedFn): void {
     this.onTouchedFn = fn;
   }
 }

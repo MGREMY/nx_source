@@ -2,7 +2,7 @@ import { MgnpColorPicker, MgnpColorPickerCva } from '../mgnp-color-picker/mgnp-c
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
 
-import { Directive, inject } from '@angular/core';
+import { computed, Directive, inject } from '@angular/core';
 import {
   injectColorAreaThumbState,
   NgpColorAreaThumb,
@@ -34,12 +34,12 @@ export const [
 export class MgnpColorAreaThumb {
   private readonly _colorPicker = inject(MgnpColorPicker, { optional: true });
 
-  public readonly config = injectMgnpColorAreaThumbConfig();
-  public readonly state = injectColorAreaThumbState();
+  readonly config = injectMgnpColorAreaThumbConfig();
+  readonly state = injectColorAreaThumbState();
 
-  public constructor() {
-    classes(() =>
-      mgnpColorAreaThumbVariants({ variant: this._colorPicker?.variant() ?? this.config.variant })
-    );
+  readonly variant = computed(() => this._colorPicker?.variant() ?? this.config.variant);
+
+  constructor() {
+    classes(() => mgnpColorAreaThumbVariants({ variant: this.variant() }));
   }
 }

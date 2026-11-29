@@ -28,12 +28,12 @@ export const [mgnpBreadcrumbVariants, provideMgnpBreadcrumbVariants, injectMgnpB
   exportAs: 'mgnpBreadcrumb',
 })
 export class MgnpBreadcrumb {
-  public readonly config = injectMgnpBreadcrumbConfig();
-  public readonly state = injectBreadcrumbsState();
+  readonly config = injectMgnpBreadcrumbConfig();
+  readonly state = injectBreadcrumbsState();
 
-  public readonly variant = input<MgnpBreadcrumbCva['variant']>(this.config.variant);
+  readonly variant = input<MgnpBreadcrumbCva['variant']>(this.config.variant);
 
-  public constructor() {
+  constructor() {
     classes(() => mgnpBreadcrumbVariants({ variant: this.variant() }));
   }
 }

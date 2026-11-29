@@ -2,7 +2,7 @@ import { MgnpColorPicker, MgnpColorPickerCva } from '../mgnp-color-picker/mgnp-c
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
 
-import { Directive, inject } from '@angular/core';
+import { computed, Directive, inject } from '@angular/core';
 import {
   injectColorSwatchPickerState,
   NgpColorSwatchPicker,
@@ -39,13 +39,15 @@ export const [
 export class MgnpColorSwatchPicker {
   private readonly _colorPicker = inject(MgnpColorPicker, { optional: true });
 
-  public readonly config = injectMgnpColorSwatchPickerConfig();
-  public readonly state = injectColorSwatchPickerState();
+  readonly config = injectMgnpColorSwatchPickerConfig();
+  readonly state = injectColorSwatchPickerState();
 
-  public constructor() {
+  readonly variant = computed(() => this._colorPicker?.variant() ?? this.config.variant);
+
+  constructor() {
     classes(() =>
       mgnpColorSwatchPickerVariants({
-        variant: this._colorPicker?.variant() ?? this.config.variant,
+        variant: this.variant(),
       })
     );
   }

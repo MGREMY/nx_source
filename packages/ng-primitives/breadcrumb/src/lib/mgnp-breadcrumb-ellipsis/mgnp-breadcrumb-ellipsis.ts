@@ -32,10 +32,12 @@ export const [
 export class MgnpBreadcrumbEllipsis {
   private readonly _breadcrumb = inject(MgnpBreadcrumb);
 
-  public readonly config = injectMgnpBreadcrumbEllipsisConfig();
-  public readonly state = injectBreadcrumbEllipsisState();
+  readonly config = injectMgnpBreadcrumbEllipsisConfig();
+  readonly state = injectBreadcrumbEllipsisState();
 
-  public constructor() {
-    classes(() => mgnpBreadcrumbEllipsisVariants({ variant: this._breadcrumb.variant() }));
+  readonly variant = this._breadcrumb.variant;
+
+  constructor() {
+    classes(() => mgnpBreadcrumbEllipsisVariants({ variant: this.variant() }));
   }
 }

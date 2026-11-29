@@ -55,15 +55,15 @@ export const [
   exportAs: 'mgnpDateRangePicker',
 })
 export class MgnpDateRangePicker<T = Date> implements ControlValueAccessor {
-  public readonly config = injectMgnpDateRangePickerConfig();
-  public readonly state = injectDateRangePickerState<T>();
+  readonly config = injectMgnpDateRangePickerConfig();
+  readonly state = injectDateRangePickerState<T>();
 
   readonly variant = input<MgnpDateRangePickerCva['variant']>(this.config.variant);
 
   protected onChangeFn?: ChangeFn<MgnpDateRange<T>>;
   protected onTouchedFn?: TouchedFn;
 
-  public constructor() {
+  constructor() {
     classes(() => mgnpDateRangePickerVariants({ variant: this.variant() }));
 
     this.state()
@@ -75,20 +75,20 @@ export class MgnpDateRangePicker<T = Date> implements ControlValueAccessor {
       .subscribe((value) => this.onChangeFn?.({ start: this.state().startDate(), end: value }));
   }
 
-  public writeValue(value: MgnpDateRange<T>): void {
+  writeValue(value: MgnpDateRange<T>): void {
     this.state().setStart(value.start);
     this.state().setEnd(value.end);
   }
 
-  public registerOnChange(fn: ChangeFn<MgnpDateRange<T>>): void {
+  registerOnChange(fn: ChangeFn<MgnpDateRange<T>>): void {
     this.onChangeFn = fn;
   }
 
-  public registerOnTouched(fn: TouchedFn): void {
+  registerOnTouched(fn: TouchedFn): void {
     this.onTouchedFn = fn;
   }
 
-  public setDisabledState(isDisabled: boolean): void {
+  setDisabledState(isDisabled: boolean): void {
     this.state().setDisabled(isDisabled);
   }
 }

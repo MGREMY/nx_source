@@ -5,7 +5,6 @@ import { classes } from '@mgremy/ng-primitives/utils';
 import { Directive, inject } from '@angular/core';
 import {
   injectAccordionItemState,
-  injectAccordionState,
   NgpAccordionItem,
   provideAccordionItemState,
 } from 'ng-primitives/accordion';
@@ -37,17 +36,19 @@ export const [
   exportAs: 'mgnpAccordionItem',
 })
 export class MgnpAccordionItem {
-  private readonly _ngpAccordion = injectAccordionState();
   private readonly _accordion = inject(MgnpAccordion);
 
-  public readonly config = injectMgnpAccordionItemConfig();
-  public readonly state = injectAccordionItemState();
+  readonly config = injectMgnpAccordionItemConfig();
+  readonly state = injectAccordionItemState();
 
-  public constructor() {
+  readonly variant = this._accordion.variant;
+  readonly orientation = this._accordion.orientation;
+
+  constructor() {
     classes(() =>
       mgnpAccordionItemVariants({
-        variant: this._accordion.variant(),
-        orientation: this._ngpAccordion().orientation(),
+        variant: this.variant(),
+        orientation: this.orientation(),
       })
     );
   }

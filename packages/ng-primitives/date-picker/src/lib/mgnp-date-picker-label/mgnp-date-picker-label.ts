@@ -3,7 +3,7 @@ import { MgnpDateRangePicker } from '../mgnp-date-range-picker/mgnp-date-range-p
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
 
-import { Directive, inject } from '@angular/core';
+import { computed, Directive, inject } from '@angular/core';
 import {
   injectDatePickerLabelState,
   NgpDatePickerLabel,
@@ -31,17 +31,18 @@ export const [
   exportAs: 'mgnpDatePickerLabel',
 })
 export class MgnpDatePickerLabel {
-  protected readonly datePicker = inject(MgnpDatePicker, { optional: true });
-  protected readonly dateRangePicker = inject(MgnpDateRangePicker, { optional: true });
+  private readonly _datePicker =
+    inject(MgnpDatePicker, { optional: true }) ?? inject(MgnpDateRangePicker, { optional: true });
 
-  public readonly config = injectMgnpDatePickerLabelConfig();
-  public readonly state = injectDatePickerLabelState();
+  readonly config = injectMgnpDatePickerLabelConfig();
+  readonly state = injectDatePickerLabelState();
 
-  public constructor() {
+  readonly variant = computed(() => this._datePicker?.variant() ?? this.config.variant);
+
+  constructor() {
     classes(() =>
       mgnpDatePickerLabelVariants({
-        variant:
-          this.datePicker?.variant() ?? this.dateRangePicker?.variant() ?? this.config.variant,
+        variant: this.variant(),
       })
     );
   }

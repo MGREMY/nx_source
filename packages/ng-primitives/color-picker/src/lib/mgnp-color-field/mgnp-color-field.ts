@@ -2,7 +2,7 @@ import { MgnpColorPicker, MgnpColorPickerCva } from '../mgnp-color-picker/mgnp-c
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
 
-import { Directive, inject } from '@angular/core';
+import { computed, Directive, inject } from '@angular/core';
 import { injectColorFieldState, NgpColorField, provideColorFieldState } from 'ng-primitives/color';
 
 export type MgnpColorFieldCva = MgnpColorPickerCva;
@@ -27,12 +27,12 @@ export const [mgnpColorFieldVariants, provideMgnpColorFieldConfig, injectMgnpCol
 export class MgnpColorField {
   private readonly _colorPicker = inject(MgnpColorPicker, { optional: true });
 
-  public readonly config = injectMgnpColorFieldConfig();
-  public readonly state = injectColorFieldState();
+  readonly config = injectMgnpColorFieldConfig();
+  readonly state = injectColorFieldState();
 
-  public constructor() {
-    classes(() =>
-      mgnpColorFieldVariants({ variant: this._colorPicker?.variant() ?? this.config.variant })
-    );
+  readonly variant = computed(() => this._colorPicker?.variant() ?? this.config.variant);
+
+  constructor() {
+    classes(() => mgnpColorFieldVariants({ variant: this.variant() }));
   }
 }

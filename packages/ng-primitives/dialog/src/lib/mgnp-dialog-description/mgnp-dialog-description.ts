@@ -39,15 +39,19 @@ export const [
 export class MgnpDialogDescription {
   private readonly _overlay = inject(MgnpDialogOverlay);
 
-  public readonly config = injectMgnpDialogDescriptionConfig();
-  public readonly state = injectDialogDescriptionState();
+  readonly config = injectMgnpDialogDescriptionConfig();
+  readonly state = injectDialogDescriptionState();
 
-  public constructor() {
+  readonly variant = this._overlay.variant;
+  readonly mode = this._overlay.mode;
+  readonly drawerPosition = this._overlay.drawerPosition;
+
+  constructor() {
     classes(() =>
       mgnpDialogDescriptionVariants({
-        variant: this._overlay.variant(),
-        mode: this._overlay.mode(),
-        position: this._overlay.drawerPosition(),
+        variant: this.variant(),
+        mode: this.mode(),
+        position: this.drawerPosition(),
       })
     );
   }

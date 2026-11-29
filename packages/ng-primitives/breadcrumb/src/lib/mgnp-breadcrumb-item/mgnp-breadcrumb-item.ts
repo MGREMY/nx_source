@@ -32,10 +32,12 @@ export const [
 export class MgnpBreadcrumbItem {
   private readonly _breadcrumb = inject(MgnpBreadcrumb);
 
-  public readonly config = injectMgnpBreadcrumbItemConfig();
-  public readonly state = injectBreadcrumbItemState();
+  readonly config = injectMgnpBreadcrumbItemConfig();
+  readonly state = injectBreadcrumbItemState();
 
-  public constructor() {
-    classes(() => mgnpBreadcrumbItemVariants({ variant: this._breadcrumb.variant() }));
+  readonly variant = this._breadcrumb.variant;
+
+  constructor() {
+    classes(() => mgnpBreadcrumbItemVariants({ variant: this.variant() }));
   }
 }

@@ -37,14 +37,14 @@ export const [
   exportAs: 'mgnpDialogOverlay',
 })
 export class MgnpDialogOverlay {
-  public readonly config = injectMgnpDialogOverlayConfig();
-  public readonly state = injectDialogOverlayState();
+  readonly config = injectMgnpDialogOverlayConfig();
+  readonly state = injectDialogOverlayState();
 
-  public readonly variant = input<MgnpDialogOverlayCva['variant']>(this.config.variant);
-  public readonly mode = input<MgnpDialogOverlayCva['mode']>(this.config.mode);
-  public readonly drawerPosition = input<MgnpDialogOverlayCva['position']>(this.config.position);
+  readonly variant = input<MgnpDialogOverlayCva['variant']>(this.config.variant);
+  readonly mode = input<MgnpDialogOverlayCva['mode']>(this.config.mode);
+  readonly drawerPosition = input<MgnpDialogOverlayCva['position']>(this.config.position);
 
-  public constructor() {
+  constructor() {
     classes(() =>
       mgnpDialogOverlayVariants({
         variant: this.variant(),

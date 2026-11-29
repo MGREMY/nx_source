@@ -36,16 +36,17 @@ export const [mgnpAccordionVariants, provideMgnpAccordionConfig, injectMgnpAccor
 export class MgnpAccordion {
   private readonly _ngpAccordion = injectAccordionState();
 
-  public readonly config = injectMgnpAccordionConfig();
-  public readonly state = injectAccordionState();
+  readonly config = injectMgnpAccordionConfig();
+  readonly state = injectAccordionState();
 
-  public readonly variant = input<MgnpAccordionCva['variant']>(this.config.variant);
+  readonly variant = input<MgnpAccordionCva['variant']>(this.config.variant);
+  readonly orientation = this._ngpAccordion().orientation.asReadonly();
 
-  public constructor() {
+  constructor() {
     classes(() =>
       mgnpAccordionVariants({
         variant: this.variant(),
-        orientation: this._ngpAccordion().orientation(),
+        orientation: this.orientation(),
       })
     );
   }

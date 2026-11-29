@@ -29,10 +29,12 @@ export const [mgnpAvatarImageVariants, provideMgnpAvatarImageConfig, injectMgnpA
 export class MgnpAvatarImage {
   private readonly _avatar = inject(MgnpAvatar);
 
-  public readonly config = injectMgnpAvatarImageConfig();
-  public readonly state = injectAvatarImageState();
+  readonly config = injectMgnpAvatarImageConfig();
+  readonly state = injectAvatarImageState();
 
-  public constructor() {
-    classes(() => mgnpAvatarImageVariants({ variant: this._avatar.variant() }));
+  readonly variant = this._avatar.variant;
+
+  constructor() {
+    classes(() => mgnpAvatarImageVariants({ variant: this.variant() }));
   }
 }
