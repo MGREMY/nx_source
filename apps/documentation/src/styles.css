@@ -14,37 +14,18 @@
   --default-font-family: 'roboto';
 }
 
-@utility bg-state-* {
-  @variant data-hover {
-    @apply bg-[color-mix(in_srgb,--value(--background-color-*),var(--mg-state-hover-mix))];
-  }
-
-  @variant data-press {
-    @apply bg-[color-mix(in_srgb,--value(--background-color-*),var(--mg-state-active-mix))];
-  }
-
-  @variant data-disabled {
-    @apply opacity-50;
-    @apply cursor-default;
-  }
-}
-
-@utility bg-secondary-* {
-  @apply bg-[color-mix(in_srgb,--value(--background-color-*),light-dark(#000,#fff)_5%)];
-}
-
 @layer base {
-  @apply **:scrollbar-thumb-(--border-color-primary)/40;
+  @apply **:scrollbar-thumb-(--color-primary)/40;
 
   .prose {
     @apply transition-colors;
   }
 
   .prose .heading-anchor {
-    @apply inline-flex ml-2 text-placeholder! transition-colors;
+    @apply inline-flex ml-2 text-muted! transition-colors;
 
     @variant hover {
-      @apply text-ui!;
+      @apply text-default-foreground!;
     }
   }
 
@@ -52,7 +33,7 @@
   .shiki span {
     @apply transition-colors;
 
-    @apply bg-[color-mix(in_srgb,var(--mg-background-ui),light-dark(#000,#fff)_2%)]!;
+    @apply bg-[color-mix(in_srgb,var(--mg-default),light-dark(#000,#fff)_2%)]!;
 
     @variant dark {
       .shiki,

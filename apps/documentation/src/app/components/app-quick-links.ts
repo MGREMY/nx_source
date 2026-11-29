@@ -23,7 +23,7 @@ import { filter } from 'rxjs/operators';
       @for (link of links(); track link.id) {
         <li>
           <button
-            class="block h-8 cursor-pointer items-center truncate rounded-lg py-1.5 font-light text-secondary hover:text-accent transition-colors"
+            class="block h-8 cursor-pointer items-center truncate rounded-lg py-1.5 font-light text-default-foreground/75 hover:text-accent transition-colors"
             [class.pl-4]="link.level === 3">
             {{ link.text }}
           </button>

@@ -70,13 +70,15 @@ type ComponentGroup = {
             @for (hostDirective of directive.hostDirectives; track $index) {
               <h4 class="ml-4 mt-4 text-lg">
                 Host directive mapping -
-                <span class="font-normal text-secondary">{{ hostDirective.directive }}</span>
+                <span class="font-normal text-default-foreground/75">{{
+                  hostDirective.directive
+                }}</span>
               </h4>
 
               @if (hostDirective.inputs.length > 0 || hostDirective.outputs.length > 0) {
-                <div class="md:ml-8 mt-2 border border-ui rounded-md *:last:border-b-0">
+                <div class="md:ml-8 mt-2 border border-border rounded-md *:last:border-b-0">
                   <div
-                    class="grid grid-cols-[1fr] sm:grid-cols-[0.5fr_1fr] md:grid-cols-[0.5fr_1fr_1fr] border-b border-b-ui px-4 py-1 bg-[color-mix(in_srgb,var(--background-color-ui),var(--mg-state-hover-mix))]">
+                    class="grid grid-cols-[1fr] sm:grid-cols-[0.5fr_1fr] md:grid-cols-[0.5fr_1fr_1fr] border-b border-b-border px-4 py-1 bg-muted/10">
                     <span class="hidden sm:inline">Type</span>
                     <span>Name</span>
                     <span class="hidden md:inline">Forwarded to</span>
@@ -92,29 +94,31 @@ type ComponentGroup = {
 
                     <button
                       (click)="toggleRow(rowName)"
-                      class="overflow-hidden cursor-pointer w-full items-center text-start grid grid-cols-[1fr_auto] sm:grid-cols-[0.5fr_1fr_auto] md:grid-cols-[0.5fr_1fr_1fr_auto] border-b border-b-ui px-4 py-1">
+                      class="overflow-hidden cursor-pointer w-full items-center text-start grid grid-cols-[1fr_auto] sm:grid-cols-[0.5fr_1fr_auto] md:grid-cols-[0.5fr_1fr_1fr_auto] border-b border-b-border px-4 py-1">
                       <code class="hidden sm:inline font-semibold">Input</code>
-                      <code class="text-secondary">{{ name }}</code>
-                      <code class="hidden md:inline text-secondary">{{ forwardedTo }}</code>
+                      <code class="text-default-foreground/75">{{ name }}</code>
+                      <code class="hidden md:inline text-default-foreground/75">{{
+                        forwardedTo
+                      }}</code>
                       <ng-icon
                         class="transition-transform"
                         [ngClass]="{ 'rotate-180': expandedRows().includes(rowName) }"
                         name="heroChevronDownMini" />
                     </button>
                     <div
-                      class="px-4 py-2 bg-[color-mix(in_srgb,var(--background-color-ui),var(--mg-state-hover-mix))]"
+                      class="px-4 py-2 bg-muted/10"
                       [ngClass]="{
                         hidden: !expandedRows().includes(rowName),
                       }">
                       <dl class="overflow-x-auto text-start grid grid-cols-[1fr_3fr] gap-2.5">
                         <dt class="font-medium">Type</dt>
-                        <dd class="text-secondary">Input</dd>
+                        <dd class="text-default-foreground/75">Input</dd>
 
                         <dt class="font-medium">Name</dt>
-                        <dd class="text-secondary">{{ name }}</dd>
+                        <dd class="text-default-foreground/75">{{ name }}</dd>
 
                         <dt class="font-medium">Forwarded to</dt>
-                        <dd class="text-secondary">{{ forwardedTo }}</dd>
+                        <dd class="text-default-foreground/75">{{ forwardedTo }}</dd>
                       </dl>
                     </div>
                   }
@@ -129,29 +133,31 @@ type ComponentGroup = {
 
                     <button
                       (click)="toggleRow(rowName)"
-                      class="overflow-hidden cursor-pointer w-full text-start grid grid-cols-[1fr_auto] sm:grid-cols-[0.5fr_1fr_auto] md:grid-cols-[0.5fr_1fr_1fr_auto] border-b border-b-ui px-4 py-1">
+                      class="overflow-hidden cursor-pointer w-full text-start grid grid-cols-[1fr_auto] sm:grid-cols-[0.5fr_1fr_auto] md:grid-cols-[0.5fr_1fr_1fr_auto] border-b border-b-border px-4 py-1">
                       <code class="hidden sm:inline font-semibold">Output</code>
-                      <code class="text-secondary">{{ name }}</code>
-                      <code class="hidden md:inline text-secondary">{{ forwardedTo }}</code>
+                      <code class="text-default-foreground/75">{{ name }}</code>
+                      <code class="hidden md:inline text-default-foreground/75">{{
+                        forwardedTo
+                      }}</code>
                       <ng-icon
                         class="transition-transform"
                         [ngClass]="{ 'rotate-180': expandedRows().includes(rowName) }"
                         name="heroChevronDownMini" />
                     </button>
                     <div
-                      class="px-4 py-2 bg-[color-mix(in_srgb,var(--background-color-ui),var(--mg-state-hover-mix))]"
+                      class="px-4 py-2 bg-muted/10"
                       [ngClass]="{
                         hidden: !expandedRows().includes(rowName),
                       }">
                       <dl class="overflow-x-auto text-start grid grid-cols-[1fr_3fr] gap-2.5">
                         <dt class="font-medium">Type</dt>
-                        <dd class="text-secondary">Input</dd>
+                        <dd class="text-default-foreground/75">Input</dd>
 
                         <dt class="font-medium">Name</dt>
-                        <dd class="text-secondary">{{ name }}</dd>
+                        <dd class="text-default-foreground/75">{{ name }}</dd>
 
                         <dt class="font-medium">Forwarded to</dt>
-                        <dd class="text-secondary">{{ forwardedTo }}</dd>
+                        <dd class="text-default-foreground/75">{{ forwardedTo }}</dd>
                       </dl>
                     </div>
                   }
@@ -165,9 +171,9 @@ type ComponentGroup = {
           ) {
             <h4 class="ml-4 mt-4 text-lg font-semibold">Inputs</h4>
 
-            <div class="md:ml-8 mt-2 border border-ui rounded-md *:last:border-b-0">
+            <div class="md:ml-8 mt-2 border border-border rounded-md *:last:border-b-0">
               <div
-                class="grid grid-cols-[1fr_auto] sm:grid-cols-[0.75fr_1fr_auto] md:grid-cols-[0.75fr_1fr_2fr_1fr_auto] border-b border-b-ui px-4 py-1 bg-[color-mix(in_srgb,var(--background-color-ui),var(--mg-state-hover-mix))]">
+                class="grid grid-cols-[1fr_auto] sm:grid-cols-[0.75fr_1fr_auto] md:grid-cols-[0.75fr_1fr_2fr_1fr_auto] border-b border-b-border px-4 py-1 bg-muted/10">
                 <span>Name</span>
                 <span class="hidden sm:inline">Type</span>
                 <span class="hidden md:inline">Possible values</span>
@@ -186,30 +192,32 @@ type ComponentGroup = {
 
                 <button
                   (click)="toggleRow(rowName)"
-                  class="overflow-hidden cursor-pointer w-full items-center text-start grid grid-cols-[1fr_auto] sm:grid-cols-[0.75fr_1fr_auto] md:grid-cols-[0.75fr_1fr_2fr_1fr_auto] border-b border-b-ui px-4 py-1">
+                  class="overflow-hidden cursor-pointer w-full items-center text-start grid grid-cols-[1fr_auto] sm:grid-cols-[0.75fr_1fr_auto] md:grid-cols-[0.75fr_1fr_2fr_1fr_auto] border-b border-b-border px-4 py-1">
                   <code>{{ name }}</code>
-                  <code class="hidden sm:inline text-secondary">{{ type }}</code>
+                  <code class="hidden sm:inline text-default-foreground/75">{{ type }}</code>
                   <code class="hidden md:inline font-semibold">{{ possibleValues }}</code>
-                  <code class="hidden md:inline text-secondary">{{ input.defaultValue }}</code>
+                  <code class="hidden md:inline text-default-foreground/75">{{
+                    input.defaultValue
+                  }}</code>
                   <ng-icon
                     class="transition-transform"
                     [ngClass]="{ 'rotate-180': expandedRows().includes(rowName) }"
                     name="heroChevronDownMini" />
                 </button>
                 <div
-                  class="px-4 py-2 bg-[color-mix(in_srgb,var(--background-color-ui),var(--mg-state-hover-mix))]"
+                  class="px-4 py-2 bg-muted/10"
                   [ngClass]="{
                     hidden: !expandedRows().includes(rowName),
                   }">
                   <dl class="overflow-x-auto text-start grid grid-cols-[1fr_3fr] gap-2.5">
                     <dt class="font-medium">Type</dt>
-                    <dd class="text-secondary">{{ type }}</dd>
+                    <dd class="text-default-foreground/75">{{ type }}</dd>
 
                     <dt class="font-medium">Posssible values</dt>
-                    <dd class="text-secondary font-semibold">{{ possibleValues }}</dd>
+                    <dd class="text-default-foreground/75 font-semibold">{{ possibleValues }}</dd>
 
                     <dt class="font-medium">Default value</dt>
-                    <dd class="text-secondary font-semibold">{{ defaultValue }}</dd>
+                    <dd class="text-default-foreground/75 font-semibold">{{ defaultValue }}</dd>
                   </dl>
                 </div>
               }
@@ -221,9 +229,9 @@ type ComponentGroup = {
           ) {
             <h4 class="ml-4 mt-4 text-lg font-semibold">Ouputs</h4>
 
-            <div class="md:ml-8 mt-2 border border-ui rounded-md *:last:border-b-0">
+            <div class="md:ml-8 mt-2 border border-border rounded-md *:last:border-b-0">
               <div
-                class="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_auto] border-b border-b-ui px-2 py-1 bg-[color-mix(in_srgb,var(--background-color-ui),var(--mg-state-hover-mix))]">
+                class="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_auto] border-b border-b-border px-2 py-1 bg-muted/10">
                 <span>Name</span>
                 <span class="hidden sm:inline">Type</span>
               </div>
@@ -238,22 +246,22 @@ type ComponentGroup = {
 
                 <button
                   (click)="toggleRow(rowName)"
-                  class="overflow-hidden cursor-pointer w-full items-center text-start grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_auto] border-b border-b-ui px-4 py-1">
+                  class="overflow-hidden cursor-pointer w-full items-center text-start grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_auto] border-b border-b-border px-4 py-1">
                   <code>{{ name }}</code>
-                  <code class="hidden sm:inline text-secondary">{{ type }}</code>
+                  <code class="hidden sm:inline text-default-foreground/75">{{ type }}</code>
                   <ng-icon
                     class="transition-transform"
                     [ngClass]="{ 'rotate-180': expandedRows().includes(rowName) }"
                     name="heroChevronDownMini" />
                 </button>
                 <div
-                  class="px-4 py-2 bg-[color-mix(in_srgb,var(--background-color-ui),var(--mg-state-hover-mix))]"
+                  class="px-4 py-2 bg-muted/10"
                   [ngClass]="{
                     hidden: !expandedRows().includes(rowName),
                   }">
                   <dl class="overflow-x-auto text-start grid grid-cols-[1fr_3fr] gap-2.5">
                     <dt class="font-medium">Type</dt>
-                    <dd class="text-secondary">{{ type }}</dd>
+                    <dd class="text-default-foreground/75">{{ type }}</dd>
                   </dl>
                 </div>
               }
@@ -263,9 +271,9 @@ type ComponentGroup = {
           @if (directive.host && directive.host.length > 0) {
             <h4 class="ml-4 mt-4 text-lg font-semibold">CSS</h4>
 
-            <div class="md:ml-8 mt-2 border border-ui rounded-md *:last:border-b-0">
+            <div class="md:ml-8 mt-2 border border-border rounded-md *:last:border-b-0">
               <div
-                class="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_auto] border-b border-b-ui px-4 py-1 bg-[color-mix(in_srgb,var(--background-color-ui),var(--mg-state-hover-mix))]">
+                class="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_auto] border-b border-b-border px-4 py-1 bg-muted/10">
                 <span>Class</span>
                 <span class="hidden sm:inline">Custom class</span>
               </div>
@@ -281,25 +289,27 @@ type ComponentGroup = {
 
                   <button
                     (click)="toggleRow(rowName)"
-                    class="overflow-hidden cursor-pointer w-full items-center text-start grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_auto] border-b border-b-ui px-4 py-1">
-                    <code class="text-secondary">{{ class }}</code>
-                    <code class="hidden sm:inline text-secondary">{{ customClass }}</code>
+                    class="overflow-hidden cursor-pointer w-full items-center text-start grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_auto] border-b border-b-border px-4 py-1">
+                    <code class="text-default-foreground/75">{{ class }}</code>
+                    <code class="hidden sm:inline text-default-foreground/75">{{
+                      customClass
+                    }}</code>
                     <ng-icon
                       class="transition-transform"
                       [ngClass]="{ 'rotate-180': expandedRows().includes(rowName) }"
                       name="heroChevronDownMini" />
                   </button>
                   <div
-                    class="px-4 py-2 bg-[color-mix(in_srgb,var(--background-color-ui),var(--mg-state-hover-mix))]"
+                    class="px-4 py-2 bg-muted/10"
                     [ngClass]="{
                       hidden: !expandedRows().includes(rowName),
                     }">
                     <dl class="overflow-x-auto text-start grid grid-cols-[1fr_3fr] gap-2.5">
                       <dt class="font-medium">Class</dt>
-                      <dd class="text-secondary">{{ class }}</dd>
+                      <dd class="text-default-foreground/75">{{ class }}</dd>
 
                       <dt class="font-medium">Custom class</dt>
-                      <dd class="text-secondary">{{ customClass }}</dd>
+                      <dd class="text-default-foreground/75">{{ customClass }}</dd>
                     </dl>
                   </div>
                 }
@@ -308,7 +318,7 @@ type ComponentGroup = {
           }
 
           @if ($index < metadata.directives.length - 1) {
-            <div class="h-px my-8 bg-(--border-color-ui) border-0"></div>
+            <div class="h-px my-8 bg-border border-0"></div>
           }
         }
       }
@@ -316,7 +326,7 @@ type ComponentGroup = {
   `,
   providers: [provideIcons({ heroChevronDownMini })],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'not-prose text-ui' },
+  host: { class: 'not-prose text-default-foreground' },
 })
 export class AppMetadata {
   private readonly elementRef = inject(ElementRef<HTMLElement>);
