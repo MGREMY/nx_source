@@ -1,10 +1,8 @@
 # Add files here to ignore them from prettier formatting
 /dist
+/tmp
 /coverage
-/.nx/cache
-/.nx/workspace-data
-.angular
-node_modules/
+/.nx
+/.angular
 pnpm-lock.yaml
-
-.nx/self-healing
+dependency-graph.svg
