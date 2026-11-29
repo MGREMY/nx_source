@@ -1,3 +1,4 @@
+import { formatTask } from '../../utils/format-task';
 import { addAngularApp } from './lib/add-angular-app';
 import { addDocker } from './lib/add-docker';
 import { addMgremy } from './lib/add-mgremy';
@@ -69,6 +70,8 @@ export async function appGenerator(tree: Tree, options: AppGeneratorSchema) {
 
   if (!normalizedOptions.skipFormat) {
     await formatFiles(tree);
+    // After the install: prettier may not be available yet in a new workspace
+    tasks.push(formatTask(tree, ['.']));
   }
 
   return runTasksInSerial(...tasks);

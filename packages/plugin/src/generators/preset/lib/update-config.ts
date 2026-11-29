@@ -92,6 +92,7 @@ export function updateConfig(tree: Tree, options: NormalizedOptions): GeneratorC
       '@commitlint/config-conventional': '^20.4.3',
       'dependency-cruiser': '^17.3.8',
       husky: '^9.1.7',
+      prettier: '^3.6.2',
       'lint-staged': '^17.0.8',
     }
   );

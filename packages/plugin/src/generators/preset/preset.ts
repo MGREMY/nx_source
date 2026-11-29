@@ -1,3 +1,4 @@
+import { formatTask } from '../../utils/format-task';
 import { addCi } from './lib/add-ci';
 import { addFiles } from './lib/add-files';
 import { addPnpmConfig } from './lib/add-pnpm-config';
@@ -26,6 +27,8 @@ export async function presetGenerator(tree: Tree, options: PresetGeneratorSchema
   }
 
   await formatFiles(tree);
+  // After the install: prettier is not available yet in a new workspace
+  tasks.push(formatTask(tree, ['.']));
 
   return runTasksInSerial(...tasks);
 }
