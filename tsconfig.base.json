@@ -55,7 +55,8 @@
       "@mgremy/core/types": ["./packages/core/types/src/index.ts"],
       "@mgremy/core/utils": ["./packages/core/utils/src/index.ts"],
       "@mgremy/plugin": ["./packages/plugin/src/index.ts"],
-      "@mgremy/nx-source-plugin": ["./tools/nx-source-plugin/src/index.ts"]
+      "@mgremy/nx-source-plugin": ["./tools/nx-source-plugin/src/index.ts"],
+      "@mgremy/core/validators": ["./packages/core/validators/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]
