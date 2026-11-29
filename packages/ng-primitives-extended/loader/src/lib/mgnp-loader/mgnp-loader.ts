@@ -1,11 +1,19 @@
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
+
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+
+export type MgnpLoaderCva = Record<never, never>;
+
+export const [mgnpLoaderVariants, provideMgnpLoaderConfig, injectMgnpLoaderConfig] =
+  createMgnpComponent<MgnpLoaderCva>('loader', {});
 
 @Component({
   selector: 'mgnp-loader',
   imports: [],
   template: `
     <svg
-      class="mgnp-loader-svg mgnp-c-loader-svg"
+      class="mgnp-loader-svg"
       aria-hidden="true"
       viewBox="0 0 100 101"
       fill="none"
@@ -22,9 +30,11 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   providers: [],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    'data-mgnp-loader': '',
-    class: 'mgnp-loader mgnp-c-loader',
     role: 'status',
   },
 })
-export class MgnpLoader {}
+export class MgnpLoader {
+  constructor() {
+    classes(() => mgnpLoaderVariants());
+  }
+}
