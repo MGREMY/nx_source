@@ -1,0 +1,14 @@
+@layer components {
+  .mgnp-navbar {
+    @apply flex flex-wrap items-center gap-8;
+    @apply mx-auto p-4;
+    @apply max-w-[100vw];
+    @apply border-b;
+  }
+
+  /* Variant */
+  .mgnp-navbar-variant-default {
+    @apply bg-default;
+    @apply border-border;
+  }
+}
