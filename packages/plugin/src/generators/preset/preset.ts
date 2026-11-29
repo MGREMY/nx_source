@@ -17,7 +17,7 @@ export async function presetGenerator(tree: Tree, options: PresetGeneratorSchema
   const normalizedOptions = normalizeOptions(options);
 
   addFiles(tree, normalizedOptions);
-  updateConfig(tree, normalizedOptions);
+  tasks.push(updateConfig(tree, normalizedOptions));
 
   if (normalizedOptions.ci !== 'none') {
     addCi(tree, normalizedOptions);

@@ -4,41 +4,59 @@ import { PresetGeneratorSchema } from './schema';
 import { joinPathFragments, readNxJson, readProjectConfiguration, Tree } from '@nx/devkit';
 import { createTreeWithEmptyWorkspace } from '@nx/devkit/testing';
 
-const SECONDS = 1000;
+describe('preset generator', () => {
+  let tree: Tree;
+  const options: PresetGeneratorSchema = { ci: 'github' };
 
-describe(
-  'preset generator',
-  () => {
-    let tree: Tree;
-    const options: PresetGeneratorSchema = { ci: 'github' };
-
-    beforeEach(async () => {
-      tree = createTreeWithEmptyWorkspace({
-        layout: 'apps-libs',
-      });
-
-      await presetGenerator(tree, options);
+  beforeEach(async () => {
+    tree = createTreeWithEmptyWorkspace({
+      layout: 'apps-libs',
     });
 
-    it('should have nx configuration done', async () => {
-      const nxConfig = readNxJson(tree);
+    await presetGenerator(tree, options);
+  });
 
-      expect(nxConfig).toBeDefined();
+  it('should have nx configuration done', async () => {
+    const nxConfig = readNxJson(tree);
 
-      expect(nxConfig?.analytics).toEqual(false);
-      expect(nxConfig?.neverConnectToCloud).toEqual(true);
-    });
+    expect(nxConfig).toBeDefined();
 
-    it('should have required files', async () => {
-      const eslintFolderChildren = tree.children(joinPathFragments('tools', 'eslint'));
+    expect(nxConfig?.analytics).toEqual(false);
+    expect(nxConfig?.neverConnectToCloud).toEqual(true);
+  });
 
-      expect(eslintFolderChildren).toContain('angular.config.mjs');
-      expect(eslintFolderChildren).toContain('base.config.mjs');
-    });
+  it('should have required files', async () => {
+    const eslintFolderChildren = tree.children(joinPathFragments('tools', 'eslint'));
 
-    it('should have github ci configuration done', async () => {
-      expect(tree.exists(joinPathFragments('.github', 'workflows', 'pull_request.yml'))).toBeTruthy();
-    });
-  },
-  15 * SECONDS
-);
+    expect(eslintFolderChildren).toContain('angular.config.mjs');
+
+    for (const file of [
+      '.gitattributes',
+      '.nvmrc',
+      '.dockerignore',
+      '.prettierignore',
+      'eslint.config.mjs',
+      'dependency-cruiser.mjs',
+      'commitlint.config.mjs',
+      '.husky/pre-commit',
+      '.husky/commit-msg',
+    ]) {
+      expect(tree.exists(file), file).toBeTruthy();
+    }
+  });
+
+  it('should configure the package.json', async () => {
+    const packageJson = JSON.parse(tree.read('package.json', 'utf-8') ?? '{}');
+
+    expect(packageJson.packageManager).toMatch(/^pnpm@/);
+    expect(packageJson.scripts['lint:deps']).toBeDefined();
+    expect(packageJson.scripts['format:check']).toBeDefined();
+    expect(packageJson['lint-staged']).toBeDefined();
+    expect(packageJson.devDependencies['dependency-cruiser']).toBeDefined();
+    expect(packageJson.devDependencies.husky).toBeDefined();
+  });
+
+  it('should have github ci configuration done', async () => {
+    expect(tree.exists(joinPathFragments('.github', 'workflows', 'pull_request.yml'))).toBeTruthy();
+  });
+});

@@ -1,0 +1,15 @@
+# Only the sources are needed: dependencies are installed and the app is built inside the image
+**/node_modules
+dist
+tmp
+coverage
+.nx
+.angular
+.git
+.github
+.husky
+.vscode
+.idea
+.claude
+dependency-graph.svg
+*.log
