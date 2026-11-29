@@ -2,7 +2,6 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
   name: 'enumKeyValuePair',
-  standalone: true,
   pure: true,
 })
 export class EnumKeyValuePairPipe implements PipeTransform {

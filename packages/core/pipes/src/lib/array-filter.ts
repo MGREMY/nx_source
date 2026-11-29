@@ -2,7 +2,6 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
   name: 'arrayFilter',
-  standalone: true,
   pure: true,
 })
 export class ArrayFilterPipe<T> implements PipeTransform {
