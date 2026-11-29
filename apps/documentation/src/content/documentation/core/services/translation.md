@@ -6,38 +6,56 @@ sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/core/src/lib/
 
 # Translation
 
-**TRANSLATION_SERVICE** is an **InjectionToken**, providing a way to store user or application data,
-and to retrieve it.
+**TRANSLATION_SERVICE** is an **InjectionToken**, handling the current language and the translations
+of the application.
 
 ## Configuration
 
-In order to configure **TRANSLATION_SERVICE**, you need to call **provideTranslationConfig()**. You
-can give it a custom **ITranslationService** implementation.
+Call **provideTranslationConfig()**. It requires **provideHttpClient()**, **provideConfig()** and
+**provideStorageConfig()**. You can give it a custom **ITranslationService** implementation.
 
 > The default implementation uses [ngx-translate](https://ngx-translate.org) as a backend.
 
 ```typescript
+import localeEn from '@angular/common/locales/en';
+import localeFr from '@angular/common/locales/fr';
+
 export const appConfig: ApplicationConfig = {
-  providers: [provideTranslationConfig()],
+  providers: [
+    provideTranslationConfig({
+      languages: [
+        { code: 'en-US', locale: localeEn },
+        { code: 'fr-FR', locale: localeFr },
+      ],
+    }),
+  ],
 };
 ```
 
-This is the default **TRANSLATION_SERVICE** provider :
+An app initializer loads the current language before the first render: the stored choice, then
+**defaultLanguage** from **CONFIG_SERVICE**, then the first available language. The `lang` attribute
+of `<html>` follows the current language.
+
+### Parameters
+
+|   name    |             type              |     default value      |
+| :-------: | :---------------------------: | :--------------------: |
+|  service  | **Type<ITranslationService>** | **TranslationService** |
+| languages |   **TranslationLanguage[]**   |  **en-US**, **fr-FR**  |
+|   path    |          **string**           |       **i18n/**        |
+
+- Each language code is also the name of its translation file: **i18n/en-US.json**. The files are
+  loaded relative to the base href, through **HttpBackend** (the application interceptors do not
+  apply to them).
+- The **locale** of a language (`@angular/common/locales/*`) is registered for the pipes (date,
+  number...).
+
+## Usage
 
 ```typescript
-export function provideTranslationConfig(options?: {
-  service?: Type<ITranslationService>;
-}): (Provider | EnvironmentProviders)[] {
-  registerLocaleData(localeFR);
-  registerLocaleData(localeUS);
+const translationService = inject(TRANSLATION_SERVICE);
 
-  return [
-    provideHttpClient(),
-    provideTranslateService({
-      loader: provideTranslateHttpLoader({ prefix: '/i18n', suffix: '.json' }),
-    }),
-    { provide: TRANSLATION_SERVICE, useClass: options?.service ?? TranslationService },
-    provideAppInitializer(() => inject(TRANSLATION_SERVICE).init()),
-  ];
-}
+translationService.currentLanguage(); // Signal<string>
+translationService.setLanguage('fr-FR'); // ignored (with a warning) when not in `languages`
+translationService.instant('some.key', { name: 'John' });
 ```
