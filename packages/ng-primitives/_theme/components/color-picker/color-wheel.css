@@ -9,7 +9,7 @@
     mask: radial-gradient(
       farthest-side,
       transparent calc(100% - --spacing(6.5)),
-      var(--background-color-ui) calc(100% - --spacing(6.5))
+      #000 calc(100% - --spacing(6.5))
     );
   }
 

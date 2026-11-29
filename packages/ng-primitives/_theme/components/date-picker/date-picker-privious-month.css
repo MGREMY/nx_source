@@ -3,7 +3,7 @@
   .mgnp-date-picker-next-month {
     all: unset;
     @apply mgnp-focus;
-    @apply bg-ui;
+    @apply bg-default;
     @apply flex items-center justify-center size-8;
     @apply rounded-md border;
   }
