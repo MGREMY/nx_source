@@ -1,13 +1,17 @@
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
+
 import { Directive } from '@angular/core';
 import { injectPasswordState, NgpPassword, providePasswordState } from 'ng-primitives/password';
+
+export type MgnpPasswordCva = Record<never, never>;
+
+export const [mgnpPasswordVariants, provideMgnpPasswordConfig, injectMgnpPasswordConfig] =
+  createMgnpComponent<MgnpPasswordCva>('password', {});
 
 @Directive({
   selector: '[mgnpPassword]',
   providers: [providePasswordState()],
-  host: {
-    class: 'mgnp-password mgnp-c-password',
-    'data-mgnp-password': '',
-  },
   hostDirectives: [
     {
       directive: NgpPassword,
@@ -22,4 +26,8 @@ import { injectPasswordState, NgpPassword, providePasswordState } from 'ng-primi
 })
 export class MgnpPassword {
   readonly state = injectPasswordState();
+
+  constructor() {
+    classes(() => mgnpPasswordVariants());
+  }
 }
