@@ -1,184 +1,142 @@
-import { CONFIG_SERVICE } from './app-config';
-
+import { DOCUMENT, Location } from '@angular/common';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import {
+  computed,
   EnvironmentProviders,
   inject,
   Injectable,
   InjectionToken,
   provideAppInitializer,
   Provider,
-  signal,
   Signal,
+  signal,
   Type,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { AUTH_CONFIG, AuthConfig, OAuthService, provideOAuthClient } from 'angular-oauth2-oidc';
-import { jwtDecode } from 'jwt-decode';
-import { filter, from, map, Observable, tap } from 'rxjs';
+import { catchError, map, Observable, of, tap } from 'rxjs';
 
 export const AUTH_SERVICE = new InjectionToken<IAuthService>('AUTH_SERVICE');
+export const AUTH_CONFIG = new InjectionToken<AuthConfig>('AUTH_CONFIG');
 
-export interface IdToken {
-  sub: string;
-  iss: string;
-  aud: string | string[];
-  exp: number;
-  iat: number;
-  name?: string;
-  given_name?: string;
-  family_name?: string;
-  email?: string;
-  email_verified?: boolean;
-  preferred_username?: string;
-  [key: string]: unknown;
+/** BFF endpoints. The session lives in an HttpOnly cookie handled by the BFF: the browser never sees a token. */
+export interface AuthConfig {
+  /** Returns the session's user, 401 when there is no session */
+  userUrl: string;
+  /** Starts the login flow, then redirects to the `returnUrl` query parameter */
+  loginUrl: string;
 }
 
-export interface AccessToken {
-  exp: number;
-  iat: number;
-  jti: string | undefined;
-  iss: string;
-  aud: string;
+/** User returned by the BFF user endpoint */
+export interface BffUser {
   sub: string;
-  typ: string | undefined;
-  azp: string | undefined;
-  sid: string | undefined;
-  acr: string | undefined;
-  'allowed-origins': string[] | undefined;
-  realm_access: Record<string, string[]> | undefined;
-  scope: string | undefined;
-  email_verified: boolean | undefined;
+  name?: string | undefined;
+  email?: string | undefined;
   roles: string[] | undefined;
-  name: string | undefined;
-  preferred_username: string | undefined;
-  given_name: string | undefined;
-  family_name: string | undefined;
-  email: string | undefined;
+  /** Logout URL given by the BFF (it carries the session id and the anti-forgery value) */
+  logoutUrl: string;
 }
 
 export interface IAuthService {
-  isAuthenticated: Signal<boolean>;
+  readonly user: Signal<BffUser | undefined>;
+  readonly isAuthenticated: Signal<boolean>;
 
+  /** Loads the session's user; called by an app initializer, never errors */
   init(): Observable<void>;
-
-  getIdToken(): IdToken;
-
-  getAccessToken(): string;
-
-  getDecodedAccessToken(): AccessToken | undefined;
 
   hasRoles(roles: string): boolean;
   hasRoles(roles: string[], mode: 'any' | 'all'): boolean;
 
-  login(): void;
+  /** Redirects to the BFF login, coming back to `routerUrl` (an app route) or, by default, to the current page */
+  login(routerUrl?: string): void;
 
   logout(): void;
+
+  /** Forgets the user without calling the BFF (e.g. after a 401 from the API) */
+  clear(): void;
 }
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class AuthService implements IAuthService {
-  private readonly _authService = inject(OAuthService);
+  private readonly _http = inject(HttpClient);
+  private readonly _location = inject(Location);
+  private readonly _document = inject(DOCUMENT);
+  private readonly _config = inject(AUTH_CONFIG);
 
-  private readonly _isAuthenticated = signal(this._authService.hasValidAccessToken());
-  public readonly isAuthenticated = this._isAuthenticated.asReadonly();
+  private readonly _user = signal<BffUser | undefined>(undefined);
 
-  constructor() {
-    this._authService.configure(inject(AUTH_CONFIG));
-    this._authService.setupAutomaticSilentRefresh();
+  readonly user = this._user.asReadonly();
+  readonly isAuthenticated = computed(() => this._user() !== undefined);
 
-    this._authService.events
-      .pipe(
-        takeUntilDestroyed(),
-        filter((event) => event.type == 'token_received'),
-        tap(() => this._isAuthenticated.set(true))
-      )
-      .subscribe();
-
-    this._authService.events
-      .pipe(
-        takeUntilDestroyed(),
-        filter((event) => event.type == 'logout' || event.type == 'token_expires'),
-        tap(() => this._isAuthenticated.set(false))
-      )
-      .subscribe();
-  }
-
+  /**
+   * Loads the session's user. Never errors: without a usable session the user is considered anonymous.
+   * A 401 is the normal "no session" answer; any other failure is logged.
+   */
   init(): Observable<void> {
-    return from(this._authService.loadDiscoveryDocumentAndTryLogin()).pipe(map(() => void 0));
-  }
+    return this._http.get<BffUser>(this._config.userUrl).pipe(
+      tap((user) => this._user.set(user)),
+      catchError((error: unknown) => {
+        if (!(error instanceof HttpErrorResponse && error.status === 401)) {
+          console.error('Unable to load the session user', error);
+        }
 
-  getIdToken(): IdToken {
-    return this._authService.getIdentityClaims() as IdToken;
-  }
-
-  getAccessToken(): string {
-    return this._authService.getAccessToken();
-  }
-
-  getDecodedAccessToken(): AccessToken | undefined {
-    const accessToken = this.getAccessToken();
-
-    try {
-      return jwtDecode<AccessToken>(accessToken);
-    } catch (error) {
-      console.warn(error);
-      return undefined;
-    }
+        this._user.set(undefined);
+        return of(undefined);
+      }),
+      map(() => void 0)
+    );
   }
 
   hasRoles(roles: string): boolean;
   hasRoles(roles: string[], mode: 'any' | 'all'): boolean;
   hasRoles(roles: string | string[], mode: 'any' | 'all' = 'any'): boolean {
-    if (this._isAuthenticated() === false) return false;
+    const userRoles = this._user()?.roles ?? [];
 
-    const accessToken = this.getDecodedAccessToken();
-
-    if (accessToken?.roles == undefined) return false;
-
-    if (Array.isArray(roles)) {
-      if (mode === 'any') {
-        return accessToken.roles.some((role) => roles.includes(role));
-      } else {
-        return accessToken.roles.filter((role) => roles.includes(role)).length === roles.length;
-      }
-    } else {
-      return accessToken.roles.includes(roles);
+    if (!Array.isArray(roles)) {
+      return userRoles.includes(roles);
     }
+
+    return mode === 'any'
+      ? roles.some((role) => userRoles.includes(role))
+      : roles.every((role) => userRoles.includes(role));
   }
 
-  login(): void {
-    return this._authService.initLoginFlow();
+  login(routerUrl?: string): void {
+    const location = this._document.location;
+    const returnUrl =
+      routerUrl !== undefined
+        ? this._location.prepareExternalUrl(routerUrl)
+        : `${location.pathname}${location.search}`;
+
+    location.href = `${this._config.loginUrl}?returnUrl=${encodeURIComponent(returnUrl)}`;
   }
 
   logout(): void {
-    return this._authService.logOut();
+    const user = this._user();
+    if (user) this._document.location.href = user.logoutUrl;
+  }
+
+  clear(): void {
+    this._user.set(undefined);
   }
 }
 
+/**
+ * Provides the BFF authentication. Requires `provideHttpClient()` in the application.
+ *
+ * @param options.userUrl - Defaults to `/bff/user`
+ * @param options.loginUrl - Defaults to `/bff/login`
+ */
 export function provideAuthConfig(options?: {
   service?: Type<IAuthService>;
-  authConfig?: AuthConfig;
+  userUrl?: string;
+  loginUrl?: string;
 }): (Provider | EnvironmentProviders)[] {
   return [
-    provideOAuthClient(),
     {
       provide: AUTH_CONFIG,
-      useFactory: () => {
-        const configService = inject(CONFIG_SERVICE);
-
-        return (
-          options?.authConfig ??
-          ({
-            issuer: `${configService.authUrl}/realms/${configService.authRealm}`,
-            clientId: configService.authClientId,
-            responseType: 'code',
-            scope: 'openid offline_access',
-            redirectUri: configService.appUrl,
-            showDebugInformation: false,
-          } as AuthConfig)
-        );
-      },
-      deps: [CONFIG_SERVICE],
+      useValue: {
+        userUrl: options?.userUrl ?? '/bff/user',
+        loginUrl: options?.loginUrl ?? '/bff/login',
+      } satisfies AuthConfig,
     },
     { provide: AUTH_SERVICE, useClass: options?.service ?? AuthService },
     provideAppInitializer(() => inject(AUTH_SERVICE).init()),

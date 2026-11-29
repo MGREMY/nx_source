@@ -2,16 +2,22 @@ import { AUTH_SERVICE } from '@mgremy/core';
 import { hasProperty } from '@mgremy/core/utils';
 
 import { inject } from '@angular/core';
-import { ActivatedRouteSnapshot, CanActivateFn, Router } from '@angular/router';
+import {
+  ActivatedRouteSnapshot,
+  CanActivateFn,
+  Router,
+  RouterStateSnapshot,
+} from '@angular/router';
 
-export const authGuard: CanActivateFn = () => {
+/** Lets authenticated users in; anonymous users are sent to the login, coming back to the requested page */
+export const authGuard: CanActivateFn = (_: ActivatedRouteSnapshot, state: RouterStateSnapshot) => {
   const authService = inject(AUTH_SERVICE);
 
   if (authService.isAuthenticated()) {
     return true;
   }
 
-  authService.login();
+  authService.login(state.url);
   return false;
 };
 

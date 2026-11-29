@@ -49,7 +49,6 @@
       ],
       "@mgremy/core": ["./packages/core/src/index.ts"],
       "@mgremy/core/guards": ["./packages/core/guards/src/index.ts"],
-      "@mgremy/core/interceptors": ["./packages/core/interceptors/src/index.ts"],
       "@mgremy/core/models": ["./packages/core/models/src/index.ts"],
       "@mgremy/core/pipes": ["./packages/core/pipes/src/index.ts"],
       "@mgremy/core/resolvers": ["./packages/core/resolvers/src/index.ts"],

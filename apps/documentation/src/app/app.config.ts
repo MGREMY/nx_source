@@ -9,7 +9,6 @@ import {
   provideStorageConfig,
   provideThemeConfig,
 } from '@mgremy/core';
-import { langInterceptor } from '@mgremy/core/interceptors';
 
 import { provideNgIconsConfig } from '@ng-icons/core';
 
@@ -35,7 +34,7 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(),
     provideClientHydration(),
     provideBrowserGlobalErrorListeners(),
-    provideHttpClient(withFetch(), withInterceptors([langInterceptor, requestContextInterceptor])),
+    provideHttpClient(withFetch(), withInterceptors([requestContextInterceptor])),
     provideFileRouter(withComponentInputBinding()),
     provideContent(withMarkdownRenderer(), withShikiHighlighter()),
     provideNgIconsConfig({
