@@ -98,7 +98,8 @@ export function updateTasks(tree: Tree, options: NormalizedOptions) {
     tsconfig.compilerOptions = tsconfig.compilerOptions ?? {};
     tsconfig.compilerOptions.paths = {
       ...tsconfig.compilerOptions.paths,
-      [`@${options.name}/*`]: [joinPathFragments(appDir, 'src', 'app', '*')],
+      // Leading ./: non-relative paths require a baseUrl
+      [`@${options.name}/*`]: [`./${joinPathFragments(appDir, 'src', 'app', '*')}`],
     };
 
     return tsconfig;

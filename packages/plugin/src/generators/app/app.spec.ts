@@ -101,6 +101,9 @@ describe('app generator', () => {
       expect(dockerFolderChildren).toContain('nginx.conf');
       expect(dockerFolderChildren).toContain('runtime-config.sh');
       expect(dockerFolderChildren).toContain('security-headers.conf');
+      expect(tree.read(joinPathFragments('docker', options.name, 'Dockerfile'), 'utf-8')).toContain(
+        `/app/dist/apps/${options.name}/browser/`
+      );
     });
 
     it('should update application files', async () => {
@@ -118,6 +121,8 @@ describe('app generator', () => {
       expect(tree.exists(joinPathFragments(srcFolderPath, 'styles', 'styles.css'))).toBeTruthy();
       expect(tree.exists(joinPathFragments(srcFolderPath, 'fonts', 'roboto.ttf'))).toBeTruthy();
       expect(tree.exists(joinPathFragments(srcFolderPath, 'styles.css'))).toBeFalsy();
+      expect(tree.exists(joinPathFragments(srcFolderPath, 'app', 'nx-welcome.ts'))).toBeFalsy();
+      expect(tree.read(joinPathFragments(srcFolderPath, 'app', 'app.ts'), 'utf-8')).toContain('RouterOutlet');
 
       expect(tree.read(joinPathFragments(srcFolderPath, 'main.ts'), 'utf-8')).toContain('loadRuntimeConfig');
       expect(tree.read(joinPathFragments(srcFolderPath, 'app', 'app.config.ts'), 'utf-8')).toContain(
@@ -158,7 +163,7 @@ describe('app generator', () => {
       const tsconfig = JSON.parse(tree.read('tsconfig.base.json', 'utf-8') ?? '{}');
 
       expect(tsconfig.compilerOptions.paths[`@${options.name}/*`]).toEqual([
-        joinPathFragments('apps', options.name, 'src', 'app', '*'),
+        `./${joinPathFragments('apps', options.name, 'src', 'app', '*')}`,
       ]);
     });
 

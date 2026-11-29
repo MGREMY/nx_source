@@ -18,6 +18,8 @@ export function addMgremy(tree: Tree, options: NormalizedOptions) {
     readFileSync(joinPathFragments(__dirname, '_files', 'roboto.ttf'))
   );
 
-  // Replaced by src/styles/styles.css
+  // Replaced by src/styles/styles.css and the minimal App component (app.ts, app.html)
   tree.delete(joinPathFragments(appDir, 'src', 'styles.css'));
+  tree.delete(joinPathFragments(appDir, 'src', 'app', 'app.css'));
+  tree.delete(joinPathFragments(appDir, 'src', 'app', 'nx-welcome.ts'));
 }
