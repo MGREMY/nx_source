@@ -2,40 +2,60 @@ import type { NormalizedOptions } from '../normalized-options';
 
 import { getWorkspaceLayout, joinPathFragments, updateJson, type Tree } from '@nx/devkit';
 
+/** The application is served under /app/: the BFF gateway routes /app/** to the front */
+export const BASE_HREF = '/app/';
+
 export function updateTasks(tree: Tree, options: NormalizedOptions) {
-  const appsDir = getWorkspaceLayout(tree).appsDir;
+  const appDir = joinPathFragments(getWorkspaceLayout(tree).appsDir, options.name);
 
-  updateJson(tree, joinPathFragments(appsDir, options.name, 'project.json'), (pkgJson) => {
-    pkgJson.targets = pkgJson.targets ?? {};
+  updateJson(tree, joinPathFragments(appDir, 'project.json'), (projectJson) => {
+    projectJson.targets = projectJson.targets ?? {};
 
-    delete pkgJson.targets['serve-static'];
+    delete projectJson.targets['serve-static'];
+    // Inferred by the @nx/eslint/plugin
+    delete projectJson.targets['lint'];
 
-    pkgJson.targets.build.options.assets = [
+    const build = projectJson.targets.build;
+    build.options.baseHref = BASE_HREF;
+    build.options.assets = [
       {
         glob: '**/*',
-        input: joinPathFragments(appsDir, options.name, 'public'),
+        input: joinPathFragments(appDir, 'public'),
         output: '.',
       },
     ];
-    pkgJson.targets.build.options.styles = [joinPathFragments(appsDir, options.name, 'public', 'css', 'styles.css')];
-    pkgJson.targets.build.configurations.production.fileReplacements = [
+    build.options.styles = [joinPathFragments(appDir, 'src', 'styles', 'styles.css')];
+    build.configurations.production.fileReplacements = [
       {
-        replace: joinPathFragments(appsDir, options.name, 'src', 'environments', 'environment.ts'),
-        with: joinPathFragments(appsDir, options.name, 'src', 'environments', 'environment.production.ts'),
+        replace: joinPathFragments(appDir, 'src', 'environments', 'environment.ts'),
+        with: joinPathFragments(appDir, 'src', 'environments', 'environment.production.ts'),
       },
     ];
-    pkgJson.targets.build.configurations.development.fileReplacements = [
+    build.configurations.development.fileReplacements = [
       {
-        replace: joinPathFragments(appsDir, options.name, 'src', 'environments', 'environment.ts'),
-        with: joinPathFragments(appsDir, options.name, 'src', 'environments', 'environment.development.ts'),
+        replace: joinPathFragments(appDir, 'src', 'environments', 'environment.ts'),
+        with: joinPathFragments(appDir, 'src', 'environments', 'environment.development.ts'),
       },
     ];
-    pkgJson.targets.build.defaultConfiguration = 'production';
+    build.defaultConfiguration = 'production';
 
-    pkgJson.targets.serve.configurations.production.buildTarget = `${options.name}:build:production`;
-    pkgJson.targets.serve.configurations.development.buildTarget = `${options.name}:build:development`;
-    pkgJson.targets.serve.defaultConfiguration = 'development';
+    const serve = projectJson.targets.serve;
+    serve.options = { ...serve.options, servePath: BASE_HREF };
+    serve.configurations.production.buildTarget = `${options.name}:build:production`;
+    serve.configurations.development.buildTarget = `${options.name}:build:development`;
+    serve.defaultConfiguration = 'development';
 
-    return pkgJson;
+    return projectJson;
+  });
+
+  // One alias per application (`@<app-name>/*`): tsconfig.base.json paths are shared by every project
+  updateJson(tree, 'tsconfig.base.json', (tsconfig) => {
+    tsconfig.compilerOptions = tsconfig.compilerOptions ?? {};
+    tsconfig.compilerOptions.paths = {
+      ...tsconfig.compilerOptions.paths,
+      [`@${options.name}/*`]: [joinPathFragments(appDir, 'src', 'app', '*')],
+    };
+
+    return tsconfig;
   });
 }

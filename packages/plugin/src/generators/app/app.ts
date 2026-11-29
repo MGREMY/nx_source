@@ -9,15 +9,20 @@ import {
   addDependenciesToPackageJson,
   formatFiles,
   GeneratorCallback,
+  joinPathFragments,
   names,
+  readJsonFile,
   runTasksInSerial,
   type Tree,
 } from '@nx/devkit';
 
+/** The @mgremy packages are released together (fixed versions): use the version of this plugin */
+const mgremyVersion = `^${readJsonFile<{ version: string }>(joinPathFragments(__dirname, '..', '..', '..', 'package.json')).version}`;
+
 function normalizeOptions(schema: AppGeneratorSchema): NormalizedOptions {
   return {
     ...names(schema.name),
-    tags: schema.tags ?? '',
+    tags: schema.tags ?? 'app',
     prefix: schema.prefix ?? 'app',
     skipFormat: schema.skipFormat ?? false,
   };
@@ -32,20 +37,25 @@ export async function appGenerator(tree: Tree, options: AppGeneratorSchema) {
       tree,
       {
         /* tailwind */
-        tailwindcss: '^4.0.0',
-        '@tailwindcss/postcss': '^4.0.0',
-        postcss: '^8.0.0',
+        tailwindcss: '^4.3.0',
+        '@tailwindcss/postcss': '^4.3.0',
+        postcss: '^8.5.0',
 
         /* mgremy */
-        'ng-primitives': '^0.122.0',
-        '@mgremy/core': '^0.20.0',
-        '@mgremy/ng-primitives': '^0.20.0',
-        '@mgremy/ng-primitives-extended': '^0.20.0',
+        'ng-primitives': '^0.131.2',
+        '@mgremy/core': mgremyVersion,
+        '@mgremy/ng-primitives': mgremyVersion,
+        '@mgremy/ng-primitives-extended': mgremyVersion,
 
         /* other */
-        zod: '^4.0.0',
-        '@ng-icons/core': '^31.0.0',
-        '@ng-icons/heroicons': '^31.0.0',
+        zod: '^4.4.3',
+        '@ngx-translate/core': '^18.0.0',
+        '@ngx-translate/http-loader': '^18.0.0',
+        '@ng-icons/core': '^33.1.0',
+        '@ng-icons/heroicons': '^33.1.0',
+        'class-variance-authority': '^0.7.1',
+        clsx: '^2.1.1',
+        'tailwind-merge': '^3.7.0',
       },
       {}
     )

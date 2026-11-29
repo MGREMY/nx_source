@@ -23,7 +23,7 @@ export async function addAngularApp(tree: Tree, options: NormalizedOptions) {
     prefix: options.prefix,
     linter: 'eslint',
     unitTestRunner: 'vitest-angular' as ApplicationSchema['unitTestRunner'],
-    e2eTestRunner: 'playwright' as ApplicationSchema['e2eTestRunner'],
+    e2eTestRunner: 'none' as ApplicationSchema['e2eTestRunner'],
     standalone: true,
     bundler: 'esbuild',
     skipFormat: true,

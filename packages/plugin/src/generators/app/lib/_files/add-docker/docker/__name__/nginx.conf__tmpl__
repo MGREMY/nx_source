@@ -1,16 +1,35 @@
 server {
-  listen 80;
+  # nginx-unprivileged runs as a non-root user, hence a port above 1024
+  listen 8080;
   server_name localhost;
 
-  root /usr/share/nginx/html;
-  index index.html;
+  # Relative Location headers ("/app/"), not "http://<this container>/app/": the browser must stay on the Gateway
+  absolute_redirect off;
+  server_tokens off;
 
-  location / {
-    try_files $uri $uri/ /index.html;
+  # The application is built with base href /app/ but copied at the root of html/ (see the Dockerfile)
+  location = /app {
+    return 302 /app/$is_args$args;
   }
 
-  location ~* \.(?:ico|css|js|gif|jpe?g|png|woff2?|eot|ttf|svg)$ {
-      expires 1y;
-      add_header Cache-Control "public";
+  location /app/ {
+    alias /usr/share/nginx/html/;
+    try_files $uri $uri/ /app/index.html;
+
+    # index.html, config.json, i18n/*.json, icons...: not fingerprinted, always revalidated (ETag)
+    include /etc/nginx/snippets/security-headers.conf;
+    add_header Cache-Control "no-cache" always;
+
+    # Files fingerprinted by the Angular build (main-<hash>.js, chunk-<hash>.js, styles-<hash>.css, media/*)
+    location ~* ^/app/((main|chunk|polyfills|styles)-[A-Z0-9]+\.(js|css)|media/.+)$ {
+      include /etc/nginx/snippets/security-headers.conf;
+      # No "always": a 404 (file missing during a rolling deployment) must not be cached for a year
+      add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+  }
+
+  # Nothing is served outside /app/: the Gateway only routes /app/** to the front
+  location / {
+    return 404;
   }
 }
