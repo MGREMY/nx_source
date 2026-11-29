@@ -1,16 +1,18 @@
-import { MgnpFormField } from '../mgnp-form-field/mgnp-form-field';
+import { MgnpFormField, MgnpFormFieldCva } from '../mgnp-form-field/mgnp-form-field';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import { injectErrorState, NgpError, provideErrorState } from 'ng-primitives/form-field';
 
+export type MgnpErrorCva = MgnpFormFieldCva;
+
+export const [mgnpErrorVariants, provideMgnpErrorConfig, injectMgnpErrorConfig] =
+  createMgnpComponent<MgnpErrorCva>('error', { variant: 'default' });
+
 @Directive({
   selector: '[mgnpError]',
   providers: [provideErrorState()],
-  host: {
-    class: 'mgnp-error mgnp-c-error',
-    'data-mgnp-error': '',
-    '[attr.data-mgnp-error-color]': 'formField.color()',
-  },
   hostDirectives: [
     {
       directive: NgpError,
@@ -21,7 +23,14 @@ import { injectErrorState, NgpError, provideErrorState } from 'ng-primitives/for
   exportAs: 'mgnpError',
 })
 export class MgnpError {
-  protected readonly formField = inject(MgnpFormField);
+  private readonly _formField = inject(MgnpFormField);
 
+  readonly config = injectMgnpErrorConfig();
   readonly state = injectErrorState();
+
+  readonly variant = this._formField.variant;
+
+  constructor() {
+    classes(() => mgnpErrorVariants({ variant: this.variant() }));
+  }
 }

@@ -159,7 +159,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
         </div>
       </div>
 
-      <button mgnpButton type="submit" color="primary" variant="outline" [disabled]="formGroup.invalid">Submit</button>
+      <button mgnpButton type="submit" variant="primary" [disabled]="formGroup.invalid">Submit</button>
     </form>
   `,
   providers: [

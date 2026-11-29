@@ -1,4 +1,6 @@
-import { MgnpFormField } from '../mgnp-form-field/mgnp-form-field';
+import { MgnpFormField, MgnpFormFieldCva } from '../mgnp-form-field/mgnp-form-field';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -7,14 +9,14 @@ import {
   provideDescriptionState,
 } from 'ng-primitives/form-field';
 
+export type MgnpDescriptionCva = MgnpFormFieldCva;
+
+export const [mgnpDescriptionVariants, provideMgnpDescriptionConfig, injectMgnpDescriptionConfig] =
+  createMgnpComponent<MgnpDescriptionCva>('description', { variant: 'default' });
+
 @Directive({
   selector: '[mgnpDescription]',
   providers: [provideDescriptionState()],
-  host: {
-    class: 'mgnp-description mgnp-c-description',
-    'data-mgnp-description': '',
-    '[attr.data-mgnp-description-color]': 'formField.color()',
-  },
   hostDirectives: [
     {
       directive: NgpDescription,
@@ -25,7 +27,14 @@ import {
   exportAs: 'mgnpDescription',
 })
 export class MgnpDescription {
-  protected readonly formField = inject(MgnpFormField);
+  private readonly _formField = inject(MgnpFormField);
 
+  readonly config = injectMgnpDescriptionConfig();
   readonly state = injectDescriptionState();
+
+  readonly variant = this._formField.variant;
+
+  constructor() {
+    classes(() => mgnpDescriptionVariants({ variant: this.variant() }));
+  }
 }

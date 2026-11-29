@@ -1,0 +1,13 @@
+@layer components {
+  .mgnp-error {
+    @apply hidden;
+    @apply text-sm;
+    @apply text-danger;
+
+    @variant data-[validator=fail]:data-dirty {
+      @apply block;
+    }
+  }
+
+  /* Variant */
+}

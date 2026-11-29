@@ -160,7 +160,7 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
         </div>
       </div>
 
-      <button mgnpButton type="submit" color="primary" variant="outline" [disabled]="form().invalid()">Submit</button>
+      <button mgnpButton type="submit" variant="primary" [disabled]="form().invalid()">Submit</button>
     </form>
   `,
   providers: [

@@ -1,0 +1,17 @@
+@layer components {
+  .mgnp-label {
+    @apply inline-block;
+    @apply p-0;
+    @apply font-semibold;
+
+    @variant md {
+      @apply text-nowrap;
+    }
+  }
+
+  /* Variant */
+  .mgnp-label-variant-default {
+    @apply text-default-foreground/75;
+    @apply border-border;
+  }
+}
