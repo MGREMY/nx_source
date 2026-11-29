@@ -1,26 +1,23 @@
-import { PropertyType } from '@mgremy/ng-primitives';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, input } from '@angular/core';
 import { injectButtonState, NgpButton, provideButtonState } from 'ng-primitives/button';
 
-export type MgnpButtonColor = PropertyType<
-  'ui' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger'
->;
+export type MgnpButtonCva = {
+  variant: 'default' | 'ghost' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+  size: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+};
 
-export type MgnpButtonVariant = PropertyType<'solid' | 'outline'>;
-
-export type MgnpButtonSize = PropertyType<'xs' | 'sm' | 'md' | 'lg' | 'xl'>;
+export const [mgnpButtonVariants, provideMgnpButtonConfig, injectMgnpButtonConfig] =
+  createMgnpComponent<MgnpButtonCva>('button', {
+    variant: 'default',
+    size: 'md',
+  });
 
 @Directive({
   selector: `[mgnpButton]`,
   providers: [provideButtonState()],
-  host: {
-    class: 'mgnp-button mgnp-c-button',
-    'data-mgnp-button': '',
-    '[attr.data-mgnp-button-size]': 'size()',
-    '[attr.data-mgnp-button-color]': 'color()',
-    '[attr.data-mgnp-button-variant]': 'variant()',
-  },
   hostDirectives: [
     {
       directive: NgpButton,
@@ -31,9 +28,13 @@ export type MgnpButtonSize = PropertyType<'xs' | 'sm' | 'md' | 'lg' | 'xl'>;
   exportAs: 'mgnpButton',
 })
 export class MgnpButton {
+  readonly config = injectMgnpButtonConfig();
   readonly state = injectButtonState();
 
-  readonly color = input<MgnpButtonColor>('ui');
-  readonly variant = input<MgnpButtonVariant>('solid');
-  readonly size = input<MgnpButtonSize>('md');
+  readonly variant = input<MgnpButtonCva['variant']>(this.config.variant);
+  readonly size = input<MgnpButtonCva['size']>(this.config.size);
+
+  constructor() {
+    classes(() => mgnpButtonVariants({ variant: this.variant(), size: this.size() }));
+  }
 }

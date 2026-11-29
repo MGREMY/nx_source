@@ -1,20 +1,27 @@
-import { MgnpColorPicker } from '../mgnp-color-picker/mgnp-color-picker';
+import { MgnpColorPicker, MgnpColorPickerCva } from '../mgnp-color-picker/mgnp-color-picker';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
-import { Directive, inject } from '@angular/core';
+import { computed, Directive, inject } from '@angular/core';
 import {
   injectColorSliderThumbState,
   NgpColorSliderThumb,
   provideColorSliderThumbState,
 } from 'ng-primitives/color';
 
+export type MgnpColorSliderThumbCva = MgnpColorPickerCva;
+
+export const [
+  mgnpColorSliderThumbVariants,
+  provideMgnpColorSliderThumbConfig,
+  injectMgnpColorSliderThumbConfig,
+] = createMgnpComponent<MgnpColorSliderThumbCva>('color-slider-thumb', {
+  variant: 'default',
+});
+
 @Directive({
   selector: '[mgnpColorSliderThumb]',
   providers: [provideColorSliderThumbState()],
-  host: {
-    class: 'mgnp-color-slider-thumb mgnp-c-color-slider-thumb',
-    'data-mgnp-color-slider-thumb': '',
-    '[attr.data-mgnp-color-slider-thumb-color]': 'colorPicker?.color() ?? null',
-  },
   hostDirectives: [
     {
       directive: NgpColorSliderThumb,
@@ -28,7 +35,14 @@ import {
   exportAs: 'mgnpColorSliderThumb',
 })
 export class MgnpColorSliderThumb {
-  protected readonly colorPicker = inject(MgnpColorPicker, { optional: true });
+  private readonly _colorPicker = inject(MgnpColorPicker, { optional: true });
 
+  readonly config = injectMgnpColorSliderThumbConfig();
   readonly state = injectColorSliderThumbState();
+
+  readonly variant = computed(() => this._colorPicker?.variant() ?? this.config.variant);
+
+  constructor() {
+    classes(() => mgnpColorSliderThumbVariants({ variant: this.variant() }));
+  }
 }

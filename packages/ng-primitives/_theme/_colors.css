@@ -1,86 +1,49 @@
 @theme inline {
-  /* Background */
-  --mg-background-ui: light-dark(var(--color-stone-50), var(--color-stone-900));
-  --mg-background-primary: light-dark(var(--color-sky-500), var(--color-sky-500));
-  --mg-background-accent: light-dark(var(--color-emerald-500), var(--color-emerald-500));
-  --mg-background-info: light-dark(var(--color-blue-500), var(--color-blue-500));
-  --mg-background-success: light-dark(var(--color-green-500), var(--color-green-500));
-  --mg-background-warning: light-dark(var(--color-yellow-500), var(--color-yellow-500));
-  --mg-background-danger: light-dark(var(--color-red-500), var(--color-red-500));
-  --mg-background-inverse: light-dark(var(--color-stone-900), var(--color-stone-50));
+  --mg-background: light-dark(var(--color-stone-900), var(--color-stone-50));
+  --mg-default: light-dark(var(--color-stone-50), var(--color-stone-900));
+  --mg-primary: var(--color-sky-300);
+  --mg-accent: var(--color-emerald-300);
+  --mg-info: var(--color-blue-300);
+  --mg-success: var(--color-green-300);
+  --mg-warning: var(--color-yellow-300);
+  --mg-danger: var(--color-red-300);
 
-  /* Text */
-  --mg-text-ui: light-dark(var(--color-black), var(--color-white));
-  --mg-text-primary: light-dark(var(--color-sky-700), var(--color-sky-300));
-  --mg-text-accent: light-dark(var(--color-emerald-700), var(--color-emerald-300));
-  --mg-text-info: light-dark(var(--color-blue-700), var(--color-blue-300));
-  --mg-text-success: light-dark(var(--color-green-700), var(--color-green-300));
-  --mg-text-warning: light-dark(var(--color-yellow-700), var(--color-yellow-300));
-  --mg-text-danger: light-dark(var(--color-red-700), var(--color-red-300));
+  --mg-foreground: light-dark(var(--color-stone-50), var(--color-stone-900));
+  --mg-default-foreground: light-dark(var(--color-black), var(--color-white));
+  --mg-primary-foreground: var(--color-sky-800);
+  --mg-accent-foreground: var(--color-emerald-800);
+  --mg-info-foreground: var(--color-blue-800);
+  --mg-success-foreground: var(--color-green-800);
+  --mg-warning-foreground: var(--color-yellow-800);
+  --mg-danger-foreground: var(--color-red-800);
 
-  --mg-text-secondary: color-mix(in srgb, var(--mg-text-ui), var(--mg-text-inverse) 33%);
-  --mg-text-inverse: light-dark(var(--color-white), var(--color-black));
-  --mg-text-placeholder: light-dark(var(--color-stone-400), var(--color-stone-400));
+  --mg-border: light-dark(var(--color-stone-200), var(--color-stone-800));
+  --mg-muted: var(--color-gray-400);
 
-  /* Border */
-  --mg-border-ui: light-dark(var(--color-stone-300), var(--color-stone-700));
-  --mg-border-primary: light-dark(var(--color-sky-400), var(--color-sky-600));
-  --mg-border-accent: light-dark(var(--color-emerald-400), var(--color-emerald-600));
-  --mg-border-info: light-dark(var(--color-blue-400), var(--color-blue-600));
-  --mg-border-success: light-dark(var(--color-green-400), var(--color-green-600));
-  --mg-border-warning: light-dark(var(--color-yellow-400), var(--color-yellow-600));
-  --mg-border-danger: light-dark(var(--color-red-400), var(--color-red-600));
-
-  /* Other */
-  --mg-ring-ui: light-dark(var(--color-blue-400), var(--color-blue-400));
-
-  --mg-state-hover-mix: light-dark(var(--color-black), var(--color-white)) 5%;
-  --mg-state-active-mix: light-dark(var(--color-black), var(--color-white)) 15%;
-  --mg-color-secondary-mix: var(--mg-text-inverse) 25%;
-  --mg-color-tertiary-mix: var(--mg-text-inverse) 50%;
+  --mg-ring: var(--color-blue-400);
 }
 
 /* Tailwind */
 @theme {
-  /* Background */
-  --background-color-ui: var(--mg-background-ui);
-  --background-color-primary: var(--mg-background-primary);
-  --background-color-accent: var(--mg-background-accent);
-  --background-color-info: var(--mg-background-info);
-  --background-color-success: var(--mg-background-success);
-  --background-color-warning: var(--mg-background-warning);
-  --background-color-danger: var(--mg-background-danger);
-  --background-color-inverse: var(--mg-background-inverse);
+  --color-background: var(--mg-background);
+  --color-foreground: var(--mg-foreground);
+  --color-default: var(--mg-default);
+  --color-primary: var(--mg-primary);
+  --color-accent: var(--mg-accent);
+  --color-info: var(--mg-info);
+  --color-success: var(--mg-success);
+  --color-warning: var(--mg-warning);
+  --color-danger: var(--mg-danger);
 
-  /* Text */
-  --text-color-ui: var(--mg-text-ui);
-  --text-color-primary: var(--mg-text-primary);
-  --text-color-accent: var(--mg-text-accent);
-  --text-color-info: var(--mg-text-info);
-  --text-color-success: var(--mg-text-success);
-  --text-color-warning: var(--mg-text-warning);
-  --text-color-danger: var(--mg-text-danger);
+  --color-default-foreground: var(--mg-default-foreground);
+  --color-primary-foreground: var(--mg-primary-foreground);
+  --color-accent-foreground: var(--mg-accent-foreground);
+  --color-info-foreground: var(--mg-info-foreground);
+  --color-success-foreground: var(--mg-success-foreground);
+  --color-warning-foreground: var(--mg-warning-foreground);
+  --color-danger-foreground: var(--mg-danger-foreground);
 
-  --text-color-secondary: var(--mg-text-secondary);
-  --text-color-inverse: var(--mg-text-inverse);
-  --text-color-placeholder: var(--mg-text-placeholder);
-
-  /* Border */
-  --border-color-ui: var(--mg-border-ui);
-  --divide-color-ui: var(--mg-border-ui);
-  --border-color-primary: var(--mg-border-primary);
-  --divide-color-primary: var(--mg-border-primary);
-  --border-color-accent: var(--mg-border-accent);
-  --divide-color-accent: var(--mg-border-accent);
-  --border-color-info: var(--mg-border-info);
-  --divide-color-info: var(--mg-border-info);
-  --border-color-success: var(--mg-border-success);
-  --divide-color-success: var(--mg-border-success);
-  --border-color-warning: var(--mg-border-warning);
-  --divide-color-warning: var(--mg-border-warning);
-  --border-color-danger: var(--mg-border-danger);
-  --divide-color-danger: var(--mg-border-danger);
-
-  /* Other */
-  --ring-color-ui: var(--mg-ring-ui);
+  --color-border: var(--mg-border);
+  --color-muted: var(--mg-muted);
+  --color-ring: var(--mg-ring);
 }

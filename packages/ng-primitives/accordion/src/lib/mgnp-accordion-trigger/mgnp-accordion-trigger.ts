@@ -1,4 +1,9 @@
-import { MgnpAccordion } from '../mgnp-accordion/mgnp-accordion';
+import {
+  MgnpAccordionItem,
+  MgnpAccordionItemCva,
+} from '../mgnp-accordion-item/mgnp-accordion-item';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -7,14 +12,20 @@ import {
   provideAccordionTriggerState,
 } from 'ng-primitives/accordion';
 
+export type MgnpAccordionTriggerCva = MgnpAccordionItemCva;
+
+export const [
+  mgnpAccordionTriggerVariants,
+  provideMgnpAccordionTriggerConfig,
+  injectMgnpAccordionTriggerConfig,
+] = createMgnpComponent<MgnpAccordionTriggerCva>('accordion-trigger', {
+  variant: 'default',
+  orientation: 'vertical',
+});
+
 @Directive({
   selector: '[mgnpAccordionTrigger]',
   providers: [provideAccordionTriggerState()],
-  host: {
-    class: 'mgnp-accordion-trigger mgnp-c-accordion-trigger',
-    'data-mgnp-accordion-trigger': '',
-    '[attr.data-mgnp-accordion-trigger-color]': 'accordion.color()',
-  },
   hostDirectives: [
     {
       directive: NgpAccordionTrigger,
@@ -25,7 +36,20 @@ import {
   exportAs: 'mgnpAccordionTrigger',
 })
 export class MgnpAccordionTrigger {
-  protected readonly accordion = inject(MgnpAccordion);
+  private readonly _accordionItem = inject(MgnpAccordionItem);
 
+  readonly config = injectMgnpAccordionTriggerConfig();
   readonly state = injectAccordionTriggerState();
+
+  readonly variant = this._accordionItem.variant;
+  readonly orientation = this._accordionItem.orientation;
+
+  constructor() {
+    classes(() =>
+      mgnpAccordionTriggerVariants({
+        variant: this.variant(),
+        orientation: this.orientation(),
+      })
+    );
+  }
 }

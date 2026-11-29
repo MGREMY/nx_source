@@ -1,18 +1,19 @@
-import { PropertyType } from '@mgremy/ng-primitives';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, input } from '@angular/core';
 import { injectMenuState, NgpMenu, provideMenuState } from 'ng-primitives/menu';
 
-export type MgnpMenuColor = PropertyType<'ui'>;
+export type MgnpMenuCva = {
+  variant: 'default';
+};
+
+export const [mgnpMenuVariants, provideMgnpMenuConfig, injectMgnpMenuConfig] =
+  createMgnpComponent<MgnpMenuCva>('menu', { variant: 'default' });
 
 @Directive({
   selector: '[mgnpMenu]',
   providers: [provideMenuState()],
-  host: {
-    class: 'mgnp-menu mgnp-c-menu',
-    'data-mgnp-menu': '',
-    '[attr.data-mgnp-menu-color]': 'color()',
-  },
   hostDirectives: [
     {
       directive: NgpMenu,
@@ -23,7 +24,12 @@ export type MgnpMenuColor = PropertyType<'ui'>;
   exportAs: 'mgnpMenu',
 })
 export class MgnpMenu {
+  readonly config = injectMgnpMenuConfig();
   readonly state = injectMenuState();
 
-  readonly color = input<MgnpMenuColor>('ui');
+  readonly variant = input<MgnpMenuCva['variant']>(this.config.variant);
+
+  constructor() {
+    classes(() => mgnpMenuVariants({ variant: this.variant() }));
+  }
 }

@@ -1,21 +1,24 @@
-import { PropertyType } from '@mgremy/ng-primitives';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, input } from '@angular/core';
 import { ControlValueAccessor } from '@angular/forms';
 import { injectComboboxState, NgpCombobox, provideComboboxState } from 'ng-primitives/combobox';
 import { ChangeFn, provideValueAccessor, TouchedFn } from 'ng-primitives/utils';
 
-export type MgnpComboboxColor = PropertyType<
-  'ui' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger'
->;
+export type MgnpComboboxCva = {
+  variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+};
+
+export const [mgnpComboboxVariants, provideMgnpComboboxConfig, injectMgnpComboboxConfig] =
+  createMgnpComponent<MgnpComboboxCva>('combobox', {
+    variant: 'default',
+  });
 
 @Directive({
   selector: '[mgnpCombobox]',
   providers: [provideComboboxState(), provideValueAccessor(MgnpCombobox)],
   host: {
-    class: 'mgnp-combobox mgnp-c-combobox',
-    'data-mgnp-combobox': '',
-    '[attr.data-mgnp-combobox-color]': 'color()',
     '(focusout)': 'onTouchedFn?.()',
   },
   hostDirectives: [
@@ -43,14 +46,17 @@ export type MgnpComboboxColor = PropertyType<
   exportAs: 'mgnpCombobox',
 })
 export class MgnpCombobox<T> implements ControlValueAccessor {
+  readonly config = injectMgnpComboboxConfig();
   readonly state = injectComboboxState();
 
-  readonly color = input<MgnpComboboxColor>('ui');
+  readonly variant = input<MgnpComboboxCva['variant']>(this.config.variant);
 
   protected onChangeFn?: ChangeFn<T>;
   protected onTouchedFn?: TouchedFn;
 
   constructor() {
+    classes(() => mgnpComboboxVariants({ variant: this.variant() }));
+
     this.state()
       .valueChange // TODO : pipe(takeUntilDestroyed())
       .subscribe((value) => this.onChangeFn?.(value));

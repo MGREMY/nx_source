@@ -1,0 +1,45 @@
+@layer components {
+  .mgnp-color-slider-thumb {
+    @apply mgnp-focus;
+    @apply absolute top-1/2;
+    @apply bg-transparent;
+    @apply size-4;
+    @apply border-2 rounded-full shadow-sm;
+    @apply transform-[translate(-50%,-50%)];
+  }
+
+  .mgnp-color-slider-thumb::before {
+    @apply content-none;
+    @apply absolute top-1/2 left-1/2;
+    @apply size-11;
+  }
+
+  /* Variant */
+  .mgnp-color-slider-thumb-variant-default {
+    @apply border-border;
+  }
+
+  .mgnp-color-slider-thumb-variant-primary {
+    @apply border-primary;
+  }
+
+  .mgnp-color-slider-thumb-variant-accent {
+    @apply border-accent;
+  }
+
+  .mgnp-color-slider-thumb-variant-info {
+    @apply border-info;
+  }
+
+  .mgnp-color-slider-thumb-variant-success {
+    @apply border-success;
+  }
+
+  .mgnp-color-slider-thumb-variant-warning {
+    @apply border-warning;
+  }
+
+  .mgnp-color-slider-thumb-variant-danger {
+    @apply border-danger;
+  }
+}

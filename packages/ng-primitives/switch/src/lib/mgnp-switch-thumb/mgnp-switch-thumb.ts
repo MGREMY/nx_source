@@ -1,4 +1,6 @@
-import { MgnpSwitch } from '../mgnp-switch/mgnp-switch';
+import { MgnpSwitch, MgnpSwitchCva } from '../mgnp-switch/mgnp-switch';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -7,14 +9,14 @@ import {
   provideSwitchThumbState,
 } from 'ng-primitives/switch';
 
+export type MgnpSwitchThumbCva = MgnpSwitchCva;
+
+export const [mgnpSwitchThumbVariants, provideMgnpSwitchThumbConfig, injectMgnpSwitchThumbConfig] =
+  createMgnpComponent<MgnpSwitchThumbCva>('switch-thumb', { variant: 'default' });
+
 @Directive({
   selector: '[mgnpSwitchThumb]',
   providers: [provideSwitchThumbState()],
-  host: {
-    class: 'mgnp-switch-thumb mgnp-c-switch-thumb',
-    'data-mgnp-switch-thumb': '',
-    '[attr.data-mgnp-switch-thumb-color]': 'switch.color()',
-  },
   hostDirectives: [
     {
       directive: NgpSwitchThumb,
@@ -25,7 +27,14 @@ import {
   exportAs: 'mgnpSwitchThumb',
 })
 export class MgnpSwitchThumb {
-  protected readonly switch = inject(MgnpSwitch);
+  private readonly _switch = inject(MgnpSwitch);
 
+  readonly config = injectMgnpSwitchThumbConfig();
   readonly state = injectSwitchThumbState();
+
+  readonly variant = this._switch.variant;
+
+  constructor() {
+    classes(() => mgnpSwitchThumbVariants({ variant: this.variant() }));
+  }
 }

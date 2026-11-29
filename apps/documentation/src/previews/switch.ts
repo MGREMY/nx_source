@@ -1,4 +1,4 @@
-import { MgnpSwitch, MgnpSwitchThumb } from '@mgremy/ng-primitives/switch';
+import { MgnpSwitch, MgnpSwitchCva, MgnpSwitchThumb } from '@mgremy/ng-primitives/switch';
 
 import { Component } from '@angular/core';
 
@@ -6,9 +6,9 @@ import { Component } from '@angular/core';
   imports: [MgnpSwitch, MgnpSwitchThumb],
   template: `
     <div class="flex flex-col gap-2 w-full items-center justify-center">
-      @for (color of _colors; track $index) {
-        <span>{{ color }}</span>
-        <button mgnpSwitch [color]="color">
+      @for (variant of _variants; track $index) {
+        <span>{{ variant }}</span>
+        <button mgnpSwitch [variant]="variant">
           <span mgnpSwitchThumb></span>
         </button>
       }
@@ -16,5 +16,13 @@ import { Component } from '@angular/core';
   `,
 })
 export default class Switch {
-  readonly _colors = ['ui', 'primary', 'accent', 'info', 'success', 'warning', 'danger'];
+  readonly _variants = [
+    'default',
+    'primary',
+    'accent',
+    'info',
+    'success',
+    'warning',
+    'danger',
+  ] as MgnpSwitchCva['variant'][];
 }

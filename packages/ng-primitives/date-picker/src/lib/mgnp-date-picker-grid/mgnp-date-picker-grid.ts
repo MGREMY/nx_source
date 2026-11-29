@@ -1,21 +1,26 @@
-import { MgnpDatePicker } from '../mgnp-date-picker/mgnp-date-picker';
+import { MgnpDatePicker, MgnpDatePickerCva } from '../mgnp-date-picker/mgnp-date-picker';
 import { MgnpDateRangePicker } from '../mgnp-date-range-picker/mgnp-date-range-picker';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
-import { Directive, inject } from '@angular/core';
+import { computed, Directive, inject } from '@angular/core';
 import {
   injectDatePickerGridState,
   NgpDatePickerGrid,
   provideDatePickerGridState,
 } from 'ng-primitives/date-picker';
 
+export type MgnpDatePickerGridCva = MgnpDatePickerCva;
+
+export const [
+  mgnpDatePickerGridVariants,
+  provideMgnpDatePickerGridConfig,
+  injectMgnpDatePickerGridConfig,
+] = createMgnpComponent<MgnpDatePickerGridCva>('date-picker-grid', { variant: 'default' });
+
 @Directive({
   selector: '[mgnpDatePickerGrid]',
   providers: [provideDatePickerGridState()],
-  host: {
-    class: 'mgnp-date-picker-grid mgnp-c-date-picker-grid',
-    'data-mgnp-date-picker-grid': '',
-    '[attr.data-mgnp-date-picker-grid-color]': 'datePicker?.color() ?? dateRangePicker?.color()',
-  },
   hostDirectives: [
     {
       directive: NgpDatePickerGrid,
@@ -26,8 +31,19 @@ import {
   exportAs: 'mgnpDatePickerGrid',
 })
 export class MgnpDatePickerGrid {
-  protected readonly datePicker = inject(MgnpDatePicker, { optional: true });
-  protected readonly dateRangePicker = inject(MgnpDateRangePicker, { optional: true });
+  private readonly _datePicker =
+    inject(MgnpDatePicker, { optional: true }) ?? inject(MgnpDateRangePicker, { optional: true });
 
+  readonly config = injectMgnpDatePickerGridConfig();
   readonly state = injectDatePickerGridState();
+
+  readonly variant = computed(() => this._datePicker?.variant() ?? this.config.variant);
+
+  constructor() {
+    classes(() =>
+      mgnpDatePickerGridVariants({
+        variant: this.variant(),
+      })
+    );
+  }
 }

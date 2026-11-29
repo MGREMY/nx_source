@@ -1,4 +1,6 @@
-import { MgnpNumberField } from '../mgnp-number-field/mgnp-number-field';
+import { MgnpNumberField, MgnpNumberFieldCva } from '../mgnp-number-field/mgnp-number-field';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -7,14 +9,17 @@ import {
   provideNumberFieldInputState,
 } from 'ng-primitives/number-field';
 
+export type MgnpNumberFieldInputCva = MgnpNumberFieldCva;
+
+export const [
+  mgnpNumberFieldInputVariants,
+  provideMgnpNumberFieldInputConfig,
+  injectMgnpNumberFieldInputConfig,
+] = createMgnpComponent<MgnpNumberFieldInputCva>('number-field-input', { variant: 'default' });
+
 @Directive({
   selector: '[mgnpNumberFieldInput]',
   providers: [provideNumberFieldInputState()],
-  host: {
-    class: 'mgnp-number-field-input mgnp-c-number-field-input',
-    'data-mgnp-number-field-input': '',
-    '[attr.data-mgnp-number-field-input-color]': 'numberField.color()',
-  },
   hostDirectives: [
     {
       directive: NgpNumberFieldInput,
@@ -25,7 +30,14 @@ import {
   exportAs: 'mgnpNumberFieldInput',
 })
 export class MgnpNumberFieldInput {
-  protected readonly numberField = inject(MgnpNumberField);
+  private readonly _numberField = inject(MgnpNumberField);
 
+  readonly config = injectMgnpNumberFieldInputConfig();
   readonly state = injectNumberFieldInputState();
+
+  readonly variant = this._numberField.variant;
+
+  constructor() {
+    classes(() => mgnpNumberFieldInputVariants({ variant: this.variant() }));
+  }
 }

@@ -1,6 +1,13 @@
-import { MgnpTable } from '../mgnp-table/mgnp-table';
+import { MgnpTable, MgnpTableCva } from '../mgnp-table/mgnp-table';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+
+export type MgnpTableHeaderCva = MgnpTableCva;
+
+export const [mgnpTableHeaderVariants, provideMgnpTableHeaderConfig, injectMgnpTableHeaderConfig] =
+  createMgnpComponent<MgnpTableHeaderCva>('table-header', { variant: 'default' });
 
 @Component({
   selector: 'mgnp-table-header, tr[mgnpTableHeader]',
@@ -8,12 +15,15 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
   template: '<ng-content />',
   providers: [],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    'data-mgnp-table-header': '',
-    class: 'mgnp-table-header mgnp-c-table-header',
-    '[attr.data-mgnp-table-header-color]': 'table.color()',
-  },
 })
 export class MgnpTableHeader {
-  protected readonly table = inject(MgnpTable);
+  private readonly _table = inject(MgnpTable);
+
+  readonly config = injectMgnpTableHeaderConfig();
+
+  readonly variant = this._table.variant;
+
+  constructor() {
+    classes(() => mgnpTableHeaderVariants({ variant: this.variant() }));
+  }
 }

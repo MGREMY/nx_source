@@ -1,16 +1,20 @@
-import { MgnpColorPicker } from '../mgnp-color-picker/mgnp-color-picker';
+import { MgnpColorPicker, MgnpColorPickerCva } from '../mgnp-color-picker/mgnp-color-picker';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
-import { Directive, inject } from '@angular/core';
+import { computed, Directive, inject } from '@angular/core';
 import { injectColorFieldState, NgpColorField, provideColorFieldState } from 'ng-primitives/color';
+
+export type MgnpColorFieldCva = MgnpColorPickerCva;
+
+export const [mgnpColorFieldVariants, provideMgnpColorFieldConfig, injectMgnpColorFieldConfig] =
+  createMgnpComponent<MgnpColorFieldCva>('color-field', {
+    variant: 'default',
+  });
 
 @Directive({
   selector: '[mgnpColorField]',
   providers: [provideColorFieldState()],
-  host: {
-    class: 'mgnp-color-field mgnp-c-color-field',
-    'data-mgnp-color-field': '',
-    '[attr.data-mgnp-color-field-color]': 'colorPicker?.color() ?? null',
-  },
   hostDirectives: [
     {
       directive: NgpColorField,
@@ -21,7 +25,14 @@ import { injectColorFieldState, NgpColorField, provideColorFieldState } from 'ng
   exportAs: 'mgnpColorField',
 })
 export class MgnpColorField {
-  protected readonly colorPicker = inject(MgnpColorPicker, { optional: true });
+  private readonly _colorPicker = inject(MgnpColorPicker, { optional: true });
 
+  readonly config = injectMgnpColorFieldConfig();
   readonly state = injectColorFieldState();
+
+  readonly variant = computed(() => this._colorPicker?.variant() ?? this.config.variant);
+
+  constructor() {
+    classes(() => mgnpColorFieldVariants({ variant: this.variant() }));
+  }
 }

@@ -1,4 +1,6 @@
-import { MgnpBreadcrumb } from '../mgnp-breadcrumb/mgnp-breadcrumb';
+import { MgnpBreadcrumb, MgnpBreadcrumbCva } from '../mgnp-breadcrumb/mgnp-breadcrumb';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -7,14 +9,17 @@ import {
   provideBreadcrumbPageState,
 } from 'ng-primitives/breadcrumbs';
 
+export type MgnpBreadcrumbPageCva = MgnpBreadcrumbCva;
+
+export const [
+  mgnpBreadcrumbPageVariants,
+  provideMgnpBreadcrumbPageVariants,
+  injectMgnpBreadcrumbPageConfig,
+] = createMgnpComponent<MgnpBreadcrumbPageCva>('breadcrumb-page', { variant: 'default' });
+
 @Directive({
   selector: '[mgnpBreadcrumbPage]',
   providers: [provideBreadcrumbPageState()],
-  host: {
-    class: 'mgnp-breadcrumb-page mgnp-c-breadcrumb-page',
-    'data-mgnp-breadcrumb-page': '',
-    '[attr.data-mgnp-breadcrumb-page-color]': 'breadcrumb.color()',
-  },
   hostDirectives: [
     {
       directive: NgpBreadcrumbPage,
@@ -25,7 +30,14 @@ import {
   exportAs: 'mgnpBreadcrumbPage',
 })
 export class MgnpBreadcrumbPage {
-  protected readonly breadcrumb = inject(MgnpBreadcrumb);
+  private readonly _breadcrumb = inject(MgnpBreadcrumb);
 
+  readonly config = injectMgnpBreadcrumbPageConfig();
   readonly state = injectBreadcrumbPageState();
+
+  readonly variant = this._breadcrumb.variant;
+
+  constructor() {
+    classes(() => mgnpBreadcrumbPageVariants({ variant: this.variant() }));
+  }
 }

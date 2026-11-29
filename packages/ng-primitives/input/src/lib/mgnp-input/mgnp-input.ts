@@ -1,18 +1,19 @@
-import { PropertyType } from '@mgremy/ng-primitives';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, input } from '@angular/core';
 import { injectInputState, NgpInput, provideInputState } from 'ng-primitives/input';
 
-export type MgnpInputColor = PropertyType<'ui'>;
+export type MgnpInputCva = {
+  variant: 'default';
+};
+
+export const [mgnpInputVariants, provideMgnpInputConfig, injectMgnpInputConfig] =
+  createMgnpComponent<MgnpInputCva>('input', { variant: 'default' });
 
 @Directive({
   selector: '[mgnpInput]',
   providers: [provideInputState()],
-  host: {
-    class: 'mgnp-input mgnp-c-input',
-    'data-mgnp-input': '',
-    '[attr.data-mgnp-input-color]': 'color()',
-  },
   hostDirectives: [
     {
       directive: NgpInput,
@@ -23,7 +24,12 @@ export type MgnpInputColor = PropertyType<'ui'>;
   exportAs: 'mgnpInput',
 })
 export class MgnpInput {
+  readonly config = injectMgnpInputConfig();
   readonly state = injectInputState();
 
-  readonly color = input<MgnpInputColor>('ui');
+  readonly variant = input<MgnpInputCva['variant']>(this.config.variant);
+
+  constructor() {
+    classes(() => mgnpInputVariants({ variant: this.variant() }));
+  }
 }

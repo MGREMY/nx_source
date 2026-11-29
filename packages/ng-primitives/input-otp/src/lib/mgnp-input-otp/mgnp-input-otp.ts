@@ -1,4 +1,5 @@
-import { PropertyType } from '@mgremy/ng-primitives';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -6,19 +7,18 @@ import { ControlValueAccessor } from '@angular/forms';
 import { injectInputOtpState, NgpInputOtp, provideInputOtpState } from 'ng-primitives/input-otp';
 import { ChangeFn, provideValueAccessor, TouchedFn } from 'ng-primitives/utils';
 
-export type MgnpInputOtpColor = PropertyType<
-  'ui' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger'
->;
+export type MgnpInputOtpCva = {
+  variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+  size: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+};
 
-export type MgnpInputOtpSize = PropertyType<'xs' | 'sm' | 'md' | 'lg' | 'xl'>;
+export const [mgnpInputOtpVariants, provideMgnpInputOtpConfig, injectMgnpInputOtpConfig] =
+  createMgnpComponent<MgnpInputOtpCva>('input-otp', { variant: 'default', size: 'md' });
 
 @Directive({
   selector: '[mgnpInputOtp]',
   providers: [provideInputOtpState(), provideValueAccessor(MgnpInputOtp)],
   host: {
-    class: 'mgnp-input-otp mgnp-c-input-otp',
-    'data-mgnp-input-otp': '',
-    '[attr.data-mgnp-input-otp-color]': 'color()',
     '(focusout)': 'onTouched?.()',
   },
   hostDirectives: [
@@ -41,15 +41,18 @@ export type MgnpInputOtpSize = PropertyType<'xs' | 'sm' | 'md' | 'lg' | 'xl'>;
   exportAs: 'mgnpInputOtp',
 })
 export class MgnpInputOtp implements ControlValueAccessor {
+  readonly config = injectMgnpInputOtpConfig();
   readonly state = injectInputOtpState();
 
-  readonly color = input<MgnpInputOtpColor>('ui');
-  readonly size = input<MgnpInputOtpSize>('md');
+  readonly variant = input<MgnpInputOtpCva['variant']>(this.config.variant);
+  readonly size = input<MgnpInputOtpCva['size']>(this.config.size);
 
   protected onChange?: ChangeFn<string>;
   protected onTouched?: TouchedFn;
 
   constructor() {
+    classes(() => mgnpInputOtpVariants({ variant: this.variant(), size: this.size() }));
+
     this.state()
       .valueChange.pipe(takeUntilDestroyed())
       .subscribe((value) => {

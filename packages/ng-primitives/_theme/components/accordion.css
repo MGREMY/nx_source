@@ -1,65 +1,42 @@
-@import './accordion/color.css';
-@import './accordion/orientation.css';
+@import './accordion/accordion-content.css';
+@import './accordion/accordion-item.css';
+@import './accordion/accordion-trigger.css';
+@import './accordion/accordion.css';
 
-@layer components {
-  .mgnp-accordion {
-    @apply mgnp-base;
-    @apply border rounded-lg;
-    @apply shadow-sm;
-
-    @apply data-[orientation=vertical]:mgnp-accordion-orientation-vertical;
-    @apply data-[orientation=horizontal]:mgnp-accordion-orientation-horizontal;
-
-    @apply data-[mgnp-accordion-color=ui]:mgnp-accordion-color-ui;
-  }
-
-  .mgnp-accordion-content {
-    @apply mgnp-base;
-    @apply overflow-hidden;
-
-    @apply data-[orientation=vertical]:mgnp-accordion-content-orientation-vertical;
-    @apply data-[orientation=horizontal]:mgnp-accordion-content-orientation-horizontal;
-  }
-
-  .mgnp-accordion-item {
-    @apply mgnp-base;
-    @apply flex;
-
-    @apply data-[orientation=vertical]:mgnp-accordion-item-orientation-vertical;
-    @apply data-[orientation=horizontal]:mgnp-accordion-item-orientation-horizontal;
-
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-      @apply mgnp-base;
-      @apply m-0;
+@theme {
+  @keyframes accordion-show-vertical {
+    from {
+      max-height: 0;
+    }
+    to {
+      max-height: var(--ngp-accordion-content-height);
     }
   }
 
-  .mgnp-accordion-trigger {
-    --mgnp-rotate-icon: 0deg;
-
-    @apply mgnp-base mgnp-focus;
-    @apply flex justify-between items-center;
-    @apply border-none;
-    @apply shadow-none;
-    @apply font-medium text-base;
-
-    @apply data-[orientation=vertical]:mgnp-accordion-trigger-orientation-vertical;
-    @apply data-[orientation=horizontal]:mgnp-accordion-trigger-orientation-horizontal;
-
-    @apply data-[mgnp-accordion-trigger-color=ui]:mgnp-accordion-trigger-color-ui;
-
-    ng-icon {
-      @apply motion-safe:transition-transform;
-      @apply rotate-(--mgnp-rotate-icon);
+  @keyframes accordion-hide-vertical {
+    from {
+      max-height: var(--ngp-accordion-content-height);
     }
+    to {
+      max-height: 0;
+    }
+  }
 
-    @variant data-open {
-      --mgnp-rotate-icon: 180deg;
+  @keyframes accordion-show-horizontal {
+    from {
+      max-width: 0;
+    }
+    to {
+      max-width: var(--ngp-accordion-content-width);
+    }
+  }
+
+  @keyframes accordion-hide-horizontal {
+    from {
+      max-width: var(--ngp-accordion-content-width);
+    }
+    to {
+      max-width: 0;
     }
   }
 }

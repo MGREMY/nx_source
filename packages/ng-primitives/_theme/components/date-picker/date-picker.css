@@ -1,0 +1,14 @@
+@layer components {
+  .mgnp-date-picker,
+  .mgnp-date-range-picker {
+    @apply inline-block w-full;
+    @apply rounded-lg shadow-sm;
+    @apply p-3;
+  }
+
+  /* Variant */
+  .mgnp-date-picker-variant-default,
+  .mgnp-date-range-picker-variant-default {
+    @apply bg-default;
+  }
+}

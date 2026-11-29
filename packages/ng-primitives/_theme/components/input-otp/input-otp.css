@@ -1,0 +1,9 @@
+@layer components {
+  .mgnp-input-otp {
+    @apply relative;
+    @apply inline-flex flex-row items-center justify-center gap-2;
+    @apply w-full;
+  }
+
+  /* Variant */
+}

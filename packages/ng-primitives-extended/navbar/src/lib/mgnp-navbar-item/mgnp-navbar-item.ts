@@ -1,25 +1,37 @@
 import { MgnpNavbarContent } from '../mgnp-navbar-content/mgnp-navbar-content';
-import { MgnpNavbar } from '../mgnp-navbar/mgnp-navbar';
+import { MgnpNavbar, MgnpNavbarCva } from '../mgnp-navbar/mgnp-navbar';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
+
+export type MgnpNavbarItemCva = MgnpNavbarCva;
+
+export const [mgnpNavbarItemVariants, provideMgnpNavbarItemConfig, injectMgnpNavbarItemConfig] =
+  createMgnpComponent<MgnpNavbarItemCva>('navbar-item', { variant: 'default' });
 
 @Directive({
   selector: '[mgnpNavbarItem]',
   providers: [],
   host: {
-    'data-mgnp-navbar-item': '',
-    class: 'mgnp-navbar-item mgnp-c-navbar-item',
-    '[attr.data-mgnp-navbar-item-color]': 'navbar.color()',
     '(click)': 'onClick()',
   },
   hostDirectives: [],
   exportAs: 'mgnpNavbarItem',
 })
 export class MgnpNavbarItem {
-  protected readonly navbar = inject(MgnpNavbar);
-  protected readonly navbarContent = inject(MgnpNavbarContent);
+  private readonly _navbar = inject(MgnpNavbar);
+  private readonly _navbarContent = inject(MgnpNavbarContent);
+
+  readonly config = injectMgnpNavbarItemConfig();
+
+  readonly variant = this._navbar.variant;
+
+  constructor() {
+    classes(() => mgnpNavbarItemVariants({ variant: this.variant() }));
+  }
 
   protected onClick(): void {
-    this.navbarContent.toggle(false);
+    this._navbarContent.toggle(false);
   }
 }

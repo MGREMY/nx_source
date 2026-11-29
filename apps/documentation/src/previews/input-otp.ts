@@ -1,4 +1,4 @@
-import { MgnpInputOtp, MgnpInputOtpInput, MgnpInputOtpSlot } from '@mgremy/ng-primitives/input-otp';
+import { MgnpInputOtp, MgnpInputOtpCva, MgnpInputOtpInput, MgnpInputOtpSlot } from '@mgremy/ng-primitives/input-otp';
 
 import { Component } from '@angular/core';
 
@@ -6,9 +6,9 @@ import { Component } from '@angular/core';
   imports: [MgnpInputOtp, MgnpInputOtpInput, MgnpInputOtpSlot],
   template: `
     <div class="flex flex-col gap-y-2 w-full items-center justify-center">
-      @for (color of _colors; track $index) {
-        <span>{{ color }}</span>
-        <div mgnpInputOtp [color]="color">
+      @for (variant of _variants; track $index) {
+        <span>{{ variant }}</span>
+        <div mgnpInputOtp [variant]="variant">
           <input mgnpInputOtpInput />
 
           @for (_ of slots; track $index) {
@@ -20,6 +20,14 @@ import { Component } from '@angular/core';
   `,
 })
 export default class InputOtp {
-  readonly _colors = ['ui', 'primary', 'accent', 'info', 'success', 'warning', 'danger'];
+  readonly _variants = [
+    'default',
+    'primary',
+    'accent',
+    'info',
+    'success',
+    'warning',
+    'danger',
+  ] as MgnpInputOtpCva['variant'][];
   readonly slots = Array.from({ length: 6 }, (_, i) => i);
 }

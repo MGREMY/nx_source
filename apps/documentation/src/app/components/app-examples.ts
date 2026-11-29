@@ -30,21 +30,21 @@ import { codeToHtml } from 'shiki';
         <div class="flex items-center gap-x-2">
           <!-- Preview/Source Toggle -->
           <div
-            class="rounded-lg bg-secondary-ui p-0.5 leading-6 border border-ui transition-colors">
+            class="rounded-lg bg-muted/10 p-0.5 leading-6 border border-border transition-colors">
             <button
-              class="w-16 rounded-md px-2 py-1.5 text-xs font-medium outline-hidden hover:cursor-pointer border-ui transition-colors"
+              class="w-16 rounded-md px-2 py-1.5 text-xs font-medium outline-hidden hover:cursor-pointer border-border transition-colors"
               [ngClass]="{
-                'bg-ui text-ui shadow-xs border': mode() === 'preview',
-                'text-secondary hover:text-ui': mode() !== 'preview',
+                'bg-default text-default-foreground shadow-xs border': mode() === 'preview',
+                'text-default-foreground/75 hover:text-default-foreground': mode() !== 'preview',
               }"
               (click)="mode.set('preview')">
               Preview
             </button>
             <button
-              class="w-16 rounded-md px-2 py-1.5 text-xs font-medium outline-hidden hover:cursor-pointer border-ui transition-colors"
+              class="w-16 rounded-md px-2 py-1.5 text-xs font-medium outline-hidden hover:cursor-pointer border-border transition-colors"
               [ngClass]="{
-                'bg-ui text-ui shadow-xs border': mode() === 'source',
-                'text-secondary hover:text-ui': mode() !== 'source',
+                'bg-default text-default-foreground shadow-xs border': mode() === 'source',
+                'text-default-foreground/75 hover:text-default-foreground': mode() !== 'source',
               }"
               (click)="mode.set('source')">
               Source
@@ -67,7 +67,7 @@ import { codeToHtml } from 'shiki';
       <div class="mt-2 w-full flex-1">
         @if (mode() === 'preview') {
           <div
-            class="not-prose flex h-full min-h-70 w-full p-8 items-center justify-center bg-[color-mix(in_srgb,var(--background-color-ui),light-dark(#000,#fff)_2%)] rounded-xl border border-ui transition-colors *:contents">
+            class="not-prose flex h-full min-h-70 w-full p-8 items-center justify-center bg-muted/5 rounded-xl border border-border transition-colors *:contents">
             <ng-container [ngComponentOutlet]="preview()" />
           </div>
         }

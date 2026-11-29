@@ -1,27 +1,41 @@
-import { MgnpNavbar } from '../mgnp-navbar/mgnp-navbar';
+import { MgnpNavbar, MgnpNavbarCva } from '../mgnp-navbar/mgnp-navbar';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject, signal } from '@angular/core';
+
+export type MgnpNavbarContentCva = MgnpNavbarCva;
+
+export const [
+  mgnpNavbarContentVariants,
+  provideMgnpNavbarContentConfig,
+  injectMgnpNavbarContentConfig,
+] = createMgnpComponent<MgnpNavbarContentCva>('navbar-content', { variant: 'default' });
 
 @Directive({
   selector: '[mgnpNavbarContent], div[mgnpNavbarContent]',
   providers: [],
   host: {
-    'data-mgnp-navbar-content': '',
-    class: 'mgnp-navbar-content mgnp-c-navbar-content',
-    '[attr.data-mgnp-navbar-content-color]': 'navbar.color()',
     '[attr.data-mgnp-navbar-content-enter]': 'isOpen() === true ? true : null',
     '[attr.data-mgnp-navbar-content-exit]': 'isOpen() === false ? true : null',
-    '[attr.data-mgnp-navbar-content-is-always-open]':
-      'navbar.isAlwaysOpen() === true ? true : null',
+    '[attr.data-mgnp-navbar-content-is-always-open]': 'isAlwaysOpen() === true ? true : null',
   },
   hostDirectives: [],
   exportAs: 'mgnpNavbarContent',
 })
 export class MgnpNavbarContent {
-  protected readonly navbar = inject(MgnpNavbar);
-
+  private readonly _navbar = inject(MgnpNavbar);
   private readonly _isOpen = signal(false);
+
+  readonly config = injectMgnpNavbarContentConfig();
+
+  readonly variant = this._navbar.variant;
+  readonly isAlwaysOpen = this._navbar.isAlwaysOpen;
   readonly isOpen = this._isOpen.asReadonly();
+
+  constructor() {
+    classes(() => mgnpNavbarContentVariants({ variant: this.variant() }));
+  }
 
   toggle(newVal?: boolean | undefined): void {
     if (newVal === undefined) {

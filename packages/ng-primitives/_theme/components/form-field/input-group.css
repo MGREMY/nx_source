@@ -1,0 +1,33 @@
+@layer components {
+  .mgnp-input-group {
+    @apply inline-flex items-stretch;
+    @apply border-none rounded-lg;
+
+    @variant * {
+      @variant first {
+        @apply border-l rounded-l-[inherit];
+      }
+
+      @variant last {
+        @apply border-r rounded-r-[inherit];
+      }
+
+      @variant not-first {
+        @apply rounded-l-none;
+      }
+
+      @variant not-last {
+        @apply rounded-r-none;
+      }
+
+      @variant has-[+ .mgnp-input-group-addon] {
+        @apply border-r;
+      }
+    }
+  }
+
+  /* Variant */
+  .mgnp-input-group-variant-default {
+    @apply bg-default;
+  }
+}

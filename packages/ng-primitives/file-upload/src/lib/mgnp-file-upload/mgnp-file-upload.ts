@@ -1,4 +1,5 @@
-import { PropertyType } from '@mgremy/ng-primitives';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, input } from '@angular/core';
 import {
@@ -7,18 +8,16 @@ import {
   provideFileUploadState,
 } from 'ng-primitives/file-upload';
 
-export type MgnpFileUploadColor = PropertyType<
-  'ui' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger'
->;
+export type MgnpFileUploadCva = {
+  variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+};
+
+export const [mgnpFileUploadVariants, provideMgnpFileUploadConfig, injectMgnpFileUploadConfig] =
+  createMgnpComponent<MgnpFileUploadCva>('file-upload', { variant: 'default' });
 
 @Directive({
   selector: '[mgnpFileUpload]',
   providers: [provideFileUploadState()],
-  host: {
-    class: 'mgnp-file-upload mgnp-c-file-upload',
-    'data-mgnp-file-upload': '',
-    '[attr.data-mgnp-file-upload-color]': 'color()',
-  },
   hostDirectives: [
     {
       directive: NgpFileUpload,
@@ -40,7 +39,12 @@ export type MgnpFileUploadColor = PropertyType<
   exportAs: 'mgnpFileUpload',
 })
 export class MgnpFileUpload {
+  readonly config = injectMgnpFileUploadConfig();
   readonly state = injectFileUploadState();
 
-  readonly color = input<MgnpFileUploadColor>('ui');
+  readonly variant = input<MgnpFileUploadCva['variant']>(this.config.variant);
+
+  constructor() {
+    classes(() => mgnpFileUploadVariants({ variant: this.variant() }));
+  }
 }

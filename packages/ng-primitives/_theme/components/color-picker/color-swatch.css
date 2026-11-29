@@ -1,0 +1,11 @@
+@layer components {
+  .mgnp-color-swatch {
+    @apply shrink-0 size-8.5;
+    @apply rounded-lg;
+    @apply shadow-md;
+
+    background: var(--ngp-color-swatch-color);
+  }
+
+  /* Variant */
+}

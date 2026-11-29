@@ -7,23 +7,16 @@ import { Component } from '@angular/core';
   imports: [MgnpMenu, MgnpMenuItem, MgnpMenuTrigger, MgnpButton],
   template: `
     <div class="flex flex-col gap-2 w-full items-center justify-center">
-      @for (color of _colors; track $index) {
-        <span>{{ color }}</span>
-        <button mgnpButton [aria-label]="'Open ' + color + ' menu'" [color]="color" [mgnpMenuTrigger]="menu">
-          Open menu
-        </button>
+      <button mgnpButton [mgnpMenuTrigger]="menu">Open menu</button>
 
-        <ng-template #menu>
-          <div mgnpMenu [color]="color">
-            <button mgnpMenuItem>Item 1</button>
-            <button mgnpMenuItem>Item 2</button>
-            <button mgnpMenuItem>Item 3</button>
-          </div>
-        </ng-template>
-      }
+      <ng-template #menu>
+        <div mgnpMenu>
+          <button mgnpMenuItem>Item 1</button>
+          <button mgnpMenuItem>Item 2</button>
+          <button mgnpMenuItem>Item 3</button>
+        </div>
+      </ng-template>
     </div>
   `,
 })
-export default class Menu {
-  readonly _colors = ['ui', 'primary', 'accent', 'info', 'success', 'warning', 'danger'];
-}
+export default class Menu {}

@@ -1,3 +1,6 @@
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
+
 import { Directive } from '@angular/core';
 import {
   injectPasswordToggleState,
@@ -5,13 +8,17 @@ import {
   providePasswordToggleState,
 } from 'ng-primitives/password';
 
+export type MgnpPasswordToggleCva = Record<never, never>;
+
+export const [
+  mgnpPasswordToggleVariants,
+  provideMgnpPasswordToggleConfig,
+  injectMgnpPasswordToggleConfig,
+] = createMgnpComponent<MgnpPasswordToggleCva>('password-toggle', {});
+
 @Directive({
   selector: '[mgnpPasswordToggle]',
   providers: [providePasswordToggleState()],
-  host: {
-    class: 'mgnp-password-toggle mgnp-c-password-toggle',
-    'data-mgnp-password-toggle': '',
-  },
   hostDirectives: [
     {
       directive: NgpPasswordToggle,
@@ -27,4 +34,8 @@ import {
 })
 export class MgnpPasswordToggle {
   readonly state = injectPasswordToggleState();
+
+  constructor() {
+    classes(() => mgnpPasswordToggleVariants());
+  }
 }

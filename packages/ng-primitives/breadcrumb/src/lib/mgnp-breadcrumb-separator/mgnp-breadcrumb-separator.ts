@@ -1,4 +1,6 @@
-import { MgnpBreadcrumb } from '../mgnp-breadcrumb/mgnp-breadcrumb';
+import { MgnpBreadcrumb, MgnpBreadcrumbCva } from '../mgnp-breadcrumb/mgnp-breadcrumb';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -7,14 +9,17 @@ import {
   provideBreadcrumbSeparatorState,
 } from 'ng-primitives/breadcrumbs';
 
+export type MgnpBreadcrumbSeparatorCva = MgnpBreadcrumbCva;
+
+export const [
+  mgnpBreadcrumbSeparatorVariants,
+  provideMgnpBreadcrumbSeparatorVariants,
+  injectMgnpBreadcrumbSeparatorConfig,
+] = createMgnpComponent<MgnpBreadcrumbSeparatorCva>('breadcrumb-separator', { variant: 'default' });
+
 @Directive({
   selector: '[mgnpBreadcrumbSeparator]',
   providers: [provideBreadcrumbSeparatorState()],
-  host: {
-    class: 'mgnp-breadcrumb-separator mgnp-c-breadcrumb-separator',
-    'data-mgnp-breadcrumb-separator': '',
-    '[attr.data-mgnp-breadcrumb-separator-color]': 'breadcrumb.color()',
-  },
   hostDirectives: [
     {
       directive: NgpBreadcrumbSeparator,
@@ -25,7 +30,14 @@ import {
   exportAs: 'mgnpBreadcrumbSeparator',
 })
 export class MgnpBreadcrumbSeparator {
-  protected readonly breadcrumb = inject(MgnpBreadcrumb);
+  private readonly _breadcrumb = inject(MgnpBreadcrumb);
 
+  readonly config = injectMgnpBreadcrumbSeparatorConfig();
   readonly state = injectBreadcrumbSeparatorState();
+
+  readonly variant = this._breadcrumb.variant;
+
+  constructor() {
+    classes(() => mgnpBreadcrumbSeparatorVariants({ variant: this.variant() }));
+  }
 }

@@ -1,4 +1,6 @@
-import { MgnpAvatar } from '../mgnp-avatar/mgnp-avatar';
+import { MgnpAvatar, MgnpAvatarCva } from '../mgnp-avatar/mgnp-avatar';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -7,14 +9,17 @@ import {
   provideAvatarFallbackState,
 } from 'ng-primitives/avatar';
 
+export type MgnpAvatarFallbackCva = MgnpAvatarCva;
+
+export const [
+  mgnpAvatarFallbackVariants,
+  provideMgnpAvatarFallbackConfig,
+  injectMgnpAvatarFallbackConfig,
+] = createMgnpComponent<MgnpAvatarCva>('avatar-fallback', { variant: 'default' });
+
 @Directive({
   selector: '[mgnpAvatarFallback]',
   providers: [provideAvatarFallbackState()],
-  host: {
-    class: 'mgnp-avatar-fallback mgnp-c-avatar-fallback',
-    'data-mgnp-avatar-fallback': '',
-    '[attr.data-avatar-fallback-color]': 'avatar.color()',
-  },
   hostDirectives: [
     {
       directive: NgpAvatarFallback,
@@ -25,7 +30,14 @@ import {
   exportAs: 'mgnpAvatarFallback',
 })
 export class MgnpAvatarFallback {
-  protected readonly avatar = inject(MgnpAvatar);
+  private readonly _avatar = inject(MgnpAvatar);
 
+  readonly config = injectMgnpAvatarFallbackConfig();
   readonly state = injectAvatarFallbackState();
+
+  readonly variant = this._avatar.variant;
+
+  constructor() {
+    classes(() => mgnpAvatarFallbackVariants({ variant: this.variant() }));
+  }
 }

@@ -1,4 +1,5 @@
-import { PropertyType } from '@mgremy/ng-primitives';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, input } from '@angular/core';
 import {
@@ -7,22 +8,25 @@ import {
   provideDialogOverlayState,
 } from 'ng-primitives/dialog';
 
-export type MgnpDialogOverlayColor = PropertyType<'ui'>;
+export type MgnpDialogOverlayCva = {
+  variant: 'default';
+  mode: 'modal' | 'drawer';
+  position: 'start' | 'end';
+};
 
-export type MgnpDialogOverlayMode = PropertyType<'modal' | 'drawer'>;
-
-export type MgnpDialogDrawerPosition = PropertyType<'start' | 'end'>;
+export const [
+  mgnpDialogOverlayVariants,
+  provideMgnpDialogOverlayConfig,
+  injectMgnpDialogOverlayConfig,
+] = createMgnpComponent<MgnpDialogOverlayCva>('dialog-overlay', {
+  variant: 'default',
+  mode: 'modal',
+  position: 'end',
+});
 
 @Directive({
   selector: '[mgnpDialogOverlay]',
   providers: [provideDialogOverlayState()],
-  host: {
-    class: 'mgnp-dialog-overlay mgnp-c-dialog-overlay',
-    'data-mgnp-dialog-overlay': '',
-    '[attr.data-mgnp-dialog-overlay-color]': 'color()',
-    '[attr.data-mgnp-dialog-overlay-mode]': 'mode()',
-    '[attr.data-mgnp-dialog-overlay-position]': 'drawerPosition()',
-  },
   hostDirectives: [
     {
       directive: NgpDialogOverlay,
@@ -33,9 +37,20 @@ export type MgnpDialogDrawerPosition = PropertyType<'start' | 'end'>;
   exportAs: 'mgnpDialogOverlay',
 })
 export class MgnpDialogOverlay {
+  readonly config = injectMgnpDialogOverlayConfig();
   readonly state = injectDialogOverlayState();
 
-  readonly color = input<MgnpDialogOverlayColor>('ui');
-  readonly mode = input<MgnpDialogOverlayMode>('modal');
-  readonly drawerPosition = input<MgnpDialogDrawerPosition>('end');
+  readonly variant = input<MgnpDialogOverlayCva['variant']>(this.config.variant);
+  readonly mode = input<MgnpDialogOverlayCva['mode']>(this.config.mode);
+  readonly drawerPosition = input<MgnpDialogOverlayCva['position']>(this.config.position);
+
+  constructor() {
+    classes(() =>
+      mgnpDialogOverlayVariants({
+        variant: this.variant(),
+        mode: this.mode(),
+        position: this.drawerPosition(),
+      })
+    );
+  }
 }

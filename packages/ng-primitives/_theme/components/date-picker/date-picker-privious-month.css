@@ -1,0 +1,28 @@
+@layer components {
+  .mgnp-date-picker-previous-month,
+  .mgnp-date-picker-next-month {
+    all: unset;
+    @apply mgnp-focus;
+    @apply bg-default;
+    @apply flex items-center justify-center size-8;
+    @apply rounded-md border;
+  }
+
+  /* Variant */
+  .mgnp-date-picker-next-month-variant-default,
+  .mgnp-date-picker-previous-month-variant-default {
+    @apply border-border;
+
+    @variant data-hover {
+      @apply bg-muted/25;
+    }
+
+    @variant data-press {
+      @apply bg-muted/50;
+    }
+
+    @variant data-disabled {
+      @apply opacity-50;
+    }
+  }
+}

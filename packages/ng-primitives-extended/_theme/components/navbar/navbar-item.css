@@ -1,0 +1,14 @@
+@layer components {
+  .mgnp-navbar-item {
+    @apply cursor-pointer;
+  }
+
+  /* Variant */
+  .mgnp-navbar-item-variant-default {
+    @apply text-default-foreground;
+
+    @variant aria-[current=page] {
+      @apply text-primary;
+    }
+  }
+}

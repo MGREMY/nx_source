@@ -1,22 +1,28 @@
-import { MgnpDatePicker } from '../mgnp-date-picker/mgnp-date-picker';
+import { MgnpDatePicker, MgnpDatePickerCva } from '../mgnp-date-picker/mgnp-date-picker';
 import { MgnpDateRangePicker } from '../mgnp-date-range-picker/mgnp-date-range-picker';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
-import { Directive, inject } from '@angular/core';
+import { computed, Directive, inject } from '@angular/core';
 import {
   injectDatePickerPreviousMonthState,
   NgpDatePickerPreviousMonth,
   provideDatePickerPreviousMonthState,
 } from 'ng-primitives/date-picker';
 
+export type MgnpDatePickerPreviousMonthCva = MgnpDatePickerCva;
+
+export const [
+  mgnpDatePickerPreviousMonthVariants,
+  provideMgnpDatePickerPreviousMonthConfig,
+  injectMgnpDatePickerPreviousMonthConfig,
+] = createMgnpComponent<MgnpDatePickerPreviousMonthCva>('mgnp-date-picker-previous-month', {
+  variant: 'default',
+});
+
 @Directive({
   selector: '[mgnpDatePickerPreviousMonth]',
   providers: [provideDatePickerPreviousMonthState()],
-  host: {
-    class: 'mgnp-date-picker-previous-month mgnp-c-date-picker-previous-month',
-    'data-mgnp-date-picker-previous-month': '',
-    '[attr.data-mgnp-date-picker-previous-month-color]':
-      'datePicker?.color() ?? dateRangePicker?.color()',
-  },
   hostDirectives: [
     {
       directive: NgpDatePickerPreviousMonth,
@@ -27,8 +33,19 @@ import {
   exportAs: 'mgnpDatePickerPreviousMonth',
 })
 export class MgnpDatePickerPreviousMonth {
-  protected readonly datePicker = inject(MgnpDatePicker, { optional: true });
-  protected readonly dateRangePicker = inject(MgnpDateRangePicker, { optional: true });
+  private readonly _datePicker =
+    inject(MgnpDatePicker, { optional: true }) ?? inject(MgnpDateRangePicker, { optional: true });
 
+  readonly config = injectMgnpDatePickerPreviousMonthConfig();
   readonly state = injectDatePickerPreviousMonthState();
+
+  readonly variant = computed(() => this._datePicker?.variant() ?? this.config.variant);
+
+  constructor() {
+    classes(() =>
+      mgnpDatePickerPreviousMonthVariants({
+        variant: this.variant(),
+      })
+    );
+  }
 }

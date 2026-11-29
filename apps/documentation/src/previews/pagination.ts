@@ -1,6 +1,7 @@
 import {
   MgnpPagination,
   MgnpPaginationButton,
+  MgnpPaginationCva,
   MgnpPaginationFirst,
   MgnpPaginationLast,
   MgnpPaginationNext,
@@ -29,9 +30,9 @@ import { Component } from '@angular/core';
   ],
   template: `
     <div class="flex flex-col gap-2 w-full items-center justify-center">
-      @for (color of _colors; track $index) {
-        <span>{{ color }}</span>
-        <nav mgnpPagination [color]="color" mgnpPaginationPageCount="5" aria-label="Pagination Navigation">
+      @for (variant of _variants; track $index) {
+        <span>{{ variant }}</span>
+        <nav mgnpPagination [variant]="variant" mgnpPaginationPageCount="5" aria-label="Pagination Navigation">
           <ul>
             <li>
               <a mgnpPaginationFirst aria-label="First Page">
@@ -75,5 +76,13 @@ import { Component } from '@angular/core';
   ],
 })
 export default class Pagination {
-  readonly _colors = ['ui', 'primary', 'accent', 'info', 'success', 'warning', 'danger'];
+  readonly _variants = [
+    'default',
+    'primary',
+    'accent',
+    'info',
+    'success',
+    'warning',
+    'danger',
+  ] as MgnpPaginationCva['variant'][];
 }

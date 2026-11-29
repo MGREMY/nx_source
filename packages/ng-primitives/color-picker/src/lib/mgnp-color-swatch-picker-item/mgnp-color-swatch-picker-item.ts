@@ -1,20 +1,27 @@
-import { MgnpColorPicker } from '../mgnp-color-picker/mgnp-color-picker';
+import { MgnpColorPicker, MgnpColorPickerCva } from '../mgnp-color-picker/mgnp-color-picker';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
-import { Directive, inject } from '@angular/core';
+import { computed, Directive, inject } from '@angular/core';
 import {
   injectColorSwatchPickerItemState,
   NgpColorSwatchPickerItem,
   provideColorSwatchPickerItemState,
 } from 'ng-primitives/color';
 
+export type MgnpColorSwatchPickerItemCva = MgnpColorPickerCva;
+
+export const [
+  mgnpColorSwatchPickerItemVariants,
+  provideMgnpColorSwatchPickerItemConfig,
+  injectMgnpColorSwatchPickerItemConfig,
+] = createMgnpComponent<MgnpColorSwatchPickerItemCva>('color-swatch-picker-item', {
+  variant: 'default',
+});
+
 @Directive({
   selector: '[mgnpColorSwatchPickerItem]',
   providers: [provideColorSwatchPickerItemState()],
-  host: {
-    class: 'mgnp-color-swatch-picker-item mgnp-c-color-swatch-picker-item',
-    'data-mgnp-color-swatch-picker-item': '',
-    '[attr.data-mgnp-color-swatch-picker-item-color]': 'colorPicker?.color() ?? null',
-  },
   hostDirectives: [
     {
       directive: NgpColorSwatchPickerItem,
@@ -28,7 +35,18 @@ import {
   exportAs: 'mgnpColorSwatchPickerItem',
 })
 export class MgnpColorSwatchPickerItem {
-  protected readonly colorPicker = inject(MgnpColorPicker, { optional: true });
+  private readonly _colorPicker = inject(MgnpColorPicker, { optional: true });
 
+  readonly config = injectMgnpColorSwatchPickerItemConfig();
   readonly state = injectColorSwatchPickerItemState();
+
+  readonly variant = computed(() => this._colorPicker?.variant() ?? this.config.variant);
+
+  constructor() {
+    classes(() =>
+      mgnpColorSwatchPickerItemVariants({
+        variant: this.variant(),
+      })
+    );
+  }
 }

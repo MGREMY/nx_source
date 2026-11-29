@@ -1,4 +1,6 @@
-import { MgnpAvatar } from '../mgnp-avatar/mgnp-avatar';
+import { MgnpAvatar, MgnpAvatarCva } from '../mgnp-avatar/mgnp-avatar';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -7,14 +9,14 @@ import {
   provideAvatarImageState,
 } from 'ng-primitives/avatar';
 
+export type MgnpAvatarImageCva = MgnpAvatarCva;
+
+export const [mgnpAvatarImageVariants, provideMgnpAvatarImageConfig, injectMgnpAvatarImageConfig] =
+  createMgnpComponent<MgnpAvatarImageCva>('avatar-image', { variant: 'default' });
+
 @Directive({
   selector: '[mgnpAvatarImage]',
   providers: [provideAvatarImageState()],
-  host: {
-    class: 'mgnp-avatar-image mgnp-c-avatar-image',
-    'data-mgnp-avatar-image': '',
-    '[attr.data-avatar-image-color]': 'avatar.color()',
-  },
   hostDirectives: [
     {
       directive: NgpAvatarImage,
@@ -25,7 +27,14 @@ import {
   exportAs: 'mgnpAvatarImage',
 })
 export class MgnpAvatarImage {
-  protected readonly avatar = inject(MgnpAvatar);
+  private readonly _avatar = inject(MgnpAvatar);
 
+  readonly config = injectMgnpAvatarImageConfig();
   readonly state = injectAvatarImageState();
+
+  readonly variant = this._avatar.variant;
+
+  constructor() {
+    classes(() => mgnpAvatarImageVariants({ variant: this.variant() }));
+  }
 }

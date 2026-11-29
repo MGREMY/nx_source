@@ -1,16 +1,20 @@
-import { MgnpColorPicker } from '../mgnp-color-picker/mgnp-color-picker';
+import { MgnpColorPicker, MgnpColorPickerCva } from '../mgnp-color-picker/mgnp-color-picker';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
-import { Directive, inject } from '@angular/core';
+import { computed, Directive, inject } from '@angular/core';
 import { injectColorWheelState, NgpColorWheel, provideColorWheelState } from 'ng-primitives/color';
+
+export type MgnpColorWheelCva = MgnpColorPickerCva;
+
+export const [mgnpColorWheelVariants, provideMgnpColorWheelConfig, injectMgnpColorWheelConfig] =
+  createMgnpComponent<MgnpColorWheelCva>('color-wheel', {
+    variant: 'default',
+  });
 
 @Directive({
   selector: '[mgnpColorWheel]',
   providers: [provideColorWheelState()],
-  host: {
-    class: 'mgnp-color-wheel mgnp-c-color-wheel',
-    'data-mgnp-color-wheel': '',
-    '[attr.data-mgnp-color-wheel-color]': 'colorPicker?.color() ?? null',
-  },
   hostDirectives: [
     {
       directive: NgpColorWheel,
@@ -26,7 +30,14 @@ import { injectColorWheelState, NgpColorWheel, provideColorWheelState } from 'ng
   exportAs: 'mgnpColorWheel',
 })
 export class MgnpColorWheel {
-  protected readonly colorPicker = inject(MgnpColorPicker, { optional: true });
+  private readonly _colorPicker = inject(MgnpColorPicker, { optional: true });
 
+  readonly config = injectMgnpColorWheelConfig();
   readonly state = injectColorWheelState();
+
+  readonly variant = computed(() => this._colorPicker?.variant() ?? this.config.variant);
+
+  constructor() {
+    classes(() => mgnpColorWheelVariants({ variant: this.variant() }));
+  }
 }

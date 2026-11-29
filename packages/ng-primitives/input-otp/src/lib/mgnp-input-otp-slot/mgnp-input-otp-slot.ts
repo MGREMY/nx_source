@@ -1,17 +1,21 @@
-import { MgnpInputOtp } from '../mgnp-input-otp/mgnp-input-otp';
+import { MgnpInputOtp, MgnpInputOtpCva } from '../mgnp-input-otp/mgnp-input-otp';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import { NgpInputOtpSlot } from 'ng-primitives/input-otp';
 
+export type MgnpInputOtpSlotCva = MgnpInputOtpCva;
+
+export const [
+  mgnpInputOtpSlotVariants,
+  provideMgnpInputOtpSlotConfig,
+  injectMgnpInputOtpSlotConfig,
+] = createMgnpComponent<MgnpInputOtpSlotCva>('input-otp-slot', { variant: 'default', size: 'md' });
+
 @Directive({
   selector: '[mgnpInputOtpSlot]',
   providers: [],
-  host: {
-    class: 'mgnp-input-otp-slot mgnp-c-input-otp-slot',
-    'data-mgnp-input-otp-slot': '',
-    '[attr.data-mgnp-input-otp-slot-color]': 'otp.color()',
-    '[attr.data-mgnp-input-otp-slot-size]': 'otp.size()',
-  },
   hostDirectives: [
     {
       directive: NgpInputOtpSlot,
@@ -22,5 +26,14 @@ import { NgpInputOtpSlot } from 'ng-primitives/input-otp';
   exportAs: 'mgnpInputOtpSlot',
 })
 export class MgnpInputOtpSlot {
-  protected readonly otp = inject(MgnpInputOtp);
+  private readonly _inputOtp = inject(MgnpInputOtp);
+
+  readonly config = injectMgnpInputOtpSlotConfig();
+
+  readonly variant = this._inputOtp.variant;
+  readonly size = this._inputOtp.size;
+
+  constructor() {
+    classes(() => mgnpInputOtpSlotVariants({ variant: this.variant(), size: this.size() }));
+  }
 }

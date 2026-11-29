@@ -1,18 +1,23 @@
-import { PropertyType } from '@mgremy/ng-primitives';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, input } from '@angular/core';
 import { injectAccordionState, NgpAccordion, provideAccordionState } from 'ng-primitives/accordion';
 
-export type MgnpAccordionColor = PropertyType<'ui'>;
+export type MgnpAccordionCva = {
+  variant: 'default';
+  orientation: 'horizontal' | 'vertical';
+};
+
+export const [mgnpAccordionVariants, provideMgnpAccordionConfig, injectMgnpAccordionConfig] =
+  createMgnpComponent<MgnpAccordionCva>('accordion', {
+    variant: 'default',
+    orientation: 'vertical',
+  });
 
 @Directive({
   selector: '[mgnpAccordion]',
   providers: [provideAccordionState()],
-  host: {
-    class: 'mgnp-accordion mgnp-c-accordion',
-    'data-mgnp-accordion': '',
-    '[attr.data-mgnp-accordion-color]': 'color()',
-  },
   hostDirectives: [
     {
       directive: NgpAccordion,
@@ -29,7 +34,20 @@ export type MgnpAccordionColor = PropertyType<'ui'>;
   exportAs: 'mgnpAccordion',
 })
 export class MgnpAccordion {
+  private readonly _ngpAccordion = injectAccordionState();
+
+  readonly config = injectMgnpAccordionConfig();
   readonly state = injectAccordionState();
 
-  readonly color = input<MgnpAccordionColor>('ui');
+  readonly variant = input<MgnpAccordionCva['variant']>(this.config.variant);
+  readonly orientation = this._ngpAccordion().orientation.asReadonly();
+
+  constructor() {
+    classes(() =>
+      mgnpAccordionVariants({
+        variant: this.variant(),
+        orientation: this.orientation(),
+      })
+    );
+  }
 }

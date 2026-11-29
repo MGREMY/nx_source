@@ -1,41 +1,4 @@
-@import './table/color.css';
-
-@layer components {
-  .mgnp-table {
-    @apply transition;
-    @apply table table-auto;
-    @apply w-full;
-    @apply text-left text-sm;
-    @apply border-collapse;
-  }
-
-  .mgnp-table-header {
-    @apply transition;
-    @apply text-xs uppercase;
-
-    @apply data-[mgnp-table-header-color=ui]:mgnp-table-header-color-ui;
-
-    @variant * {
-      @apply px-6 py-3;
-    }
-  }
-
-  .mgnp-table-body {
-    @apply transition;
-
-    @apply data-[mgnp-table-body-color=ui]:mgnp-table-body-color-ui;
-
-    @variant * {
-      @apply px-6 py-3;
-    }
-  }
-
-  .mgnp-table-footer {
-    @apply transition;
-    @apply font-semibold;
-
-    @variant * {
-      @apply px-6 py-3;
-    }
-  }
-}
+@import './table/table-body.css';
+@import './table/table-footer.css';
+@import './table/table-header.css';
+@import './table/table.css';

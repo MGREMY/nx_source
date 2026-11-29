@@ -1,0 +1,17 @@
+@layer components {
+  .mgnp-switch-thumb {
+    @apply block;
+    @apply w-4 h-4;
+    @apply ml-1;
+    @apply rounded-full;
+    @apply bg-default;
+    @apply shadow-md;
+    @apply motion-safe:transition-transform;
+
+    @variant data-checked {
+      @apply translate-x-4;
+    }
+  }
+
+  /* Variant */
+}

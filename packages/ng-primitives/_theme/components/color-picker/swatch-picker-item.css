@@ -1,0 +1,17 @@
+@layer components {
+  .mgnp-color-swatch-picker-item {
+    @apply shrink-0 size-8.5;
+    @apply rounded-lg;
+    @apply shadow-md;
+    @apply cursor-pointer;
+
+    background: var(--ngp-color-swatch-color);
+
+    @variant data-selected {
+      @apply border-2 border-border;
+      @apply scale-98;
+    }
+  }
+
+  /* Variant */
+}

@@ -1,0 +1,10 @@
+@layer components {
+  .mgnp-pagination {
+    ul {
+      @apply flex items-center;
+      @apply gap-2;
+    }
+  }
+
+  /* Variant */
+}

@@ -1,20 +1,19 @@
-import { PropertyType } from '@mgremy/ng-primitives';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, input } from '@angular/core';
 import { injectAvatarState, NgpAvatar, provideAvatarState } from 'ng-primitives/avatar';
 
-export type MgnpAvatarColor = PropertyType<
-  'ui' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger'
->;
+export type MgnpAvatarCva = {
+  variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+};
+
+export const [mgnpAvatarVariants, provideMgnpAvatarConfig, injectMgnpAvatarConfig] =
+  createMgnpComponent<MgnpAvatarCva>('avatar', { variant: 'default' });
 
 @Directive({
   selector: '[mgnpAvatar]',
   providers: [provideAvatarState()],
-  host: {
-    class: 'mgnp-avatar mgnp-c-avatar',
-    'data-mgnp-avatar': '',
-    '[attr.data-mgnp-avatar-color]': 'color()',
-  },
   hostDirectives: [
     {
       directive: NgpAvatar,
@@ -25,7 +24,12 @@ export type MgnpAvatarColor = PropertyType<
   exportAs: 'mgnpAvatar',
 })
 export class MgnpAvatar {
+  readonly config = injectMgnpAvatarConfig();
   readonly state = injectAvatarState();
 
-  readonly color = input<MgnpAvatarColor>('ui');
+  readonly variant = input<MgnpAvatarCva['variant']>(this.config.variant);
+
+  constructor() {
+    classes(() => mgnpAvatarVariants({ variant: this.variant() }));
+  }
 }

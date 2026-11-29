@@ -1,4 +1,6 @@
-import { MgnpNumberField } from '../mgnp-number-field/mgnp-number-field';
+import { MgnpNumberField, MgnpNumberFieldCva } from '../mgnp-number-field/mgnp-number-field';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -7,14 +9,19 @@ import {
   provideNumberFieldDecrementState,
 } from 'ng-primitives/number-field';
 
+export type MgnpNumberFieldDecrementCva = MgnpNumberFieldCva;
+
+export const [
+  mgnpNumberFieldDecrementVariants,
+  provideMgnpNumberFieldDecrementConfig,
+  injectMgnpNumberFieldDecrementConfig,
+] = createMgnpComponent<MgnpNumberFieldDecrementCva>('number-field-decrement', {
+  variant: 'default',
+});
+
 @Directive({
   selector: '[mgnpNumberFieldDecrement]',
   providers: [provideNumberFieldDecrementState()],
-  host: {
-    class: 'mgnp-number-field-decrement mgnp-c-number-field-decrement',
-    'data-mgnp-number-field-decrement': '',
-    '[attr.data-mgnp-number-field-decrement-color]': 'numberField.color()',
-  },
   hostDirectives: [
     {
       directive: NgpNumberFieldDecrement,
@@ -25,7 +32,14 @@ import {
   exportAs: 'mgnpNumberFieldDecrement',
 })
 export class MgnpNumberFieldDecrement {
-  protected readonly numberField = inject(MgnpNumberField);
+  private readonly _numberField = inject(MgnpNumberField);
 
+  readonly config = injectMgnpNumberFieldDecrementConfig();
   readonly state = injectNumberFieldDecrementState();
+
+  readonly variant = this._numberField.variant;
+
+  constructor() {
+    classes(() => mgnpNumberFieldDecrementVariants({ variant: this.variant() }));
+  }
 }

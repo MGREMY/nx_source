@@ -1,0 +1,11 @@
+@layer components {
+  .mgnp-description {
+    @apply inline;
+    @apply text-sm;
+  }
+
+  /* Variant */
+  .mgnp-description-variant-default {
+    @apply text-default-foreground/50;
+  }
+}

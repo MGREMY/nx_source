@@ -8,10 +8,6 @@ import {
 @Directive({
   selector: '[mgnpTooltipTrigger]',
   providers: [provideTooltipTriggerState()],
-  host: {
-    class: 'mgnp-tooltip-trigger mgnp-c-tooltip-trigger',
-    'data-mgnp-tooltip-trigger': '',
-  },
   hostDirectives: [
     {
       directive: NgpTooltipTrigger,

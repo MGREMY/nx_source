@@ -1,0 +1,21 @@
+@layer components {
+  .mgnp-number-field {
+    @apply flex flex-row w-full;
+    @apply rounded-lg;
+    @apply bg-default;
+
+    @variant * {
+      @apply border-t border-b;
+
+      @variant first {
+        @apply border-l rounded-l-lg;
+      }
+
+      @variant last {
+        @apply border-r rounded-r-lg;
+      }
+    }
+  }
+
+  /* Variant */
+}

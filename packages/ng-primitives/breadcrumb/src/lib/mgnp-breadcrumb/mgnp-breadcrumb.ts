@@ -1,4 +1,5 @@
-import { PropertyType } from '@mgremy/ng-primitives';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, input } from '@angular/core';
 import {
@@ -7,18 +8,16 @@ import {
   provideBreadcrumbsState,
 } from 'ng-primitives/breadcrumbs';
 
-export type MgnpBreadcrumbColor = PropertyType<
-  'ui' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger'
->;
+export type MgnpBreadcrumbCva = {
+  variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+};
+
+export const [mgnpBreadcrumbVariants, provideMgnpBreadcrumbVariants, injectMgnpBreadcrumbConfig] =
+  createMgnpComponent<MgnpBreadcrumbCva>('breadcrumb', { variant: 'default' });
 
 @Directive({
   selector: '[mgnpBreadcrumb]',
   providers: [provideBreadcrumbsState()],
-  host: {
-    class: 'mgnp-breadcrumb mgnp-c-breadcrumb',
-    'data-mgnp-breadcrumb': '',
-    '[attr.data-mgnp-breadcrumb-color]': 'color()',
-  },
   hostDirectives: [
     {
       directive: NgpBreadcrumbs,
@@ -29,7 +28,12 @@ export type MgnpBreadcrumbColor = PropertyType<
   exportAs: 'mgnpBreadcrumb',
 })
 export class MgnpBreadcrumb {
+  readonly config = injectMgnpBreadcrumbConfig();
   readonly state = injectBreadcrumbsState();
 
-  readonly color = input<MgnpBreadcrumbColor>('ui');
+  readonly variant = input<MgnpBreadcrumbCva['variant']>(this.config.variant);
+
+  constructor() {
+    classes(() => mgnpBreadcrumbVariants({ variant: this.variant() }));
+  }
 }

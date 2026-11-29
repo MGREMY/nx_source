@@ -1,4 +1,6 @@
-import { MgnpMenu } from '../mgnp-menu/mgnp-menu';
+import { MgnpMenu, MgnpMenuCva } from '../mgnp-menu/mgnp-menu';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -7,14 +9,17 @@ import {
   provideMenuItemCheckboxState,
 } from 'ng-primitives/menu';
 
+export type MgnpMenuItemCheckboxCva = MgnpMenuCva;
+
+export const [
+  mgnpMenuItemCheckboxVariants,
+  provideMgnpMenuItemCheckboxConfig,
+  injectMgnpMenuItemCheckboxConfig,
+] = createMgnpComponent<MgnpMenuItemCheckboxCva>('menu-item-checkbox', { variant: 'default' });
+
 @Directive({
   selector: '[mgnpMenuItemCheckbox]',
   providers: [provideMenuItemCheckboxState()],
-  host: {
-    class: 'mgnp-menu-item-checkbox mgnp-c-menu-item-checkbox',
-    'data-mgnp-menu-item-checkbox': '',
-    '[attr.data-mgnp-menu-item-checkbox-color]': 'menu.color()',
-  },
   hostDirectives: [
     {
       directive: NgpMenuItemCheckbox,
@@ -28,7 +33,14 @@ import {
   exportAs: 'mgnpMenuItemCheckbox',
 })
 export class MgnpMenuItemCheckbox {
-  protected readonly menu = inject(MgnpMenu);
+  private readonly _menu = inject(MgnpMenu);
 
+  readonly config = injectMgnpMenuItemCheckboxConfig();
   readonly state = injectMenuItemCheckboxState();
+
+  readonly variant = this._menu.variant;
+
+  constructor() {
+    classes(() => mgnpMenuItemCheckboxVariants({ variant: this.variant() }));
+  }
 }

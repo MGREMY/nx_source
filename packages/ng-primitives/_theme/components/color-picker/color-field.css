@@ -1,0 +1,52 @@
+@layer components {
+  .mgnp-color-field {
+    @apply mgnp-focus;
+    @apply block;
+    @apply w-full;
+    @apply py-2 px-4;
+    @apply border rounded-lg;
+  }
+
+  /* Variant */
+  .mgnp-color-field-variant-default {
+    @apply bg-default;
+    @apply border-border;
+    @apply text-default-foreground;
+  }
+
+  .mgnp-color-field-variant-primary {
+    @apply bg-default;
+    @apply border-primary;
+    @apply text-primary-foreground;
+  }
+
+  .mgnp-color-field-variant-accent {
+    @apply bg-default;
+    @apply border-accent;
+    @apply text-accent-foreground;
+  }
+
+  .mgnp-color-field-variant-info {
+    @apply bg-default;
+    @apply border-info;
+    @apply text-info-foreground;
+  }
+
+  .mgnp-color-field-variant-success {
+    @apply bg-default;
+    @apply border-success;
+    @apply text-success-foreground;
+  }
+
+  .mgnp-color-field-variant-warning {
+    @apply bg-default;
+    @apply border-warning;
+    @apply text-warning-foreground;
+  }
+
+  .mgnp-color-field-variant-danger {
+    @apply bg-default;
+    @apply border-danger;
+    @apply text-danger-foreground;
+  }
+}

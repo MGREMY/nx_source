@@ -1,0 +1,18 @@
+@layer components {
+  .mgnp-input-group-addon {
+    @apply inline-flex items-center;
+    @apply text-nowrap;
+    @apply p-2;
+    @apply border-y;
+
+    ng-icon {
+      @apply align-middle!;
+    }
+  }
+
+  /* Variant */
+  .mgnp-input-group-addon-variant-default {
+    @apply bg-default/75;
+    @apply border-border;
+  }
+}

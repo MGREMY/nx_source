@@ -1,4 +1,6 @@
-import { MgnpPagination } from '../mgnp-pagination/mgnp-pagination';
+import { MgnpPagination, MgnpPaginationCva } from '../mgnp-pagination/mgnp-pagination';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -7,14 +9,17 @@ import {
   providePaginationFirstState,
 } from 'ng-primitives/pagination';
 
+export type MgnpPaginationFirstCva = MgnpPaginationCva;
+
+export const [
+  mgnpPaginationFirstVariants,
+  provideMgnpPaginationFirstConfig,
+  injectMgnpPaginationFirstConfig,
+] = createMgnpComponent<MgnpPaginationFirstCva>('pagination-first', { variant: 'default' });
+
 @Directive({
   selector: '[mgnpPaginationFirst]',
   providers: [providePaginationFirstState()],
-  host: {
-    class: 'mgnp-pagination-first mgnp-c-pagination-first',
-    'data-mgnp-pagination-first': '',
-    '[attr.data-mgnp-pagination-first-color]': 'pagination.color()',
-  },
   hostDirectives: [
     {
       directive: NgpPaginationFirst,
@@ -25,7 +30,14 @@ import {
   exportAs: 'mgnpPaginationFirst',
 })
 export class MgnpPaginationFirst {
-  protected readonly pagination = inject(MgnpPagination);
+  private readonly _pagination = inject(MgnpPagination);
 
+  readonly config = injectMgnpPaginationFirstConfig();
   readonly state = injectPaginationFirstState();
+
+  readonly variant = this._pagination.variant;
+
+  constructor() {
+    classes(() => mgnpPaginationFirstVariants({ variant: this.variant() }));
+  }
 }

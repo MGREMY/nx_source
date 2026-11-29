@@ -1,4 +1,6 @@
-import { MgnpNumberField } from '../mgnp-number-field/mgnp-number-field';
+import { MgnpNumberField, MgnpNumberFieldCva } from '../mgnp-number-field/mgnp-number-field';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -7,14 +9,19 @@ import {
   provideNumberFieldIncrementState,
 } from 'ng-primitives/number-field';
 
+export type MgnpNumberFieldIncrementCva = MgnpNumberFieldCva;
+
+export const [
+  mgnpNumberFieldIncrementVariants,
+  provideMgnpNumberFieldIncrementConfig,
+  injectMgnpNumberFieldIncrementConfig,
+] = createMgnpComponent<MgnpNumberFieldIncrementCva>('number-field-increment', {
+  variant: 'default',
+});
+
 @Directive({
   selector: '[mgnpNumberFieldIncrement]',
   providers: [provideNumberFieldIncrementState()],
-  host: {
-    class: 'mgnp-number-field-increment mgnp-c-number-field-increment',
-    'data-mgnp-number-field-increment': '',
-    '[attr.data-mgnp-number-field-increment-color]': 'numberField.color()',
-  },
   hostDirectives: [
     {
       directive: NgpNumberFieldIncrement,
@@ -25,7 +32,14 @@ import {
   exportAs: 'mgnpNumberFieldIncrement',
 })
 export class MgnpNumberFieldIncrement {
-  protected readonly numberField = inject(MgnpNumberField);
+  private readonly _numberField = inject(MgnpNumberField);
 
+  readonly config = injectMgnpNumberFieldIncrementConfig();
   readonly state = injectNumberFieldIncrementState();
+
+  readonly variant = this._numberField.variant;
+
+  constructor() {
+    classes(() => mgnpNumberFieldIncrementVariants({ variant: this.variant() }));
+  }
 }

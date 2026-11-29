@@ -1,20 +1,19 @@
-import { PropertyType } from '@mgremy/ng-primitives';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, input } from '@angular/core';
 import { injectPopoverState, NgpPopover, providePopoverState } from 'ng-primitives/popover';
 
-export type MgnpPopoverColor = PropertyType<
-  'ui' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger'
->;
+export type MgnpPopoverCva = {
+  variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+};
+
+export const [mgnpPopoverVariants, provideMgnpPopoverConfig, injectMgnpPopoverConfig] =
+  createMgnpComponent<MgnpPopoverCva>('popover', { variant: 'default' });
 
 @Directive({
   selector: '[mgnpPopover]',
   providers: [providePopoverState()],
-  host: {
-    class: 'mgnp-popover mgnp-c-popover',
-    'data-mgnp-popover': '',
-    '[attr.data-mgnp-popover-color]': 'color()',
-  },
   hostDirectives: [
     {
       directive: NgpPopover,
@@ -25,7 +24,12 @@ export type MgnpPopoverColor = PropertyType<
   exportAs: 'mgnpPopover',
 })
 export class MgnpPopover {
+  readonly config = injectMgnpPopoverConfig();
   readonly state = injectPopoverState();
 
-  readonly color = input<MgnpPopoverColor>('ui');
+  readonly variant = input<MgnpPopoverCva['variant']>(this.config.variant);
+
+  constructor() {
+    classes(() => mgnpPopoverVariants({ variant: this.variant() }));
+  }
 }

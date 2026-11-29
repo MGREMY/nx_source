@@ -1,4 +1,6 @@
-import { MgnpMenu } from '../mgnp-menu/mgnp-menu';
+import { MgnpMenu, MgnpMenuCva } from '../mgnp-menu/mgnp-menu';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -7,14 +9,17 @@ import {
   provideSubmenuTriggerState,
 } from 'ng-primitives/menu';
 
+export type MgnpSubmenuTriggerCva = MgnpMenuCva;
+
+export const [
+  mgnpSubmenuTriggerVariants,
+  provideMgnpSubmenuTriggerConfig,
+  injectMgnpSubmenuTriggerConfig,
+] = createMgnpComponent<MgnpSubmenuTriggerCva>('submenu-trigger', { variant: 'default' });
+
 @Directive({
   selector: '[mgnpSubmenuTrigger]',
   providers: [provideSubmenuTriggerState()],
-  host: {
-    class: 'mgnp-submenu-trigger mgnp-c-submenu-trigger',
-    'data-mgnp-submenu-trigger': '',
-    '[attr.data-mgnp-submenu-trigger-color]': 'menu.color()',
-  },
   hostDirectives: [
     {
       directive: NgpSubmenuTrigger,
@@ -31,7 +36,14 @@ import {
   exportAs: 'mgnpSubmenuTrigger',
 })
 export class MgnpSubmenuTrigger {
-  protected readonly menu = inject(MgnpMenu);
+  private readonly _menu = inject(MgnpMenu);
 
+  readonly config = injectMgnpSubmenuTriggerConfig();
   readonly state = injectSubmenuTriggerState();
+
+  readonly variant = this._menu.variant;
+
+  constructor() {
+    classes(() => mgnpSubmenuTriggerVariants({ variant: this.variant() }));
+  }
 }

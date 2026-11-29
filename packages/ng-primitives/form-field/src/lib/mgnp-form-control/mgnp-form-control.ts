@@ -1,15 +1,17 @@
-import { MgnpFormField } from '../mgnp-form-field/mgnp-form-field';
+import { MgnpFormField, MgnpFormFieldCva } from '../mgnp-form-field/mgnp-form-field';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import { NgpFormControl } from 'ng-primitives/form-field';
 
+export type MgnpFormControlCva = MgnpFormFieldCva;
+
+export const [mgnpFormControlVariants, provideMgnpFormControlConfig, injectMgnpFormControlConfig] =
+  createMgnpComponent<MgnpFormControlCva>('form-control', { variant: 'default' });
+
 @Directive({
   selector: '[mgnpFormControl]',
-  host: {
-    class: 'mgnp-form-control mgnp-c-form-control',
-    'data-mgnp-form-control': '',
-    '[attr.data-mgnp-form-control-color]': 'formField.color()',
-  },
   hostDirectives: [
     {
       directive: NgpFormControl,
@@ -20,5 +22,13 @@ import { NgpFormControl } from 'ng-primitives/form-field';
   exportAs: 'mgnpFormControl',
 })
 export class MgnpFormControl {
-  protected readonly formField = inject(MgnpFormField);
+  private readonly _formField = inject(MgnpFormField);
+
+  readonly config = injectMgnpFormControlConfig();
+
+  readonly variant = this._formField.variant;
+
+  constructor() {
+    classes(() => mgnpFormControlVariants({ variant: this.variant() }));
+  }
 }

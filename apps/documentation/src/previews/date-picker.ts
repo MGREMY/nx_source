@@ -2,6 +2,7 @@ import {
   MgnpDatePicker,
   MgnpDatePickerCell,
   MgnpDatePickerCellRender,
+  MgnpDatePickerCva,
   MgnpDatePickerDateButton,
   MgnpDatePickerGrid,
   MgnpDatePickerHeader,
@@ -34,9 +35,9 @@ import { Component } from '@angular/core';
   ],
   template: `
     <div class="flex flex-col gap-2 w-full items-center justify-center">
-      @for (color of _colors; track $index) {
-        <span>{{ color }}</span>
-        <div mgnpDatePicker [color]="color" #datePicker="mgnpDatePicker">
+      @for (variant of _variants; track $index) {
+        <span>{{ variant }}</span>
+        <div mgnpDatePicker [variant]="variant" #datePicker="mgnpDatePicker">
           <div mgnpDatePickerHeader>
             <button mgnpDatePickerPreviousMonth aria-label="previous month">
               <ng-icon name="heroChevronLeftMini" />
@@ -73,5 +74,13 @@ import { Component } from '@angular/core';
   providers: [provideIcons({ heroChevronLeftMini, heroChevronRightMini })],
 })
 export default class DatePicker {
-  readonly _colors = ['ui', 'primary', 'accent', 'info', 'success', 'warning', 'danger'];
+  readonly _variants = [
+    'default',
+    'primary',
+    'accent',
+    'info',
+    'success',
+    'warning',
+    'danger',
+  ] as MgnpDatePickerCva['variant'][];
 }

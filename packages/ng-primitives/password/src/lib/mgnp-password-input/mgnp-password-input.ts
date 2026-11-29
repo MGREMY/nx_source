@@ -8,10 +8,6 @@ import {
 @Directive({
   selector: '[mgnpPasswordInput]',
   providers: [providePasswordInputState()],
-  host: {
-    class: 'mgnp-password-input mgnp-c-password-input',
-    'data-mgnp-password-input': '',
-  },
   hostDirectives: [
     {
       directive: NgpPasswordInput,

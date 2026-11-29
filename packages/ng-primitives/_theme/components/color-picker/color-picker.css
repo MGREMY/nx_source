@@ -1,0 +1,37 @@
+@layer components {
+  .mgnp-color-picker {
+    @apply inline-flex flex-col gap-3 items-center;
+    @apply w-full max-w-60;
+    @apply p-3;
+    @apply rounded-lg;
+  }
+
+  /* Variant */
+  .mgnp-color-picker-variant-default {
+    @apply bg-default;
+  }
+
+  .mgnp-color-picker-variant-primary {
+    @apply bg-default;
+  }
+
+  .mgnp-color-picker-variant-accent {
+    @apply bg-default;
+  }
+
+  .mgnp-color-picker-variant-info {
+    @apply bg-default;
+  }
+
+  .mgnp-color-picker-variant-success {
+    @apply bg-default;
+  }
+
+  .mgnp-color-picker-variant-warning {
+    @apply bg-default;
+  }
+
+  .mgnp-color-picker-variant-danger {
+    @apply bg-default;
+  }
+}
