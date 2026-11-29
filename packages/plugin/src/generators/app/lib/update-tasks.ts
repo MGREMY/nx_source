@@ -96,6 +96,9 @@ export function updateTasks(tree: Tree, options: NormalizedOptions) {
   // One alias per application (`@<app-name>/*`): tsconfig.base.json paths are shared by every project
   updateJson(tree, 'tsconfig.base.json', (tsconfig) => {
     tsconfig.compilerOptions = tsconfig.compilerOptions ?? {};
+    // Signals and inject(): no decorator metadata needed; ES2023 for the array methods (toSorted, findLast...)
+    delete tsconfig.compilerOptions.emitDecoratorMetadata;
+    tsconfig.compilerOptions.lib = ['dom', 'es2023'];
     tsconfig.compilerOptions.paths = {
       ...tsconfig.compilerOptions.paths,
       // Leading ./: non-relative paths require a baseUrl

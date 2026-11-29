@@ -162,6 +162,8 @@ describe('app generator', () => {
     it('should add the application path alias', async () => {
       const tsconfig = JSON.parse(tree.read('tsconfig.base.json', 'utf-8') ?? '{}');
 
+      expect(tsconfig.compilerOptions.emitDecoratorMetadata).toBeUndefined();
+      expect(tsconfig.compilerOptions.lib).toEqual(['dom', 'es2023']);
       expect(tsconfig.compilerOptions.paths[`@${options.name}/*`]).toEqual([
         `./${joinPathFragments('apps', options.name, 'src', 'app', '*')}`,
       ]);
