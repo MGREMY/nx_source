@@ -1,0 +1,76 @@
+@layer components {
+  .mgnp-switch {
+    @apply mgnp-focus;
+    @apply relative;
+    @apply w-10 h-6;
+    @apply p-0;
+    @apply border rounded-full;
+    @apply cursor-pointer;
+
+    @apply data-disabled:opacity-50;
+  }
+
+  /* Variant */
+  .mgnp-switch-variant-default {
+    @apply bg-muted/25;
+    @apply border-border;
+
+    @variant data-checked {
+      @apply bg-muted;
+    }
+  }
+
+  .mgnp-switch-variant-primary {
+    @apply bg-primary/25;
+    @apply border-primary;
+
+    @variant data-checked {
+      @apply bg-primary;
+    }
+  }
+
+  .mgnp-switch-variant-accent {
+    @apply bg-accent/25;
+    @apply border-accent;
+
+    @variant data-checked {
+      @apply bg-accent;
+    }
+  }
+
+  .mgnp-switch-variant-info {
+    @apply bg-info/25;
+    @apply border-info;
+
+    @variant data-checked {
+      @apply bg-info;
+    }
+  }
+
+  .mgnp-switch-variant-success {
+    @apply bg-success/25;
+    @apply border-success;
+
+    @variant data-checked {
+      @apply bg-success;
+    }
+  }
+
+  .mgnp-switch-variant-warning {
+    @apply bg-warning/25;
+    @apply border-warning;
+
+    @variant data-checked {
+      @apply bg-warning;
+    }
+  }
+
+  .mgnp-switch-variant-danger {
+    @apply bg-danger/25;
+    @apply border-danger;
+
+    @variant data-checked {
+      @apply bg-danger;
+    }
+  }
+}
