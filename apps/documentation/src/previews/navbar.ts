@@ -15,9 +15,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
         <button class="inline-flex items-center cursor-pointer">
           <ng-icon name="heroBars4" class="md:hidden!" (click)="navbarContent.toggle()" />
         </button>
-        <button
-          class="inline-flex items-center cursor-pointer"
-          (click)="_themeService.setTheme(_themeService.getTheme() === 'light' ? 'dark' : 'light')">
+        <button class="inline-flex items-center cursor-pointer" (click)="_themeService.toggle()">
           <ng-icon name="heroSun" class="dark:hidden! inline-block!" />
           <ng-icon name="heroMoon" class="hidden! dark:inline-block!" />
         </button>

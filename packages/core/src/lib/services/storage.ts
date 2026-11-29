@@ -1,4 +1,4 @@
-import { EnvironmentProviders, Injectable, InjectionToken, Provider, Type } from '@angular/core';
+import { Injectable, InjectionToken, Provider, Type } from '@angular/core';
 
 export const STORAGE_SERVICE = new InjectionToken<IStorageService>('STORAGE_SERVICE');
 
@@ -9,7 +9,7 @@ export interface IStorageService {
   clear(): void;
 }
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class StorageService implements IStorageService {
   getItem(key: string): string | undefined {
     return localStorage.getItem(key) ?? undefined;
@@ -28,8 +28,6 @@ export class StorageService implements IStorageService {
   }
 }
 
-export function provideStorageConfig(options?: {
-  service?: Type<IStorageService>;
-}): (Provider | EnvironmentProviders)[] {
+export function provideStorageConfig(options?: { service?: Type<IStorageService> }): Provider[] {
   return [{ provide: STORAGE_SERVICE, useClass: options?.service ?? StorageService }];
 }

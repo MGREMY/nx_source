@@ -87,9 +87,6 @@ export class AppComponent {
   private readonly _themeService = inject(THEME_SERVICE);
 
   toggleTheme(): void {
-    const currentTheme = this._themeService.getTheme();
-
-    if (currentTheme === 'light') this._themeService.setTheme('dark');
-    else if (currentTheme === 'dark') this._themeService.setTheme('light');
+    this._themeService.toggle();
   }
 }
