@@ -1,4 +1,5 @@
-import { PropertyType } from '@mgremy/ng-primitives';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -10,17 +11,17 @@ import {
 } from 'ng-primitives/number-field';
 import { ChangeFn, provideValueAccessor, TouchedFn } from 'ng-primitives/utils';
 
-export type MgnpNumberFieldColor = PropertyType<
-  'ui' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger'
->;
+export type MgnpNumberFieldCva = {
+  variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+};
+
+export const [mgnpNumberFieldVariants, provideMgnpNumberFieldConfig, injectMgnpNumberFieldConfig] =
+  createMgnpComponent<MgnpNumberFieldCva>('number-field', { variant: 'default' });
 
 @Directive({
   selector: '[mgnpNumberField]',
   providers: [provideNumberFieldState(), provideValueAccessor(MgnpNumberField)],
   host: {
-    class: 'mgnp-number-field mgnp-c-number-field',
-    'data-mgnp-number-field': '',
-    '[attr.data-mgnp-number-field-color]': 'color()',
     '(focusout)': 'onTouchedFn?.()',
   },
   hostDirectives: [
@@ -41,14 +42,17 @@ export type MgnpNumberFieldColor = PropertyType<
   exportAs: 'mgnpNumberField',
 })
 export class MgnpNumberField implements ControlValueAccessor {
+  readonly config = injectMgnpNumberFieldConfig();
   readonly state = injectNumberFieldState();
 
-  readonly color = input<MgnpNumberFieldColor>('ui');
+  readonly variant = input<MgnpNumberFieldCva['variant']>(this.config.variant);
 
   protected onChangeFn?: ChangeFn<number | null>;
   protected onTouchedFn?: TouchedFn;
 
   constructor() {
+    classes(() => mgnpNumberFieldVariants({ variant: this.variant() }));
+
     this.state()
       .valueChange.pipe(takeUntilDestroyed())
       .subscribe((value) => this.onChangeFn?.(value));

@@ -1,5 +1,6 @@
 import {
   MgnpNumberField,
+  MgnpNumberFieldCva,
   MgnpNumberFieldDecrement,
   MgnpNumberFieldIncrement,
   MgnpNumberFieldInput,
@@ -11,9 +12,9 @@ import { Component } from '@angular/core';
   imports: [MgnpNumberField, MgnpNumberFieldInput, MgnpNumberFieldIncrement, MgnpNumberFieldDecrement],
   template: `
     <div class="flex flex-col gap-2 w-full items-center justify-center">
-      @for (color of _colors; track $index) {
-        <span>{{ color }}</span>
-        <div mgnpNumberField [color]="color">
+      @for (variant of _variants; track $index) {
+        <span>{{ variant }}</span>
+        <div mgnpNumberField [variant]="variant">
           <button mgnpNumberFieldDecrement>-</button>
           <input mgnpNumberFieldInput />
           <button mgnpNumberFieldIncrement>+</button>
@@ -23,5 +24,13 @@ import { Component } from '@angular/core';
   `,
 })
 export default class NumberField {
-  readonly _colors = ['ui', 'primary', 'accent', 'info', 'success', 'warning', 'danger'];
+  readonly _variants = [
+    'default',
+    'primary',
+    'accent',
+    'info',
+    'success',
+    'warning',
+    'danger',
+  ] as MgnpNumberFieldCva['variant'][];
 }

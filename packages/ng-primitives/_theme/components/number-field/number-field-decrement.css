@@ -1,0 +1,96 @@
+@layer components {
+  .mgnp-number-field-decrement {
+    @apply mgnp-focus;
+    @apply cursor-pointer;
+    @apply w-10 px-4 py-2;
+    @apply bg-transparent;
+    @apply text-default-foreground;
+
+    @apply data-disabled:opacity-50;
+  }
+
+  /* Variant */
+  .mgnp-number-field-decrement-variant-default {
+    @apply border-border;
+
+    @variant data-hover {
+      @apply bg-muted/30;
+    }
+
+    @variant data-press {
+      @apply bg-muted/50;
+    }
+  }
+
+  .mgnp-number-field-decrement-variant-primary {
+    @apply border-primary;
+
+    @variant data-hover {
+      @apply bg-muted/30;
+    }
+
+    @variant data-press {
+      @apply bg-muted/50;
+    }
+  }
+
+  .mgnp-number-field-decrement-variant-accent {
+    @apply border-accent;
+
+    @variant data-hover {
+      @apply bg-muted/30;
+    }
+
+    @variant data-press {
+      @apply bg-muted/50;
+    }
+  }
+
+  .mgnp-number-field-decrement-variant-info {
+    @apply border-info;
+
+    @variant data-hover {
+      @apply bg-muted/30;
+    }
+
+    @variant data-press {
+      @apply bg-muted/50;
+    }
+  }
+
+  .mgnp-number-field-decrement-variant-success {
+    @apply border-success;
+
+    @variant data-hover {
+      @apply bg-muted/30;
+    }
+
+    @variant data-press {
+      @apply bg-muted/50;
+    }
+  }
+
+  .mgnp-number-field-decrement-variant-warning {
+    @apply border-warning;
+
+    @variant data-hover {
+      @apply bg-muted/30;
+    }
+
+    @variant data-press {
+      @apply bg-muted/50;
+    }
+  }
+
+  .mgnp-number-field-decrement-variant-danger {
+    @apply border-danger;
+
+    @variant data-hover {
+      @apply bg-muted/30;
+    }
+
+    @variant data-press {
+      @apply bg-muted/50;
+    }
+  }
+}
