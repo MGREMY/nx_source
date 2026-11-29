@@ -91,7 +91,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
         <p mgnpLabel>Password</p>
         <div mgnpPassword #password="mgnpPassword">
           <input mgnpInput mgnpPasswordInput type="password" [formControl]="formGroup.controls.password" />
-          <button mgnpButton mgnpPasswordToggle>
+          <button mgnpButton variant="ghost" mgnpPasswordToggle>
             <ng-icon [name]="password.state().visible() ? 'heroEyeSlashMini' : 'heroEyeMini'" />
           </button>
         </div>

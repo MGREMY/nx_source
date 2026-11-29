@@ -17,7 +17,7 @@ import { Component } from '@angular/core';
         placeholder="Enter your password"
         type="password"
         autocomplete="current-password" />
-      <button mgnpButton mgnpPasswordToggle>
+      <button mgnpButton variant="ghost" mgnpPasswordToggle>
         <ng-icon [name]="password.state().visible() ? 'heroEyeSlashMini' : 'heroEyeMini'" />
       </button>
     </div>

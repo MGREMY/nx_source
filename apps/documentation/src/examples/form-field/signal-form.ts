@@ -92,7 +92,7 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
         <p mgnpLabel>Password</p>
         <div mgnpPassword #password="mgnpPassword">
           <input mgnpInput mgnpPasswordInput type="password" [formField]="form.password" />
-          <button mgnpButton mgnpPasswordToggle>
+          <button mgnpButton variant="ghost" mgnpPasswordToggle>
             <ng-icon [name]="password.state().visible() ? 'heroEyeSlashMini' : 'heroEyeMini'" />
           </button>
         </div>
