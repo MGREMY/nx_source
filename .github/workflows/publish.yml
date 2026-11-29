@@ -9,11 +9,11 @@ permissions:
   contents: read
   id-token: write
 
-concurrency: ${{ github.ref }}
+concurrency: publish-${{ github.ref }}
 
 jobs:
   main:
-    name: publish
+    name: Lint, test, build & publish
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -21,38 +21,33 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Version read from the "packageManager" field of package.json
       - name: Install pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 10
           run_install: false
 
       - name: Install NodeJS
         uses: actions/setup-node@v4
         with:
+          node-version-file: .nvmrc
           cache: 'pnpm'
+          registry-url: 'https://registry.npmjs.org'
 
       - name: Install dependencies
-        shell: bash
-        run: pnpm i --frozen-lockfile
-
-      - name: Print Environment Info
-        shell: bash
-        run: pnpm exec nx report
+        run: pnpm install --frozen-lockfile
 
       - name: Sync
-        shell: bash
         run: pnpm exec nx sync
 
-      - name: Build
-        shell: bash
-        run: pnpm exec nx run-many --target=build --all
+      - name: Lint, test & build
+        run: pnpm exec nx run-many -t lint test build --all
 
+      # A prerelease (v1.2.3-beta.1) is published under the "next" dist-tag, never as "latest"
       - name: Publish
-        shell: bash
         run: |
-          echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}" > ~/.npmrc
-          pnpm exec nx run-many --target=nx-release-publish --all
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then DIST_TAG=next; else DIST_TAG=latest; fi
+          pnpm exec nx run-many -t nx-release-publish --all --tag="$DIST_TAG"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
