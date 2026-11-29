@@ -1,4 +1,4 @@
-import { MgnpInputOtp, MgnpInputOtpInput, MgnpInputOtpSlot } from '@mgremy/ng-primitives/input-otp';
+import { MgnpInputOtp, MgnpInputOtpCva, MgnpInputOtpInput, MgnpInputOtpSlot } from '@mgremy/ng-primitives/input-otp';
 
 import { Component } from '@angular/core';
 
@@ -23,6 +23,6 @@ import { Component } from '@angular/core';
   },
 })
 export default class SizeExample {
-  readonly _sizes = ['xs', 'sm', 'md', 'lg', 'xl'];
+  readonly _sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as MgnpInputOtpCva['size'][];
   readonly slots = Array.from({ length: 6 }, (_, i) => i);
 }
