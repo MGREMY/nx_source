@@ -1,7 +1,7 @@
 @layer components {
   .mgnp-switch-thumb {
     @apply block;
-    @apply w-4 h-4;
+    @apply h-4 w-4;
     @apply ml-1;
     @apply rounded-full;
     @apply bg-default;

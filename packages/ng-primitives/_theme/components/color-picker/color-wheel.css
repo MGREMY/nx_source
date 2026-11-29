@@ -1,7 +1,7 @@
 @layer components {
   .mgnp-color-wheel {
     @apply relative;
-    @apply w-45 h-auto aspect-square;
+    @apply aspect-square h-auto w-45;
     @apply rounded-full shadow-xs;
     @apply touch-none select-none;
 

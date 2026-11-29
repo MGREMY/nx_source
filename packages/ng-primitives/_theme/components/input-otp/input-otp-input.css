@@ -1,6 +1,6 @@
 @layer components {
   .mgnp-input-otp-input {
-    @apply absolute sr-only;
+    @apply sr-only absolute;
   }
 
   /* Variant */

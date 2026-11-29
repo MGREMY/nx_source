@@ -62,13 +62,13 @@ type ComponentGroup = {
         @for (directive of metadata.directives; track $index) {
           <h3
             [id]="'metadata-directive-' + directive.name"
-            class="ml-2 mt-6 text-xl font-bold">
+            class="mt-6 ml-2 text-xl font-bold">
             {{ directive.name }}
           </h3>
 
           @if (directive.hostDirectives.length > 0) {
             @for (hostDirective of directive.hostDirectives; track $index) {
-              <h4 class="ml-4 mt-4 text-lg">
+              <h4 class="mt-4 ml-4 text-lg">
                 Host directive mapping -
                 <span class="font-normal text-default-foreground/75">{{
                   hostDirective.directive
@@ -76,9 +76,9 @@ type ComponentGroup = {
               </h4>
 
               @if (hostDirective.inputs.length > 0 || hostDirective.outputs.length > 0) {
-                <div class="md:ml-8 mt-2 border border-border rounded-md *:last:border-b-0">
+                <div class="mt-2 rounded-md border border-border *:last:border-b-0 md:ml-8">
                   <div
-                    class="grid grid-cols-[1fr] sm:grid-cols-[0.5fr_1fr] md:grid-cols-[0.5fr_1fr_1fr] border-b border-b-border px-4 py-1 bg-muted/10">
+                    class="grid grid-cols-[1fr] border-b border-b-border bg-muted/10 px-4 py-1 sm:grid-cols-[0.5fr_1fr] md:grid-cols-[0.5fr_1fr_1fr]">
                     <span class="hidden sm:inline">Type</span>
                     <span>Name</span>
                     <span class="hidden md:inline">Forwarded to</span>
@@ -94,10 +94,10 @@ type ComponentGroup = {
 
                     <button
                       (click)="toggleRow(rowName)"
-                      class="overflow-hidden cursor-pointer w-full items-center text-start grid grid-cols-[1fr_auto] sm:grid-cols-[0.5fr_1fr_auto] md:grid-cols-[0.5fr_1fr_1fr_auto] border-b border-b-border px-4 py-1">
-                      <code class="hidden sm:inline font-semibold">Input</code>
+                      class="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center overflow-hidden border-b border-b-border px-4 py-1 text-start sm:grid-cols-[0.5fr_1fr_auto] md:grid-cols-[0.5fr_1fr_1fr_auto]">
+                      <code class="hidden font-semibold sm:inline">Input</code>
                       <code class="text-default-foreground/75">{{ name }}</code>
-                      <code class="hidden md:inline text-default-foreground/75">{{
+                      <code class="hidden text-default-foreground/75 md:inline">{{
                         forwardedTo
                       }}</code>
                       <ng-icon
@@ -106,11 +106,11 @@ type ComponentGroup = {
                         name="heroChevronDownMini" />
                     </button>
                     <div
-                      class="px-4 py-2 bg-muted/10"
+                      class="bg-muted/10 px-4 py-2"
                       [ngClass]="{
                         hidden: !expandedRows().includes(rowName),
                       }">
-                      <dl class="overflow-x-auto text-start grid grid-cols-[1fr_3fr] gap-2.5">
+                      <dl class="grid grid-cols-[1fr_3fr] gap-2.5 overflow-x-auto text-start">
                         <dt class="font-medium">Type</dt>
                         <dd class="text-default-foreground/75">Input</dd>
 
@@ -133,10 +133,10 @@ type ComponentGroup = {
 
                     <button
                       (click)="toggleRow(rowName)"
-                      class="overflow-hidden cursor-pointer w-full text-start grid grid-cols-[1fr_auto] sm:grid-cols-[0.5fr_1fr_auto] md:grid-cols-[0.5fr_1fr_1fr_auto] border-b border-b-border px-4 py-1">
-                      <code class="hidden sm:inline font-semibold">Output</code>
+                      class="grid w-full cursor-pointer grid-cols-[1fr_auto] overflow-hidden border-b border-b-border px-4 py-1 text-start sm:grid-cols-[0.5fr_1fr_auto] md:grid-cols-[0.5fr_1fr_1fr_auto]">
+                      <code class="hidden font-semibold sm:inline">Output</code>
                       <code class="text-default-foreground/75">{{ name }}</code>
-                      <code class="hidden md:inline text-default-foreground/75">{{
+                      <code class="hidden text-default-foreground/75 md:inline">{{
                         forwardedTo
                       }}</code>
                       <ng-icon
@@ -145,11 +145,11 @@ type ComponentGroup = {
                         name="heroChevronDownMini" />
                     </button>
                     <div
-                      class="px-4 py-2 bg-muted/10"
+                      class="bg-muted/10 px-4 py-2"
                       [ngClass]="{
                         hidden: !expandedRows().includes(rowName),
                       }">
-                      <dl class="overflow-x-auto text-start grid grid-cols-[1fr_3fr] gap-2.5">
+                      <dl class="grid grid-cols-[1fr_3fr] gap-2.5 overflow-x-auto text-start">
                         <dt class="font-medium">Type</dt>
                         <dd class="text-default-foreground/75">Input</dd>
 
@@ -169,11 +169,11 @@ type ComponentGroup = {
           @if (
             directive.inputs.length !== 0 && !directive.inputs.every((x) => x.fromHostDirective)
           ) {
-            <h4 class="ml-4 mt-4 text-lg font-semibold">Inputs</h4>
+            <h4 class="mt-4 ml-4 text-lg font-semibold">Inputs</h4>
 
-            <div class="md:ml-8 mt-2 border border-border rounded-md *:last:border-b-0">
+            <div class="mt-2 rounded-md border border-border *:last:border-b-0 md:ml-8">
               <div
-                class="grid grid-cols-[1fr_auto] sm:grid-cols-[0.75fr_1fr_auto] md:grid-cols-[0.75fr_1fr_2fr_1fr_auto] border-b border-b-border px-4 py-1 bg-muted/10">
+                class="grid grid-cols-[1fr_auto] border-b border-b-border bg-muted/10 px-4 py-1 sm:grid-cols-[0.75fr_1fr_auto] md:grid-cols-[0.75fr_1fr_2fr_1fr_auto]">
                 <span>Name</span>
                 <span class="hidden sm:inline">Type</span>
                 <span class="hidden md:inline">Possible values</span>
@@ -192,11 +192,11 @@ type ComponentGroup = {
 
                 <button
                   (click)="toggleRow(rowName)"
-                  class="overflow-hidden cursor-pointer w-full items-center text-start grid grid-cols-[1fr_auto] sm:grid-cols-[0.75fr_1fr_auto] md:grid-cols-[0.75fr_1fr_2fr_1fr_auto] border-b border-b-border px-4 py-1">
+                  class="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center overflow-hidden border-b border-b-border px-4 py-1 text-start sm:grid-cols-[0.75fr_1fr_auto] md:grid-cols-[0.75fr_1fr_2fr_1fr_auto]">
                   <code>{{ name }}</code>
-                  <code class="hidden sm:inline text-default-foreground/75">{{ type }}</code>
-                  <code class="hidden md:inline font-semibold">{{ possibleValues }}</code>
-                  <code class="hidden md:inline text-default-foreground/75">{{
+                  <code class="hidden text-default-foreground/75 sm:inline">{{ type }}</code>
+                  <code class="hidden font-semibold md:inline">{{ possibleValues }}</code>
+                  <code class="hidden text-default-foreground/75 md:inline">{{
                     input.defaultValue
                   }}</code>
                   <ng-icon
@@ -205,19 +205,19 @@ type ComponentGroup = {
                     name="heroChevronDownMini" />
                 </button>
                 <div
-                  class="px-4 py-2 bg-muted/10"
+                  class="bg-muted/10 px-4 py-2"
                   [ngClass]="{
                     hidden: !expandedRows().includes(rowName),
                   }">
-                  <dl class="overflow-x-auto text-start grid grid-cols-[1fr_3fr] gap-2.5">
+                  <dl class="grid grid-cols-[1fr_3fr] gap-2.5 overflow-x-auto text-start">
                     <dt class="font-medium">Type</dt>
                     <dd class="text-default-foreground/75">{{ type }}</dd>
 
                     <dt class="font-medium">Posssible values</dt>
-                    <dd class="text-default-foreground/75 font-semibold">{{ possibleValues }}</dd>
+                    <dd class="font-semibold text-default-foreground/75">{{ possibleValues }}</dd>
 
                     <dt class="font-medium">Default value</dt>
-                    <dd class="text-default-foreground/75 font-semibold">{{ defaultValue }}</dd>
+                    <dd class="font-semibold text-default-foreground/75">{{ defaultValue }}</dd>
                   </dl>
                 </div>
               }
@@ -227,11 +227,11 @@ type ComponentGroup = {
           @if (
             directive.outputs.length !== 0 && !directive.outputs.every((x) => x.fromHostDirective)
           ) {
-            <h4 class="ml-4 mt-4 text-lg font-semibold">Ouputs</h4>
+            <h4 class="mt-4 ml-4 text-lg font-semibold">Ouputs</h4>
 
-            <div class="md:ml-8 mt-2 border border-border rounded-md *:last:border-b-0">
+            <div class="mt-2 rounded-md border border-border *:last:border-b-0 md:ml-8">
               <div
-                class="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_auto] border-b border-b-border px-2 py-1 bg-muted/10">
+                class="grid grid-cols-[1fr_auto] border-b border-b-border bg-muted/10 px-2 py-1 sm:grid-cols-[1fr_1fr_auto]">
                 <span>Name</span>
                 <span class="hidden sm:inline">Type</span>
               </div>
@@ -246,20 +246,20 @@ type ComponentGroup = {
 
                 <button
                   (click)="toggleRow(rowName)"
-                  class="overflow-hidden cursor-pointer w-full items-center text-start grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_auto] border-b border-b-border px-4 py-1">
+                  class="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center overflow-hidden border-b border-b-border px-4 py-1 text-start sm:grid-cols-[1fr_1fr_auto]">
                   <code>{{ name }}</code>
-                  <code class="hidden sm:inline text-default-foreground/75">{{ type }}</code>
+                  <code class="hidden text-default-foreground/75 sm:inline">{{ type }}</code>
                   <ng-icon
                     class="transition-transform"
                     [ngClass]="{ 'rotate-180': expandedRows().includes(rowName) }"
                     name="heroChevronDownMini" />
                 </button>
                 <div
-                  class="px-4 py-2 bg-muted/10"
+                  class="bg-muted/10 px-4 py-2"
                   [ngClass]="{
                     hidden: !expandedRows().includes(rowName),
                   }">
-                  <dl class="overflow-x-auto text-start grid grid-cols-[1fr_3fr] gap-2.5">
+                  <dl class="grid grid-cols-[1fr_3fr] gap-2.5 overflow-x-auto text-start">
                     <dt class="font-medium">Type</dt>
                     <dd class="text-default-foreground/75">{{ type }}</dd>
                   </dl>
@@ -269,11 +269,11 @@ type ComponentGroup = {
           }
 
           @if (directive.host && directive.host.length > 0) {
-            <h4 class="ml-4 mt-4 text-lg font-semibold">CSS</h4>
+            <h4 class="mt-4 ml-4 text-lg font-semibold">CSS</h4>
 
-            <div class="md:ml-8 mt-2 border border-border rounded-md *:last:border-b-0">
+            <div class="mt-2 rounded-md border border-border *:last:border-b-0 md:ml-8">
               <div
-                class="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_auto] border-b border-b-border px-4 py-1 bg-muted/10">
+                class="grid grid-cols-[1fr_auto] border-b border-b-border bg-muted/10 px-4 py-1 sm:grid-cols-[1fr_1fr_auto]">
                 <span>Class</span>
                 <span class="hidden sm:inline">Custom class</span>
               </div>
@@ -289,9 +289,9 @@ type ComponentGroup = {
 
                   <button
                     (click)="toggleRow(rowName)"
-                    class="overflow-hidden cursor-pointer w-full items-center text-start grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_auto] border-b border-b-border px-4 py-1">
+                    class="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center overflow-hidden border-b border-b-border px-4 py-1 text-start sm:grid-cols-[1fr_1fr_auto]">
                     <code class="text-default-foreground/75">{{ class }}</code>
-                    <code class="hidden sm:inline text-default-foreground/75">{{
+                    <code class="hidden text-default-foreground/75 sm:inline">{{
                       customClass
                     }}</code>
                     <ng-icon
@@ -300,11 +300,11 @@ type ComponentGroup = {
                       name="heroChevronDownMini" />
                   </button>
                   <div
-                    class="px-4 py-2 bg-muted/10"
+                    class="bg-muted/10 px-4 py-2"
                     [ngClass]="{
                       hidden: !expandedRows().includes(rowName),
                     }">
-                    <dl class="overflow-x-auto text-start grid grid-cols-[1fr_3fr] gap-2.5">
+                    <dl class="grid grid-cols-[1fr_3fr] gap-2.5 overflow-x-auto text-start">
                       <dt class="font-medium">Class</dt>
                       <dd class="text-default-foreground/75">{{ class }}</dd>
 
@@ -318,7 +318,7 @@ type ComponentGroup = {
           }
 
           @if ($index < metadata.directives.length - 1) {
-            <div class="h-px my-8 bg-border border-0"></div>
+            <div class="my-8 h-px border-0 bg-border"></div>
           }
         }
       }

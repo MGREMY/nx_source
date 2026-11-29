@@ -4,7 +4,7 @@
     @apply absolute;
     @apply bg-transparent;
     @apply size-4;
-    @apply border-2 rounded-full shadow-sm;
+    @apply rounded-full border-2 shadow-sm;
     @apply transform-[translate(-50%,-50%)];
   }
 

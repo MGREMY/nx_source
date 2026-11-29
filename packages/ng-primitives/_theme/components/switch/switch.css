@@ -2,9 +2,9 @@
   .mgnp-switch {
     @apply mgnp-focus;
     @apply relative;
-    @apply w-10 h-6;
+    @apply h-6 w-10;
     @apply p-0;
-    @apply border rounded-full;
+    @apply rounded-full border;
     @apply cursor-pointer;
 
     @apply data-disabled:opacity-50;

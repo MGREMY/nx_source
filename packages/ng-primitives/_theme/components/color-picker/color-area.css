@@ -1,7 +1,7 @@
 @layer components {
   .mgnp-color-area {
     @apply relative;
-    @apply w-full h-40;
+    @apply h-40 w-full;
     @apply rounded-lg shadow-xs;
     @apply touch-none select-none;
 

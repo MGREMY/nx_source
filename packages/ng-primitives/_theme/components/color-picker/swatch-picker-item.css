@@ -1,6 +1,6 @@
 @layer components {
   .mgnp-color-swatch-picker-item {
-    @apply shrink-0 size-8.5;
+    @apply size-8.5 shrink-0;
     @apply rounded-lg;
     @apply shadow-md;
     @apply cursor-pointer;

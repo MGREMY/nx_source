@@ -1,15 +1,15 @@
 @layer components {
   .mgnp-input-group {
     @apply inline-flex items-stretch;
-    @apply border-none rounded-lg;
+    @apply rounded-lg border-none;
 
     @variant * {
       @variant first {
-        @apply border-l rounded-l-[inherit];
+        @apply rounded-l-[inherit] border-l;
       }
 
       @variant last {
-        @apply border-r rounded-r-[inherit];
+        @apply rounded-r-[inherit] border-r;
       }
 
       @variant not-first {

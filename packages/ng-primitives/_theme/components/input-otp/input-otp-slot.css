@@ -4,7 +4,7 @@
     @apply relative;
     @apply flex items-center justify-center;
     @apply cursor-pointer;
-    @apply border rounded-lg;
+    @apply rounded-lg border;
     @apply bg-default;
     @apply text-default-foreground;
     @apply placeholder:text-muted;
@@ -18,7 +18,7 @@
       @apply after:content-[''];
       @apply after:absolute;
       @apply after:bg-default-foreground;
-      @apply after:w-px after:h-6;
+      @apply after:h-6 after:w-px;
       @apply after:animate-mg-blink;
     }
   }
@@ -30,7 +30,7 @@
       @apply after:content-[''];
       @apply after:absolute;
       @apply after:bg-primary;
-      @apply after:w-px after:h-6;
+      @apply after:h-6 after:w-px;
       @apply after:animate-mg-blink;
     }
   }
@@ -42,7 +42,7 @@
       @apply after:content-[''];
       @apply after:absolute;
       @apply after:bg-accent;
-      @apply after:w-px after:h-6;
+      @apply after:h-6 after:w-px;
       @apply after:animate-mg-blink;
     }
   }
@@ -54,7 +54,7 @@
       @apply after:content-[''];
       @apply after:absolute;
       @apply after:bg-info;
-      @apply after:w-px after:h-6;
+      @apply after:h-6 after:w-px;
       @apply after:animate-mg-blink;
     }
   }
@@ -66,7 +66,7 @@
       @apply after:content-[''];
       @apply after:absolute;
       @apply after:bg-success;
-      @apply after:w-px after:h-6;
+      @apply after:h-6 after:w-px;
       @apply after:animate-mg-blink;
     }
   }
@@ -78,7 +78,7 @@
       @apply after:content-[''];
       @apply after:absolute;
       @apply after:bg-warning;
-      @apply after:w-px after:h-6;
+      @apply after:h-6 after:w-px;
       @apply after:animate-mg-blink;
     }
   }
@@ -90,7 +90,7 @@
       @apply after:content-[''];
       @apply after:absolute;
       @apply after:bg-danger;
-      @apply after:w-px after:h-6;
+      @apply after:h-6 after:w-px;
       @apply after:animate-mg-blink;
     }
   }

@@ -4,7 +4,7 @@
     @apply flex flex-col;
     @apply w-max;
     @apply p-1;
-    @apply border rounded-lg;
+    @apply rounded-lg border;
     @apply shadow-lg;
     @apply origin-(--ngp-menu-transform-origin);
 

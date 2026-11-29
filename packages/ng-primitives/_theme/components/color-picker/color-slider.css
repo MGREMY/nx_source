@@ -2,7 +2,7 @@
   .mgnp-color-slider {
     @apply mgnp-base;
     @apply relative;
-    @apply w-full h-4;
+    @apply h-4 w-full;
     @apply touch-none select-none;
   }
 

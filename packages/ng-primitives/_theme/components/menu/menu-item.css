@@ -4,7 +4,7 @@
     @apply text-start;
     @apply cursor-pointer;
     @apply min-w-30;
-    @apply py-1.5 px-3.5;
+    @apply px-3.5 py-1.5;
     @apply rounded-sm;
     @apply text-sm;
 

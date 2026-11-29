@@ -1,29 +1,29 @@
 {
   "name": "@mgremy/ng-primitives",
   "version": "0.23.1",
-  "license": "Apache-2.0",
   "homepage": "https://doc.mgremy.xyz/ng-primitives",
-  "publishConfig": {
-    "access": "public"
-  },
   "repository": {
     "url": "https://github.com/MGREMY/nx_source"
   },
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "style": "./_theme/mgnp.css"
+    }
+  },
+  "style": "_theme/mgnp.css",
   "peerDependencies": {
     "@angular/cdk": "^22.0.0",
     "@angular/core": "^22.0.0",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "ng-primitives": "^0.131.2",
+    "rxjs": "^7.8.0",
     "tailwindcss": "^4.3.0",
-    "tailwing-merge": "3.7.0",
-    "rxjs": "^7.8.0"
+    "tailwing-merge": "3.7.0"
   },
-  "sideEffects": false,
-  "style": "_theme/mgnp.css",
-  "exports": {
-    ".": {
-      "style": "./_theme/mgnp.css"
-    }
+  "publishConfig": {
+    "access": "public"
   }
 }

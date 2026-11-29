@@ -3,8 +3,8 @@
     @apply mgnp-focus;
     @apply absolute top-1/2 left-1/2;
     @apply bg-transparent;
-    @apply size-4.5 -m-2.25;
-    @apply border-2 rounded-full shadow-sm;
+    @apply -m-2.25 size-4.5;
+    @apply rounded-full border-2 shadow-sm;
     @apply transform-[rotate(var(--ngp-color-wheel-hue))_translateY(--spacing(-19.25))];
   }
 

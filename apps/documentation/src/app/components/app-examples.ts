@@ -30,20 +30,20 @@ import { codeToHtml } from 'shiki';
         <div class="flex items-center gap-x-2">
           <!-- Preview/Source Toggle -->
           <div
-            class="rounded-lg bg-muted/10 p-0.5 leading-6 border border-border transition-colors">
+            class="rounded-lg border border-border bg-muted/10 p-0.5 leading-6 transition-colors">
             <button
-              class="w-16 rounded-md px-2 py-1.5 text-xs font-medium outline-hidden hover:cursor-pointer border-border transition-colors"
+              class="w-16 rounded-md border-border px-2 py-1.5 text-xs font-medium outline-hidden transition-colors hover:cursor-pointer"
               [ngClass]="{
-                'bg-default text-default-foreground shadow-xs border': mode() === 'preview',
+                'border bg-default text-default-foreground shadow-xs': mode() === 'preview',
                 'text-default-foreground/75 hover:text-default-foreground': mode() !== 'preview',
               }"
               (click)="mode.set('preview')">
               Preview
             </button>
             <button
-              class="w-16 rounded-md px-2 py-1.5 text-xs font-medium outline-hidden hover:cursor-pointer border-border transition-colors"
+              class="w-16 rounded-md border-border px-2 py-1.5 text-xs font-medium outline-hidden transition-colors hover:cursor-pointer"
               [ngClass]="{
-                'bg-default text-default-foreground shadow-xs border': mode() === 'source',
+                'border bg-default text-default-foreground shadow-xs': mode() === 'source',
                 'text-default-foreground/75 hover:text-default-foreground': mode() !== 'source',
               }"
               (click)="mode.set('source')">
@@ -67,7 +67,7 @@ import { codeToHtml } from 'shiki';
       <div class="mt-2 w-full flex-1">
         @if (mode() === 'preview') {
           <div
-            class="not-prose flex h-full min-h-70 w-full p-8 items-center justify-center bg-muted/5 rounded-xl border border-border transition-colors *:contents">
+            class="not-prose flex h-full min-h-70 w-full items-center justify-center rounded-xl border border-border bg-muted/5 p-8 transition-colors *:contents">
             <ng-container [ngComponentOutlet]="preview()" />
           </div>
         }
