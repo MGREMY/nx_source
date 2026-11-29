@@ -39,14 +39,59 @@ export function updateTasks(tree: Tree, options: NormalizedOptions) {
     ];
     build.defaultConfiguration = 'production';
 
+    // The @mgremy libraries weigh in the initial bundle
+    const initialBudget = build.configurations.production.budgets?.find(
+      (budget: { type: string }) => budget.type === 'initial'
+    );
+    if (initialBudget) initialBudget.maximumWarning = '650kb';
+
     const serve = projectJson.targets.serve;
     serve.options = { ...serve.options, servePath: BASE_HREF };
     serve.configurations.production.buildTarget = `${options.name}:build:production`;
     serve.configurations.development.buildTarget = `${options.name}:build:development`;
     serve.defaultConfiguration = 'development';
 
+    projectJson.targets.test = {
+      executor: '@angular/build:unit-test',
+      options: {
+        buildTarget: `${options.name}:build:development`,
+        tsConfig: joinPathFragments(appDir, 'tsconfig.spec.json'),
+        watch: false,
+      },
+    };
+
     return projectJson;
   });
+
+  updateJson(tree, joinPathFragments(appDir, 'tsconfig.json'), (tsconfig) => {
+    tsconfig.angularCompilerOptions = {
+      ...tsconfig.angularCompilerOptions,
+      typeCheckHostBindings: true,
+    };
+
+    return tsconfig;
+  });
+
+  updateJson(tree, joinPathFragments(appDir, 'tsconfig.spec.json'), (tsconfig) => {
+    tsconfig.include = ['src/**/*.spec.ts', 'src/**/*.d.ts'];
+
+    return tsconfig;
+  });
+
+  // The translation service keeps <html lang> in sync with the current language
+  const indexPath = joinPathFragments(appDir, 'src', 'index.html');
+  const index = tree.read(indexPath, 'utf-8');
+  if (index) {
+    tree.write(
+      indexPath,
+      index
+        .replace('<html lang="en">', '<html lang="en-US">')
+        .replace(
+          '<meta charset="utf-8" />',
+          `<meta charset="utf-8" />\n    <meta name="description" content="${options.name}" />`
+        )
+    );
+  }
 
   // One alias per application (`@<app-name>/*`): tsconfig.base.json paths are shared by every project
   updateJson(tree, 'tsconfig.base.json', (tsconfig) => {

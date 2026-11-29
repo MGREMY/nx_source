@@ -138,6 +138,22 @@ describe('app generator', () => {
       expect(config.targets?.['lint']).toBeUndefined();
     });
 
+    it('should configure the tests, the budget and the index', async () => {
+      const config = readProjectConfiguration(tree, options.name);
+      const appDir = joinPathFragments('apps', options.name);
+
+      expect(config.targets?.['test']?.options?.buildTarget).toEqual(`${options.name}:build:development`);
+      expect(
+        config.targets?.['build']?.configurations?.['production']?.budgets?.find(
+          (budget: { type: string }) => budget.type === 'initial'
+        )?.maximumWarning
+      ).toEqual('650kb');
+      expect(
+        JSON.parse(tree.read(joinPathFragments(appDir, 'tsconfig.json'), 'utf-8') ?? '{}').angularCompilerOptions
+      ).toMatchObject({ typeCheckHostBindings: true });
+      expect(tree.read(joinPathFragments(appDir, 'src', 'index.html'), 'utf-8')).toContain('<html lang="en-US">');
+    });
+
     it('should add the application path alias', async () => {
       const tsconfig = JSON.parse(tree.read('tsconfig.base.json', 'utf-8') ?? '{}');
 
