@@ -16,6 +16,39 @@ export default [
     ],
   },
   {
+    files: [
+      '**/*.ts',
+      '**/*.tsx',
+      '**/*.cts',
+      '**/*.mts',
+      '**/*.js',
+      '**/*.jsx',
+      '**/*.cjs',
+      '**/*.mjs',
+    ],
+    rules: {
+      // Layers, from the project tags: app -> ui, core (finer, folder-level rules: dependency-cruiser.mjs)
+      '@nx/enforce-module-boundaries': [
+        'error',
+        {
+          enforceBuildableLibDependency: true,
+          allowCircularSelfDependency: true,
+          // Shared ESLint configs live in the root project (tools/eslint)
+          allow: [
+            '^.*/eslint(\\.base)?\\.config\\.[cm]?js$',
+            '^.*/tools/eslint/.*\\.config\\.[cm]?js$',
+          ],
+          depConstraints: [
+            { sourceTag: 'app', onlyDependOnLibsWithTags: ['ui', 'core'] },
+            { sourceTag: 'ui', onlyDependOnLibsWithTags: ['ui'] },
+            { sourceTag: 'core', onlyDependOnLibsWithTags: ['core'] },
+            { sourceTag: 'tooling', onlyDependOnLibsWithTags: ['tooling'] },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['**/*.json'],
     // Override or add rules here
     rules: {},
