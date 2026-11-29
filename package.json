@@ -8,10 +8,12 @@
     "#mgnp-extended.css": "./packages/ng-primitives-extended/_theme/style.css"
   },
   "scripts": {
+    "_:dependency-graph": "depcruise apps packages tools --config dependency-cruiser.mjs --output-type dot | dot -T svg > dependency-graph.svg",
     "build": "nx run-many --target build --all",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "nx run-many --target lint --all",
+    "lint:deps": "depcruise apps packages tools --config dependency-cruiser.mjs",
     "prepare": "husky",
     "release": "nx release --skip-publish",
     "test": "nx run-many --target test --all"
@@ -87,6 +89,7 @@
     "@vitest/coverage-v8": "~4.1.0",
     "angular-eslint": "22.8.0",
     "angular-oauth2-oidc": "^22.0.0",
+    "dependency-cruiser": "^17.4.3",
     "eslint": "^9.8.0",
     "eslint-config-prettier": "^10.0.0",
     "glob": "^13.0.6",
