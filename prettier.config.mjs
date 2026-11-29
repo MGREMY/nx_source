@@ -15,7 +15,9 @@ const config = {
   importOrder: [
     '^~/(.*)$',
     '^[.]',
-    '^@mgremy.*',
+    '',
+    '@mgremy.*',
+    'ng-primitives.*',
     '',
     '(@ng-icon)',
     '(@ngx-translate)',
@@ -31,6 +33,14 @@ const config = {
     'prettier-plugin-packagejson',
     '@ianvs/prettier-plugin-sort-imports',
     'prettier-plugin-tailwindcss',
+  ],
+  overrides: [
+    {
+      files: '*.html',
+      options: {
+        parser: 'angular',
+      },
+    },
   ],
 };
 
