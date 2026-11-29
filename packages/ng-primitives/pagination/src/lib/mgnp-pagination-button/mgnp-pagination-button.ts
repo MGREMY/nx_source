@@ -1,4 +1,6 @@
-import { MgnpPagination } from '../mgnp-pagination/mgnp-pagination';
+import { MgnpPagination, MgnpPaginationCva } from '../mgnp-pagination/mgnp-pagination';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -7,14 +9,17 @@ import {
   providePaginationButtonState,
 } from 'ng-primitives/pagination';
 
+export type MgnpPaginationButtonCva = MgnpPaginationCva;
+
+export const [
+  mgnpPaginationButtonVariants,
+  provideMgnpPaginationButtonConfig,
+  injectMgnpPaginationButtonConfig,
+] = createMgnpComponent<MgnpPaginationButtonCva>('pagination-button', { variant: 'default' });
+
 @Directive({
   selector: '[mgnpPaginationButton]',
   providers: [providePaginationButtonState()],
-  host: {
-    class: 'mgnp-pagination-button mgnp-c-pagination-button',
-    'data-mgnp-pagination-button': '',
-    '[attr.data-mgnp-pagination-button-color]': 'pagination.color()',
-  },
   hostDirectives: [
     {
       directive: NgpPaginationButton,
@@ -28,7 +33,14 @@ import {
   exportAs: 'mgnpPaginationButton',
 })
 export class MgnpPaginationButton {
-  protected readonly pagination = inject(MgnpPagination);
+  private readonly _pagination = inject(MgnpPagination);
 
+  readonly config = injectMgnpPaginationButtonConfig();
   readonly state = injectPaginationButtonState();
+
+  readonly variant = this._pagination.variant;
+
+  constructor() {
+    classes(() => mgnpPaginationButtonVariants({ variant: this.variant() }));
+  }
 }

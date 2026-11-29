@@ -1,4 +1,6 @@
-import { MgnpPagination } from '../mgnp-pagination/mgnp-pagination';
+import { MgnpPagination, MgnpPaginationCva } from '../mgnp-pagination/mgnp-pagination';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -7,14 +9,17 @@ import {
   providePaginationPreviousState,
 } from 'ng-primitives/pagination';
 
+export type MgnpPaginationPreviousCva = MgnpPaginationCva;
+
+export const [
+  mgnpPaginationPreviousVariants,
+  provideMgnpPaginationPreviousConfig,
+  injectMgnpPaginationPreviousConfig,
+] = createMgnpComponent<MgnpPaginationPreviousCva>('pagination-previous', { variant: 'default' });
+
 @Directive({
   selector: '[mgnpPaginationPrevious]',
   providers: [providePaginationPreviousState()],
-  host: {
-    class: 'mgnp-pagination-previous mgnp-c-pagination-previous',
-    'data-mgnp-pagination-previous': '',
-    '[attr.data-mgnp-pagination-previous-color]': 'pagination.color()',
-  },
   hostDirectives: [
     {
       directive: NgpPaginationPrevious,
@@ -25,7 +30,14 @@ import {
   exportAs: 'mgnpPaginationPrevious',
 })
 export class MgnpPaginationPrevious {
-  protected readonly pagination = inject(MgnpPagination);
+  private readonly _pagination = inject(MgnpPagination);
 
+  readonly config = injectMgnpPaginationPreviousConfig();
   readonly state = injectPaginationPreviousState();
+
+  readonly variant = this._pagination.variant;
+
+  constructor() {
+    classes(() => mgnpPaginationPreviousVariants({ variant: this.variant() }));
+  }
 }

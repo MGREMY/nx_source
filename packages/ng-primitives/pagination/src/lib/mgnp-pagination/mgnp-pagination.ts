@@ -1,4 +1,5 @@
-import { PropertyType } from '@mgremy/ng-primitives';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -10,17 +11,17 @@ import {
 } from 'ng-primitives/pagination';
 import { ChangeFn, provideValueAccessor, TouchedFn } from 'ng-primitives/utils';
 
-export type MgnpPaginationColor = PropertyType<
-  'ui' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger'
->;
+export type MgnpPaginationCva = {
+  variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+};
+
+export const [mgnpPaginationVariants, provideMgnpPaginationConfig, injectMgnpPaginationConfig] =
+  createMgnpComponent<MgnpPaginationCva>('pagination', { variant: 'default' });
 
 @Directive({
   selector: '[mgnpPagination]',
   providers: [providePaginationState(), provideValueAccessor(MgnpPagination)],
   host: {
-    class: 'mgnp-pagination mgnp-c-pagination',
-    'data-mgnp-pagination': '',
-    '[attr.data-mgnp-pagination-color]': 'color()',
     '(focusout)': 'onTouched?.()',
   },
   hostDirectives: [
@@ -37,14 +38,17 @@ export type MgnpPaginationColor = PropertyType<
   exportAs: 'mgnpPagination',
 })
 export class MgnpPagination implements ControlValueAccessor {
+  readonly config = injectMgnpPaginationConfig();
   readonly state = injectPaginationState();
 
-  readonly color = input<MgnpPaginationColor>('ui');
+  readonly variant = input<MgnpPaginationCva['variant']>(this.config.variant);
 
   protected onChange?: ChangeFn<number>;
   protected onTouched?: TouchedFn;
 
   constructor() {
+    classes(() => mgnpPaginationVariants({ variant: this.variant() }));
+
     this.state()
       .pageChange.pipe(takeUntilDestroyed())
       .subscribe((value) => this.onChange?.(value));

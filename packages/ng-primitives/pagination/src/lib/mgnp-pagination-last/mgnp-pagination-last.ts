@@ -1,4 +1,6 @@
-import { MgnpPagination } from '../mgnp-pagination/mgnp-pagination';
+import { MgnpPagination, MgnpPaginationCva } from '../mgnp-pagination/mgnp-pagination';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -7,14 +9,17 @@ import {
   providePaginationLastState,
 } from 'ng-primitives/pagination';
 
+export type MgnpPaginationLastCva = MgnpPaginationCva;
+
+export const [
+  mgnpPaginationLastVariants,
+  provideMgnpPaginationLastConfig,
+  injectMgnpPaginationLastConfig,
+] = createMgnpComponent<MgnpPaginationLastCva>('pagination-last', { variant: 'default' });
+
 @Directive({
   selector: '[mgnpPaginationLast]',
   providers: [providePaginationLastState()],
-  host: {
-    class: 'mgnp-pagination-last mgnp-c-pagination-last',
-    'data-mgnp-pagination-last': '',
-    '[attr.data-mgnp-pagination-last-color]': 'pagination.color()',
-  },
   hostDirectives: [
     {
       directive: NgpPaginationLast,
@@ -25,7 +30,14 @@ import {
   exportAs: 'mgnpPaginationLast',
 })
 export class MgnpPaginationLast {
-  protected readonly pagination = inject(MgnpPagination);
+  private readonly _pagination = inject(MgnpPagination);
 
+  readonly config = injectMgnpPaginationLastConfig();
   readonly state = injectPaginationLastState();
+
+  readonly variant = this._pagination.variant;
+
+  constructor() {
+    classes(() => mgnpPaginationLastVariants({ variant: this.variant() }));
+  }
 }
