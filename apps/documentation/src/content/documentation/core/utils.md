@@ -31,8 +31,6 @@ You can create handlers and use them in order to add more functionalities.
 ### Implementation
 
 ```typescript
-import { PaginationRequest } from '@mgremy/core/models';
-
 type ToURLSearchParamsHandler = (params: URLSearchParams) => void;
 
 export function toURLSearchParams(...handlers: ToURLSearchParamsHandler[]): URLSearchParams {
@@ -42,25 +40,24 @@ export function toURLSearchParams(...handlers: ToURLSearchParamsHandler[]): URLS
 
   return urlSearchParams;
 }
-
-export function withPagination<T>(request: PaginationRequest<T>): ToURLSearchParamsHandler {
-  return (params) => {
-    params.set('pageNumber', request.pageNumber.toString());
-    params.set('pageSize', request.pageSize.toString());
-
-    if (request.sortRequests?.length)
-      params.set('sortRequest', JSON.stringify(request.sortRequests));
-    if (request.filterRequest?.length)
-      params.set('filterRequest', JSON.stringify(request.filterRequest));
-  };
-}
 ```
 
 ### Usage
 
 ```typescript
-const queryUrl: string = `${API_URI}/users?${toURLSearchParams(withPagination(paginationRequest))}`;
+const withSearch =
+  (search: string) =>
+  (params: URLSearchParams): void =>
+    params.set('search', search);
+
+const queryUrl: string = `${API_URI}/users?${toURLSearchParams(withSearch('john'))}`;
 ```
+
+> Paginated lists are sent in the body of a **QUERY** request, not in the query string:
+>
+> ```typescript
+> this.http.request('QUERY', `${API_URI}/users`, { body: paginationRequest });
+> ```
 
 ## zParse
 

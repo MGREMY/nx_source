@@ -1,4 +1,4 @@
-import z from 'zod';
+import * as z from 'zod';
 
 export enum FilterRequestOperator {
   Equal = 0,
@@ -35,7 +35,7 @@ export type PaginationRequest<T> = {
   pageNumber: number;
   pageSize: number;
   sortRequests?: SortRequest<T>[] | undefined;
-  filterRequest?: FilterRequest<T>[] | undefined;
+  filterRequests?: FilterRequest<T>[] | undefined;
 };
 
 export type PaginationResponse<T> = {
