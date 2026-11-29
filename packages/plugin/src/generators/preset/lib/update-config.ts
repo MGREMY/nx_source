@@ -1,4 +1,4 @@
-import { NormalizedOptions } from '../preset';
+import type { NormalizedOptions } from '../normalized-options';
 
 import { updateNxJson, type Tree } from '@nx/devkit';
 

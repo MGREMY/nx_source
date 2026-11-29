@@ -1,4 +1,4 @@
-import { NormalizedOptions } from '../app';
+import type { NormalizedOptions } from '../normalized-options';
 
 // Thanks to AnalogJS : https://github.com/analogjs/analog/blob/beta/packages/nx-plugin/src/generators/app/lib/add-angular-app.ts
 //

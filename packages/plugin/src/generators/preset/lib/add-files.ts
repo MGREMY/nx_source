@@ -1,4 +1,4 @@
-import { NormalizedOptions } from '../preset';
+import type { NormalizedOptions } from '../normalized-options';
 
 import { generateFiles, joinPathFragments, type Tree } from '@nx/devkit';
 

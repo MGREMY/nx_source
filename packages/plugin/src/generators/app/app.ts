@@ -2,6 +2,7 @@ import { addAngularApp } from './lib/add-angular-app';
 import { addDocker } from './lib/add-docker';
 import { addMgremy } from './lib/add-mgremy';
 import { updateTasks } from './lib/update-tasks';
+import type { NormalizedOptions } from './normalized-options';
 import type { AppGeneratorSchema } from './schema';
 
 import {
@@ -20,17 +21,6 @@ function normalizeOptions(schema: AppGeneratorSchema): NormalizedOptions {
     prefix: schema.prefix ?? 'app',
     skipFormat: schema.skipFormat ?? false,
   };
-}
-
-export interface NormalizedOptions {
-  name: string;
-  className: string;
-  propertyName: string;
-  constantName: string;
-  fileName: string;
-  tags: string;
-  prefix: string;
-  skipFormat: boolean;
 }
 
 export async function appGenerator(tree: Tree, options: AppGeneratorSchema) {
@@ -75,3 +65,5 @@ export async function appGenerator(tree: Tree, options: AppGeneratorSchema) {
 }
 
 export default appGenerator;
+
+export type { NormalizedOptions } from './normalized-options';

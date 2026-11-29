@@ -1,6 +1,7 @@
 import { addCi } from './lib/add-ci';
 import { addFiles } from './lib/add-files';
 import { updateConfig } from './lib/update-config';
+import type { NormalizedOptions } from './normalized-options';
 import type { PresetGeneratorSchema } from './schema';
 
 import { formatFiles, GeneratorCallback, runTasksInSerial, type Tree } from '@nx/devkit';
@@ -9,10 +10,6 @@ function normalizeOptions(schema: PresetGeneratorSchema): NormalizedOptions {
   return {
     ci: schema.ci,
   };
-}
-
-export interface NormalizedOptions {
-  ci: 'none' | 'github';
 }
 
 export async function presetGenerator(tree: Tree, options: PresetGeneratorSchema) {
@@ -32,3 +29,5 @@ export async function presetGenerator(tree: Tree, options: PresetGeneratorSchema
 }
 
 export default presetGenerator;
+
+export type { NormalizedOptions } from './normalized-options';

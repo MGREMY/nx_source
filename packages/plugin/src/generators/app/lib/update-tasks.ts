@@ -1,4 +1,4 @@
-import { NormalizedOptions } from '../app';
+import type { NormalizedOptions } from '../normalized-options';
 
 import { getWorkspaceLayout, joinPathFragments, updateJson, type Tree } from '@nx/devkit';
 
