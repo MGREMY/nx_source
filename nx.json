@@ -48,7 +48,7 @@
         "testTargetName": "test",
         "testMode": "run"
       },
-      "include": ["packages/plugin/**/*"]
+      "include": ["packages/**/*"]
     }
   ],
   "generators": {

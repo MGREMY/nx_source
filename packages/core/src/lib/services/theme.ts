@@ -51,7 +51,7 @@ export class ThemeService implements IThemeService {
       return storageValue;
     }
 
-    return this._document.defaultView?.matchMedia('(prefers-color-scheme: dark)').matches
+    return this._document.defaultView?.matchMedia?.('(prefers-color-scheme: dark)').matches
       ? 'dark'
       : 'light';
   }
