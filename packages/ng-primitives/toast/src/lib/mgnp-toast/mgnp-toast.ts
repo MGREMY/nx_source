@@ -1,17 +1,18 @@
-import { PropertyType } from '@mgremy/ng-primitives';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, input } from '@angular/core';
 import { NgpToast } from 'ng-primitives/toast';
 
-export type MgnpToastColor = PropertyType<'ui'>;
+export type MgnpToastCva = {
+  variant: 'default';
+};
+
+export const [mgnpToastVariants, provideMgnpToastConfig, injectMgnpToastConfig] =
+  createMgnpComponent<MgnpToastCva>('toast', { variant: 'default' });
 
 @Directive({
   selector: '[mgnpToast]',
-  host: {
-    class: 'mgnp-toast mgnp-c-toast',
-    'data-mgnp-toast': '',
-    '[attr.data-mgnp-toast-color]': 'color()',
-  },
   hostDirectives: [
     {
       directive: NgpToast,
@@ -22,5 +23,11 @@ export type MgnpToastColor = PropertyType<'ui'>;
   exportAs: 'mgnpToast',
 })
 export class MgnpToast {
-  readonly color = input<MgnpToastColor>('ui');
+  readonly config = injectMgnpToastConfig();
+
+  readonly variant = input<MgnpToastCva['variant']>(this.config.variant);
+
+  constructor() {
+    classes(() => mgnpToastVariants({ variant: this.variant() }));
+  }
 }
