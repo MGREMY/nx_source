@@ -1,0 +1,44 @@
+@layer components {
+  .mgnp-file-dropzone {
+    @apply mgnp-focus;
+    @apply inline-block;
+    @apply px-8 py-4;
+    @apply border border-dashed rounded-lg;
+  }
+
+  /* Variant */
+  .mgnp-file-dropzone-variant-default {
+    @apply bg-default;
+    @apply border-border;
+  }
+
+  .mgnp-file-dropzone-variant-primary {
+    @apply bg-default;
+    @apply border-primary;
+  }
+
+  .mgnp-file-dropzone-variant-accent {
+    @apply bg-default;
+    @apply border-accent;
+  }
+
+  .mgnp-file-dropzone-variant-info {
+    @apply bg-default;
+    @apply border-info;
+  }
+
+  .mgnp-file-dropzone-variant-success {
+    @apply bg-default;
+    @apply border-success;
+  }
+
+  .mgnp-file-dropzone-variant-warning {
+    @apply bg-default;
+    @apply border-warning;
+  }
+
+  .mgnp-file-dropzone-variant-danger {
+    @apply bg-default;
+    @apply border-danger;
+  }
+}

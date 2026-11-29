@@ -1,4 +1,5 @@
-import { PropertyType } from '@mgremy/ng-primitives';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, input } from '@angular/core';
 import {
@@ -7,18 +8,19 @@ import {
   provideFileDropzoneState,
 } from 'ng-primitives/file-upload';
 
-export type MgnpFileDropzoneColor = PropertyType<
-  'ui' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger'
->;
+export type MgnpFileDropzoneCva = {
+  variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+};
+
+export const [
+  mgnpFileDropzoneVariants,
+  provideMgnpFileDropzoneConfig,
+  injectMgnpFileDropzoneConfig,
+] = createMgnpComponent<MgnpFileDropzoneCva>('file-dropzone', { variant: 'default' });
 
 @Directive({
   selector: '[mgnpFileDropzone]',
   providers: [provideFileDropzoneState()],
-  host: {
-    class: 'mgnp-file-dropzone mgnp-c-file-dropzone',
-    'data-mgnp-file-dropzone': '',
-    '[attr.data-mgnp-file-dropzone-color]': 'color()',
-  },
   hostDirectives: [
     {
       directive: NgpFileDropzone,
@@ -38,7 +40,12 @@ export type MgnpFileDropzoneColor = PropertyType<
   exportAs: 'mgnpFileDropzone',
 })
 export class MgnpFileDropzone {
+  readonly config = injectMgnpFileDropzoneConfig();
   readonly state = injectFileDropzoneState();
 
-  readonly color = input<MgnpFileDropzoneColor>('ui');
+  readonly variant = input<MgnpFileDropzoneCva['variant']>(this.config.variant);
+
+  constructor() {
+    classes(() => mgnpFileDropzoneVariants({ variant: this.variant() }));
+  }
 }

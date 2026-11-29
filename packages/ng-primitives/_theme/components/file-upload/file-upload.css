@@ -1,0 +1,45 @@
+@layer components {
+  .mgnp-file-upload {
+    @apply mgnp-focus;
+    @apply inline-block;
+    @apply cursor-pointer;
+    @apply px-8 py-4;
+    @apply border border-dashed rounded-lg;
+  }
+
+  /* Variant */
+  .mgnp-file-upload-variant-default {
+    @apply bg-default;
+    @apply border-border;
+  }
+
+  .mgnp-file-upload-variant-primary {
+    @apply bg-default;
+    @apply border-primary;
+  }
+
+  .mgnp-file-upload-variant-accent {
+    @apply bg-default;
+    @apply border-accent;
+  }
+
+  .mgnp-file-upload-variant-info {
+    @apply bg-default;
+    @apply border-info;
+  }
+
+  .mgnp-file-upload-variant-success {
+    @apply bg-default;
+    @apply border-success;
+  }
+
+  .mgnp-file-upload-variant-warning {
+    @apply bg-default;
+    @apply border-warning;
+  }
+
+  .mgnp-file-upload-variant-danger {
+    @apply bg-default;
+    @apply border-danger;
+  }
+}
