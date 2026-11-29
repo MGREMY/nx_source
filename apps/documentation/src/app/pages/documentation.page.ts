@@ -33,15 +33,15 @@ interface ContentAttributes {
 
     <div
       class="flex min-h-[calc(100dvh-(--spacing(16)))] max-h-[calc(100dvh-(--spacing(16)))] divide-x divide-border px-6 pt-6 lg:pt-3 pb-0 gap-8">
-      <aside class="sticky left-0 hidden z-1 pr-2 lg:inline-block w-sm overflow-y-scroll">
+      <aside class="sticky left-0 hidden z-1 pr-2 lg:inline-block w-sm shrink-0 overflow-y-scroll">
         <app-sidebar
           [(isOpen)]="sidebarOpen"
           [tree]="sidebarTree" />
       </aside>
 
-      <main class="flex gap-6 min-h-0 w-full">
+      <main class="flex gap-6 min-h-0 min-w-0 w-full">
         <article
-          class="prose dark:prose-invert max-w-none flex-auto overflow-y-scroll scrollbar-none"
+          class="prose dark:prose-invert max-w-none min-w-0 flex-auto overflow-y-scroll scrollbar-none"
           data-page-content
           appHeadingAnchor
           appSourceLink
@@ -56,7 +56,7 @@ interface ContentAttributes {
 
         <app-quick-links
           #quickLinks="appQuickLinks"
-          class="hidden xl:inline-block w-56" />
+          class="hidden xl:inline-block w-56 shrink-0" />
       </main>
     </div>
   `,
