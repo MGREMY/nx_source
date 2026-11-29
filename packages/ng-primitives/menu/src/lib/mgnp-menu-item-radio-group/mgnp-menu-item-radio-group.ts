@@ -1,4 +1,6 @@
-import { MgnpMenu } from '../mgnp-menu/mgnp-menu';
+import { MgnpMenu, MgnpMenuCva } from '../mgnp-menu/mgnp-menu';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -7,14 +9,17 @@ import {
   provideMenuItemRadioGroupState,
 } from 'ng-primitives/menu';
 
+export type MgnpMenuItemRadioGroupCva = MgnpMenuCva;
+
+export const [
+  mgnpMenuItemRadioGroupVariants,
+  provideMgnpMenuItemRadioGroupConfig,
+  injectMgnpMenuItemRadioGroupConfig,
+] = createMgnpComponent<MgnpMenuItemRadioGroupCva>('menu-item-radio-group', { variant: 'default' });
+
 @Directive({
   selector: '[mgnpMenuItemRadioGroup]',
   providers: [provideMenuItemRadioGroupState()],
-  host: {
-    class: 'mgnp-menu-item-radio-group mgnp-c-menu-item-radio-group',
-    'data-mgnp-menu-item-radio-group': '',
-    '[attr.data-mgnp-menu-item-radio-group-color]': 'menu.color()',
-  },
   hostDirectives: [
     {
       directive: NgpMenuItemRadioGroup,
@@ -25,7 +30,14 @@ import {
   exportAs: 'mgnpMenuItemRadioGroup',
 })
 export class MgnpMenuItemRadioGroup {
-  protected readonly menu = inject(MgnpMenu);
+  private readonly _menu = inject(MgnpMenu);
 
+  readonly config = injectMgnpMenuItemRadioGroupConfig();
   readonly state = injectMenuItemRadioGroupState();
+
+  readonly variant = this._menu.variant;
+
+  constructor() {
+    classes(() => mgnpMenuItemRadioGroupVariants({ variant: this.variant() }));
+  }
 }

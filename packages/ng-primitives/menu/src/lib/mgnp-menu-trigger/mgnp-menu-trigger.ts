@@ -8,10 +8,6 @@ import {
 @Directive({
   selector: '[mgnpMenuTrigger]',
   providers: [provideMenuTriggerState()],
-  host: {
-    class: 'mgnp-menu-trigger mgnp-c-menu-trigger',
-    'data-mgnp-menu-trigger': '',
-  },
   hostDirectives: [
     {
       directive: NgpMenuTrigger,
