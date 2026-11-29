@@ -1,5 +1,5 @@
 import { MgnpButton } from '@mgremy/ng-primitives/button';
-import { MgnpPopover, MgnpPopoverTrigger } from '@mgremy/ng-primitives/popover';
+import { MgnpPopover, MgnpPopoverCva, MgnpPopoverTrigger } from '@mgremy/ng-primitives/popover';
 
 import { Component } from '@angular/core';
 
@@ -7,14 +7,18 @@ import { Component } from '@angular/core';
   imports: [MgnpPopover, MgnpPopoverTrigger, MgnpButton],
   template: `
     <div class="flex flex-col gap-2 w-full items-center justify-center">
-      @for (color of _colors; track $index) {
-        <span>{{ color }}</span>
-        <button mgnpButton [aria-label]="'Open ' + color + ' popover'" [color]="color" [mgnpPopoverTrigger]="popover">
+      @for (variant of _variants; track $index) {
+        <span>{{ variant }}</span>
+        <button
+          mgnpButton
+          [aria-label]="'Open ' + variant + ' popover'"
+          [variant]="variant"
+          [mgnpPopoverTrigger]="popover">
           Open popover
         </button>
 
         <ng-template #popover>
-          <div mgnpPopover [color]="color">
+          <div mgnpPopover [variant]="variant">
             <span>Popover content</span>
           </div>
         </ng-template>
@@ -23,5 +27,13 @@ import { Component } from '@angular/core';
   `,
 })
 export default class Popover {
-  readonly _colors = ['ui', 'primary', 'accent', 'info', 'success', 'warning', 'danger'];
+  readonly _variants = [
+    'default',
+    'primary',
+    'accent',
+    'info',
+    'success',
+    'warning',
+    'danger',
+  ] as MgnpPopoverCva['variant'][];
 }

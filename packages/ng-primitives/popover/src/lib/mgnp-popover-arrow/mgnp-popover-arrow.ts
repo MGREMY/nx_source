@@ -1,4 +1,6 @@
-import { MgnpPopover } from '../mgnp-popover/mgnp-popover';
+import { MgnpPopover, MgnpPopoverCva } from '../mgnp-popover/mgnp-popover';
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
 
 import { Directive, inject } from '@angular/core';
 import {
@@ -7,14 +9,17 @@ import {
   providePopoverArrowState,
 } from 'ng-primitives/popover';
 
+export type MgnpPopoverArrowCva = MgnpPopoverCva;
+
+export const [
+  mgnpPopoverArrowVariants,
+  provideMgnpPopoverArrowConfig,
+  injectMgnpPopoverArrowConfig,
+] = createMgnpComponent<MgnpPopoverArrowCva>('popover-arrow', { variant: 'default' });
+
 @Directive({
   selector: '[mgnpPopoverArrow]',
   providers: [providePopoverArrowState()],
-  host: {
-    class: 'mgnp-popover-arrow mgnp-c-popover-arrow',
-    'data-mgnp-popover-arrow': '',
-    '[attr.data-mgnp-popover-arrow-color]': 'popover.color()',
-  },
   hostDirectives: [
     {
       directive: NgpPopoverArrow,
@@ -25,7 +30,14 @@ import {
   exportAs: 'mgnpPopoverArrow',
 })
 export class MgnpPopoverArrow {
-  protected readonly popover = inject(MgnpPopover);
+  private readonly _popover = inject(MgnpPopover);
 
+  readonly config = injectMgnpPopoverArrowConfig();
   readonly state = injectPopoverArrowState();
+
+  readonly variant = this._popover.variant;
+
+  constructor() {
+    classes(() => mgnpPopoverArrowVariants({ variant: this.variant() }));
+  }
 }

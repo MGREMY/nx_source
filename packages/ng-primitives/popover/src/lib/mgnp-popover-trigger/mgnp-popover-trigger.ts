@@ -8,10 +8,6 @@ import {
 @Directive({
   selector: '[mgnpPopoverTrigger]',
   providers: [providePopoverTriggerState()],
-  host: {
-    class: 'mgnp-popover-trigger mgnp-c-popover-trigger',
-    'data-mgnp-popover-trigger': '',
-  },
   hostDirectives: [
     {
       directive: NgpPopoverTrigger,

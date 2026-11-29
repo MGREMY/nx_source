@@ -1,0 +1,54 @@
+@layer components {
+  .mgnp-popover {
+    @apply absolute;
+    @apply max-w-64;
+    @apply py-3 px-3;
+    @apply border rounded-lg;
+    @apply text-xs;
+    @apply origin-(--ngp-popover-transform-origin);
+
+    @variant data-enter {
+      @apply animate-mg-show-y;
+    }
+
+    @variant data-exit {
+      @apply animate-mg-hide-y;
+    }
+  }
+
+  /* Variant */
+  .mgnp-popover-variant-default {
+    @apply bg-default;
+    @apply border-border;
+  }
+
+  .mgnp-popover-variant-primary {
+    @apply bg-default;
+    @apply border-primary;
+  }
+
+  .mgnp-popover-variant-accent {
+    @apply bg-default;
+    @apply border-accent;
+  }
+
+  .mgnp-popover-variant-info {
+    @apply bg-default;
+    @apply border-info;
+  }
+
+  .mgnp-popover-variant-success {
+    @apply bg-default;
+    @apply border-success;
+  }
+
+  .mgnp-popover-variant-warning {
+    @apply bg-default;
+    @apply border-warning;
+  }
+
+  .mgnp-popover-variant-danger {
+    @apply bg-default;
+    @apply border-danger;
+  }
+}
