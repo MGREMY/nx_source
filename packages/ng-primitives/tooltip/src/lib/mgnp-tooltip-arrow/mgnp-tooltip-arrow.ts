@@ -1,3 +1,6 @@
+import { createMgnpComponent } from '@mgremy/ng-primitives';
+import { classes } from '@mgremy/ng-primitives/utils';
+
 import { Directive } from '@angular/core';
 import {
   injectTooltipArrowState,
@@ -5,13 +8,17 @@ import {
   provideTooltipArrowState,
 } from 'ng-primitives/tooltip';
 
+export type MgnpTooltipArrowCva = Record<never, never>;
+
+export const [
+  mgnpTooltipArrowVariants,
+  provideMgnpTooltipArrowConfig,
+  injectMgnpTooltipArrowConfig,
+] = createMgnpComponent<MgnpTooltipArrowCva>('tooltip-arrow', {});
+
 @Directive({
   selector: '[mgnpTooltipArrow]',
   providers: [provideTooltipArrowState()],
-  host: {
-    class: 'mgnp-tooltip-arrow mgnp-c-tooltip-arrow',
-    'data-mgnp-tooltip-arrow': '',
-  },
   hostDirectives: [
     {
       directive: NgpTooltipArrow,
@@ -23,4 +30,8 @@ import {
 })
 export class MgnpTooltipArrow {
   readonly state = injectTooltipArrowState();
+
+  constructor() {
+    classes(() => mgnpTooltipArrowVariants());
+  }
 }
