@@ -1,13 +1,14 @@
 import { MgnpMenu, MgnpMenuCva } from '../mgnp-menu/mgnp-menu';
+
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
-
-import { Directive, inject } from '@angular/core';
 import {
   injectMenuItemRadioGroupState,
   NgpMenuItemRadioGroup,
   provideMenuItemRadioGroupState,
 } from 'ng-primitives/menu';
+
+import { Directive, inject } from '@angular/core';
 
 export type MgnpMenuItemRadioGroupCva = MgnpMenuCva;
 

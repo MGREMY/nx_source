@@ -1,8 +1,8 @@
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
+import { injectPopoverState, NgpPopover, providePopoverState } from 'ng-primitives/popover';
 
 import { Directive, input } from '@angular/core';
-import { injectPopoverState, NgpPopover, providePopoverState } from 'ng-primitives/popover';
 
 export type MgnpPopoverCva = {
   variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';

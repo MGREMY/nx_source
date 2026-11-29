@@ -1,12 +1,12 @@
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
-
-import { Directive } from '@angular/core';
 import {
   injectPasswordToggleState,
   NgpPasswordToggle,
   providePasswordToggleState,
 } from 'ng-primitives/password';
+
+import { Directive } from '@angular/core';
 
 export type MgnpPasswordToggleCva = Record<never, never>;
 

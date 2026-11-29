@@ -1,15 +1,15 @@
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
-
-import { Directive, input } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ControlValueAccessor } from '@angular/forms';
 import {
   injectNumberFieldState,
   NgpNumberField,
   provideNumberFieldState,
 } from 'ng-primitives/number-field';
 import { ChangeFn, provideValueAccessor, TouchedFn } from 'ng-primitives/utils';
+
+import { Directive, input } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ControlValueAccessor } from '@angular/forms';
 
 export type MgnpNumberFieldCva = {
   variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';

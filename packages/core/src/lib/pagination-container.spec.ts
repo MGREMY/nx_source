@@ -1,4 +1,5 @@
 import { paginationContainer } from './pagination-container';
+
 import { PaginationRequest, PaginationResponse } from '@mgremy/core/models';
 
 import { ApplicationRef } from '@angular/core';

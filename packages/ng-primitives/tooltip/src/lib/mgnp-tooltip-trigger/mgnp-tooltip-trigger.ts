@@ -1,9 +1,10 @@
-import { Directive } from '@angular/core';
 import {
   injectTooltipTriggerState,
   NgpTooltipTrigger,
   provideTooltipTriggerState,
 } from 'ng-primitives/tooltip';
+
+import { Directive } from '@angular/core';
 
 @Directive({
   selector: '[mgnpTooltipTrigger]',

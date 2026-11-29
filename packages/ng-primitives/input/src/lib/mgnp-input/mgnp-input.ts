@@ -1,8 +1,8 @@
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
+import { injectInputState, NgpInput, provideInputState } from 'ng-primitives/input';
 
 import { Directive, input } from '@angular/core';
-import { injectInputState, NgpInput, provideInputState } from 'ng-primitives/input';
 
 export type MgnpInputCva = {
   variant: 'default';

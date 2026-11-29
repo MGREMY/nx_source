@@ -1,13 +1,14 @@
 import { MgnpSwitch, MgnpSwitchCva } from '../mgnp-switch/mgnp-switch';
+
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
-
-import { Directive, inject } from '@angular/core';
 import {
   injectSwitchThumbState,
   NgpSwitchThumb,
   provideSwitchThumbState,
 } from 'ng-primitives/switch';
+
+import { Directive, inject } from '@angular/core';
 
 export type MgnpSwitchThumbCva = MgnpSwitchCva;
 

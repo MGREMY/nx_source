@@ -1,12 +1,12 @@
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
-
-import { Directive, input } from '@angular/core';
 import {
   injectFileDropzoneState,
   NgpFileDropzone,
   provideFileDropzoneState,
 } from 'ng-primitives/file-upload';
+
+import { Directive, input } from '@angular/core';
 
 export type MgnpFileDropzoneCva = {
   variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';

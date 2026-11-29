@@ -1,5 +1,6 @@
 import { AppComponent } from './app/app';
 import { appConfig } from './app/app.config';
+
 import { loadRuntimeConfig, provideRuntimeConfig } from '@mgremy/core';
 
 import { bootstrapApplication } from '@angular/platform-browser';

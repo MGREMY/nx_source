@@ -1,11 +1,11 @@
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
+import { injectSwitchState, NgpSwitch, provideSwitchState } from 'ng-primitives/switch';
+import { ChangeFn, provideValueAccessor, TouchedFn } from 'ng-primitives/utils';
 
 import { Directive, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ControlValueAccessor } from '@angular/forms';
-import { injectSwitchState, NgpSwitch, provideSwitchState } from 'ng-primitives/switch';
-import { ChangeFn, provideValueAccessor, TouchedFn } from 'ng-primitives/utils';
 
 export type MgnpSwitchCva = {
   variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';

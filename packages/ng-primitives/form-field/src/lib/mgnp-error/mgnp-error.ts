@@ -1,9 +1,10 @@
 import { MgnpFormField, MgnpFormFieldCva } from '../mgnp-form-field/mgnp-form-field';
+
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
+import { injectErrorState, NgpError, provideErrorState } from 'ng-primitives/form-field';
 
 import { Directive, inject } from '@angular/core';
-import { injectErrorState, NgpError, provideErrorState } from 'ng-primitives/form-field';
 
 export type MgnpErrorCva = MgnpFormFieldCva;
 

@@ -1,12 +1,12 @@
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
-
-import { Directive, input } from '@angular/core';
 import {
   injectBreadcrumbsState,
   NgpBreadcrumbs,
   provideBreadcrumbsState,
 } from 'ng-primitives/breadcrumbs';
+
+import { Directive, input } from '@angular/core';
 
 export type MgnpBreadcrumbCva = {
   variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';

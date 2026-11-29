@@ -1,13 +1,14 @@
 import { MgnpColorPicker, MgnpColorPickerCva } from '../mgnp-color-picker/mgnp-color-picker';
+
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
-
-import { computed, Directive, inject } from '@angular/core';
 import {
   injectColorWheelThumbState,
   NgpColorWheelThumb,
   provideColorWheelThumbState,
 } from 'ng-primitives/color';
+
+import { computed, Directive, inject } from '@angular/core';
 
 export type MgnpColorWheelThumbCva = MgnpColorPickerCva;
 

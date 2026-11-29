@@ -1,9 +1,10 @@
 import { MgnpMenu, MgnpMenuCva } from '../mgnp-menu/mgnp-menu';
+
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
+import { NgpMenuItemIndicator } from 'ng-primitives/menu';
 
 import { Directive, inject } from '@angular/core';
-import { NgpMenuItemIndicator } from 'ng-primitives/menu';
 
 export type MgnpMenuItemIndicatorCva = MgnpMenuCva;
 

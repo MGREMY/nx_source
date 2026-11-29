@@ -1,4 +1,5 @@
 import { MgnpDialog, MgnpDialogOverlay } from '@mgremy/ng-primitives/dialog';
+import { NgpDialogContext, NgpDialogManager } from 'ng-primitives/dialog';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroChevronDown } from '@ng-icons/heroicons/outline';
@@ -22,7 +23,6 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
-import { NgpDialogContext, NgpDialogManager } from 'ng-primitives/dialog';
 import { filter, map } from 'rxjs';
 
 export type SidebarTree = {

@@ -1,8 +1,8 @@
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
+import { injectAvatarState, NgpAvatar, provideAvatarState } from 'ng-primitives/avatar';
 
 import { Directive, input } from '@angular/core';
-import { injectAvatarState, NgpAvatar, provideAvatarState } from 'ng-primitives/avatar';
 
 export type MgnpAvatarCva = {
   variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';

@@ -1,8 +1,8 @@
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
+import { injectButtonState, NgpButton, provideButtonState } from 'ng-primitives/button';
 
 import { Directive, input } from '@angular/core';
-import { injectButtonState, NgpButton, provideButtonState } from 'ng-primitives/button';
 
 export type MgnpButtonCva = {
   variant: 'default' | 'ghost' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';

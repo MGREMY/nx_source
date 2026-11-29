@@ -1,13 +1,14 @@
 import { MgnpPagination, MgnpPaginationCva } from '../mgnp-pagination/mgnp-pagination';
+
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
-
-import { Directive, inject } from '@angular/core';
 import {
   injectPaginationFirstState,
   NgpPaginationFirst,
   providePaginationFirstState,
 } from 'ng-primitives/pagination';
+
+import { Directive, inject } from '@angular/core';
 
 export type MgnpPaginationFirstCva = MgnpPaginationCva;
 

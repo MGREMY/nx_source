@@ -1,8 +1,8 @@
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
+import { injectMenuState, NgpMenu, provideMenuState } from 'ng-primitives/menu';
 
 import { Directive, input } from '@angular/core';
-import { injectMenuState, NgpMenu, provideMenuState } from 'ng-primitives/menu';
 
 export type MgnpMenuCva = {
   variant: 'default';

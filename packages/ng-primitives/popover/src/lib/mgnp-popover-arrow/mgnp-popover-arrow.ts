@@ -1,13 +1,14 @@
 import { MgnpPopover, MgnpPopoverCva } from '../mgnp-popover/mgnp-popover';
+
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
-
-import { Directive, inject } from '@angular/core';
 import {
   injectPopoverArrowState,
   NgpPopoverArrow,
   providePopoverArrowState,
 } from 'ng-primitives/popover';
+
+import { Directive, inject } from '@angular/core';
 
 export type MgnpPopoverArrowCva = MgnpPopoverCva;
 

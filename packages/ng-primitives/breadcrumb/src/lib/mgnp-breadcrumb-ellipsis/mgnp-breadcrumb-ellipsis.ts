@@ -1,13 +1,14 @@
 import { MgnpBreadcrumb, MgnpBreadcrumbCva } from '../mgnp-breadcrumb/mgnp-breadcrumb';
+
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
-
-import { Directive, inject } from '@angular/core';
 import {
   injectBreadcrumbEllipsisState,
   NgpBreadcrumbEllipsis,
   provideBreadcrumbEllipsisState,
 } from 'ng-primitives/breadcrumbs';
+
+import { Directive, inject } from '@angular/core';
 
 export type MgnpBreadcrumbEllipsisCva = MgnpBreadcrumbCva;
 

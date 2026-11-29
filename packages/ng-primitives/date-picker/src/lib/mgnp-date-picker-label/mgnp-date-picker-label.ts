@@ -1,14 +1,15 @@
 import { MgnpDatePicker, MgnpDatePickerCva } from '../mgnp-date-picker/mgnp-date-picker';
 import { MgnpDateRangePicker } from '../mgnp-date-range-picker/mgnp-date-range-picker';
+
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
-
-import { computed, Directive, inject } from '@angular/core';
 import {
   injectDatePickerLabelState,
   NgpDatePickerLabel,
   provideDatePickerLabelState,
 } from 'ng-primitives/date-picker';
+
+import { computed, Directive, inject } from '@angular/core';
 
 export type MgnpDatePickerLabelCva = MgnpDatePickerCva;
 

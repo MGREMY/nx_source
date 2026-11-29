@@ -1,5 +1,6 @@
-import { Directive } from '@angular/core';
 import { NgpDatePickerCellRender } from 'ng-primitives/date-picker';
+
+import { Directive } from '@angular/core';
 
 @Directive({
   selector: '[mgnpDatePickerCellRender]',

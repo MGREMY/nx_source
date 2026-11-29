@@ -1,9 +1,10 @@
-import { Directive } from '@angular/core';
 import {
   injectPasswordInputState,
   NgpPasswordInput,
   providePasswordInputState,
 } from 'ng-primitives/password';
+
+import { Directive } from '@angular/core';
 
 @Directive({
   selector: '[mgnpPasswordInput]',

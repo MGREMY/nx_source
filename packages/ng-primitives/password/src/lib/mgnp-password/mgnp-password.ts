@@ -1,8 +1,8 @@
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
+import { injectPasswordState, NgpPassword, providePasswordState } from 'ng-primitives/password';
 
 import { Directive } from '@angular/core';
-import { injectPasswordState, NgpPassword, providePasswordState } from 'ng-primitives/password';
 
 export type MgnpPasswordCva = Record<never, never>;
 

@@ -1,9 +1,10 @@
 import { MgnpFormField, MgnpFormFieldCva } from '../mgnp-form-field/mgnp-form-field';
+
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
+import { injectLabelState, NgpLabel, provideLabelState } from 'ng-primitives/form-field';
 
 import { Directive, inject } from '@angular/core';
-import { injectLabelState, NgpLabel, provideLabelState } from 'ng-primitives/form-field';
 
 export type MgnpLabelCva = MgnpFormFieldCva;
 
