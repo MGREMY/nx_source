@@ -17,7 +17,7 @@
   --mg-warning-foreground: var(--color-yellow-800);
   --mg-danger-foreground: var(--color-red-800);
 
-  --mg-border: var(--color-stone-200);
+  --mg-border: light-dark(var(--color-stone-200), var(--color-stone-800));
   --mg-muted: var(--color-gray-400);
 
   --mg-ring: var(--color-blue-400);

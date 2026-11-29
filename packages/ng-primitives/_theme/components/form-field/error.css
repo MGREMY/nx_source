@@ -2,7 +2,7 @@
   .mgnp-error {
     @apply hidden;
     @apply text-sm;
-    @apply text-danger;
+    @apply text-danger-foreground;
 
     @variant data-[validator=fail]:data-dirty {
       @apply block;
