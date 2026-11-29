@@ -17,6 +17,11 @@ describe('paramResolver', () => {
     expect(resolve('pageNumber', 1, {})).toBe(1);
   });
 
+  it('returns the default value when the query param is empty', () => {
+    expect(resolve('pageNumber', 1, { pageNumber: '' })).toBe(1);
+    expect(resolve('search', 'all', { search: '' })).toBe('all');
+  });
+
   it('converts numbers, falling back to the default when invalid', () => {
     expect(resolve('pageNumber', 1, { pageNumber: '3' })).toBe(3);
     expect(resolve('pageNumber', 1, { pageNumber: 'abc' })).toBe(1);
