@@ -49,4 +49,7 @@ __screenshots__/
 .nx/polygraph
 .nx/self-healing
 .nx/migrate-runs
-vitest.config.*.timestamp*dependency-graph.svg
+vitest.config.*.timestamp*
+
+# Dependency graph generation
+dependency-graph.svg
