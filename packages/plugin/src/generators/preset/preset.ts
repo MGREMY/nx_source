@@ -1,5 +1,6 @@
 import { addCi } from './lib/add-ci';
 import { addFiles } from './lib/add-files';
+import { addPnpmConfig } from './lib/add-pnpm-config';
 import { updateConfig } from './lib/update-config';
 import type { NormalizedOptions } from './normalized-options';
 import type { PresetGeneratorSchema } from './schema';
@@ -17,6 +18,7 @@ export async function presetGenerator(tree: Tree, options: PresetGeneratorSchema
   const normalizedOptions = normalizeOptions(options);
 
   addFiles(tree, normalizedOptions);
+  addPnpmConfig(tree, normalizedOptions);
   tasks.push(updateConfig(tree, normalizedOptions));
 
   if (normalizedOptions.ci !== 'none') {

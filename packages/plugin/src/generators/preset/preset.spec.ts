@@ -23,6 +23,7 @@ describe('preset generator', () => {
 
     expect(nxConfig?.analytics).toEqual(false);
     expect(nxConfig?.neverConnectToCloud).toEqual(true);
+    expect(nxConfig?.workspaceLayout).toEqual({ appsDir: 'apps', libsDir: 'libs' });
   });
 
   it('should have required files', async () => {
@@ -40,6 +41,8 @@ describe('preset generator', () => {
       'commitlint.config.mjs',
       '.husky/pre-commit',
       '.husky/commit-msg',
+      'apps',
+      'libs',
     ]) {
       expect(tree.exists(file), file).toBeTruthy();
     }
@@ -54,6 +57,49 @@ describe('preset generator', () => {
     expect(packageJson['lint-staged']).toBeDefined();
     expect(packageJson.devDependencies['dependency-cruiser']).toBeDefined();
     expect(packageJson.devDependencies.husky).toBeDefined();
+    expect(packageJson.devDependencies['@nx/eslint-plugin']).toBeDefined();
+    expect(packageJson.devDependencies.eslint).toBeDefined();
+  });
+
+  it('should create the apps and libs folders when missing', async () => {
+    tree = createTreeWithEmptyWorkspace();
+    await presetGenerator(tree, options);
+
+    expect(tree.exists('apps/.gitkeep')).toBeTruthy();
+    expect(tree.exists('libs/.gitkeep')).toBeTruthy();
+  });
+
+  it('should deny the dependency build scripts for pnpm', async () => {
+    expect(tree.read('pnpm-workspace.yaml', 'utf-8')).toContain('allowBuilds:');
+    expect(tree.read('pnpm-workspace.yaml', 'utf-8')).toContain('nx: false');
+  });
+
+  it('should keep the existing pnpm-workspace.yaml content', async () => {
+    tree = createTreeWithEmptyWorkspace({ layout: 'apps-libs' });
+    tree.write('pnpm-workspace.yaml', "packages:\n  - 'packages/*'");
+    await presetGenerator(tree, options);
+
+    const content = tree.read('pnpm-workspace.yaml', 'utf-8') ?? '';
+
+    expect(content).toContain("packages:\n  - 'packages/*'\nallowBuilds:");
+    expect(content.match(/^allowBuilds:/gm)).toHaveLength(1);
+  });
+
+  it('should complete the allowBuilds block written by pnpm, keeping the choices already made', async () => {
+    tree = createTreeWithEmptyWorkspace({ layout: 'apps-libs' });
+    tree.write(
+      'pnpm-workspace.yaml',
+      "packages:\n  - 'packages/*'\nallowBuilds:\n  '@parcel/watcher': set this to true or false\n  esbuild: true\n"
+    );
+    await presetGenerator(tree, options);
+
+    const content = tree.read('pnpm-workspace.yaml', 'utf-8') ?? '';
+
+    expect(content).toContain("'@parcel/watcher': false");
+    expect(content).toContain('esbuild: true');
+    expect(content).toContain('nx: false');
+    expect(content).not.toContain('set this to');
+    expect(content.match(/^allowBuilds:/gm)).toHaveLength(1);
   });
 
   it('should have github ci configuration done', async () => {

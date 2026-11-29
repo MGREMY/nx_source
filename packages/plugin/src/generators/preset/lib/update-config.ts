@@ -3,6 +3,7 @@ import type { NormalizedOptions } from '../normalized-options';
 import {
   addDependenciesToPackageJson,
   GeneratorCallback,
+  NX_VERSION,
   readNxJson,
   updateJson,
   updateNxJson,
@@ -19,6 +20,8 @@ export function updateConfig(tree: Tree, options: NormalizedOptions): GeneratorC
     ...nxJson,
     analytics: false,
     neverConnectToCloud: true,
+    // apps/ and libs/: expected by the app generator, dependency-cruiser.mjs and the lint:deps script
+    workspaceLayout: { appsDir: 'apps', libsDir: 'libs', ...nxJson.workspaceLayout },
     namedInputs: {
       default: ['{projectRoot}/**/*', 'sharedGlobals'],
       production: [
@@ -78,6 +81,13 @@ export function updateConfig(tree: Tree, options: NormalizedOptions): GeneratorC
     tree,
     {},
     {
+      // Lint: the @nx/eslint/plugin infers the lint targets from the eslint.config.mjs files
+      '@nx/angular': NX_VERSION,
+      '@nx/eslint': NX_VERSION,
+      '@nx/eslint-plugin': NX_VERSION,
+      'angular-eslint': '^22.0.0',
+      eslint: '^9.8.0',
+      'typescript-eslint': '^8.40.0',
       '@commitlint/cli': '^20.4.3',
       '@commitlint/config-conventional': '^20.4.3',
       'dependency-cruiser': '^17.3.8',
