@@ -6,5 +6,6 @@ export * from './lib/checkbox';
 export * from './lib/input';
 export * from './lib/input-otp';
 export * from './lib/number-field';
+export * from './lib/pagination';
 export * from './lib/password';
 export * from './lib/switch';
