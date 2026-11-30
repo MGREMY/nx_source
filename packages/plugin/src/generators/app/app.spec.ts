@@ -159,6 +159,13 @@ describe('app generator', () => {
       expect(tree.read(joinPathFragments(appDir, 'src', 'index.html'), 'utf-8')).toContain('<html lang="en-US">');
     });
 
+    it('should add the coverage provider matching vitest', async () => {
+      const packageJson = JSON.parse(tree.read('package.json', 'utf-8') ?? '{}');
+
+      expect(packageJson.devDependencies.vitest).toBeDefined();
+      expect(packageJson.devDependencies['@vitest/coverage-v8']).toEqual(packageJson.devDependencies.vitest);
+    });
+
     it('should add the application path alias', async () => {
       const tsconfig = JSON.parse(tree.read('tsconfig.base.json', 'utf-8') ?? '{}');
 

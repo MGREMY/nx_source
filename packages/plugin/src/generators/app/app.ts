@@ -12,6 +12,7 @@ import {
   GeneratorCallback,
   joinPathFragments,
   names,
+  readJson,
   readJsonFile,
   runTasksInSerial,
   type Tree,
@@ -19,6 +20,16 @@ import {
 
 /** The @mgremy packages are released together (fixed versions): use the version of this plugin */
 const mgremyVersion = `^${readJsonFile<{ version: string }>(joinPathFragments(__dirname, '..', '..', '..', 'package.json')).version}`;
+
+/** Coverage provider of `test --coverage`: same range as the vitest installed by the Angular application generator */
+function addCoverageProvider(tree: Tree): GeneratorCallback {
+  const packageJson = readJson(tree, 'package.json');
+  const vitestVersion = packageJson.devDependencies?.vitest ?? packageJson.dependencies?.vitest;
+
+  return vitestVersion
+    ? addDependenciesToPackageJson(tree, {}, { '@vitest/coverage-v8': vitestVersion })
+    : () => undefined;
+}
 
 function normalizeOptions(schema: AppGeneratorSchema): NormalizedOptions {
   return {
@@ -63,6 +74,7 @@ export async function appGenerator(tree: Tree, options: AppGeneratorSchema) {
   );
 
   await addAngularApp(tree, normalizedOptions);
+  tasks.push(addCoverageProvider(tree));
 
   addDocker(tree, normalizedOptions);
   addMgremy(tree, normalizedOptions);

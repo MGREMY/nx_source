@@ -16,6 +16,9 @@ export function updateConfig(tree: Tree, options: NormalizedOptions): GeneratorC
     (plugin) => (typeof plugin === 'string' ? plugin : plugin.plugin) !== '@nx/playwright/plugin'
   );
 
+  // A filtered (array) form is left untouched
+  const unitTestDefaults = nxJson.targetDefaults?.['@angular/build:unit-test'];
+
   updateNxJson(tree, {
     ...nxJson,
     analytics: false,
@@ -31,6 +34,16 @@ export function updateConfig(tree: Tree, options: NormalizedOptions): GeneratorC
         '!{projectRoot}/tsconfig.spec.json',
       ],
       sharedGlobals: [],
+    },
+    targetDefaults: {
+      ...nxJson.targetDefaults,
+      // Tests of the apps and the libraries; `--coverage` writes coverage/<project>/ (Cobertura: uploaded to Codecov)
+      '@angular/build:unit-test': Array.isArray(unitTestDefaults)
+        ? unitTestDefaults
+        : {
+            ...unitTestDefaults,
+            options: { ...unitTestDefaults?.options, coverageReporters: ['text-summary', 'html', 'cobertura'] },
+          },
     },
     // Lint targets are inferred from the eslint.config.mjs of each project
     plugins: plugins.some((plugin) => (typeof plugin === 'string' ? plugin : plugin.plugin) === '@nx/eslint/plugin')

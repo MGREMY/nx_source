@@ -104,5 +104,13 @@ describe('preset generator', () => {
 
   it('should have github ci configuration done', async () => {
     expect(tree.exists(joinPathFragments('.github', 'workflows', 'pull_request.yml'))).toBeTruthy();
+    expect(tree.exists(joinPathFragments('.github', 'workflows', 'reusable_codecov.yml'))).toBeTruthy();
+    expect(tree.read('codecov.yml', 'utf-8')).toContain('carryforward: true');
+  });
+
+  it('should report the test coverage in Cobertura', async () => {
+    expect(readNxJson(tree)?.targetDefaults?.['@angular/build:unit-test']?.options?.coverageReporters).toContain(
+      'cobertura'
+    );
   });
 });
