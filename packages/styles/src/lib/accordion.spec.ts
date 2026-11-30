@@ -13,10 +13,10 @@ describe('accordion recipes', () => {
     const classes = accordionContent({ variant: 'default' }).split(' ');
 
     expect(classes).toContain(
-      'mg:data-[orientation=vertical]:data-open:animate-collapse-open-vertical'
+      'mg:data-[orientation=vertical]:[--mg-collapse-height:var(--ngp-accordion-content-height)]'
     );
     expect(classes).toContain(
-      'mg:data-[orientation=horizontal]:data-open:animate-collapse-open-horizontal'
+      'mg:data-[orientation=horizontal]:[--mg-collapse-width:var(--ngp-accordion-content-width)]'
     );
   });
 });

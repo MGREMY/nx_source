@@ -24,51 +24,34 @@
 /*
  * Animations that classes cannot express: the size of a collapsible content is measured by ng-primitives once it is
  * open, a transition cannot reach it (it starts from an undefined value), a keyframe reads it on every frame.
- * Used as mg:animate-<name>.
+ *
+ * mg:animate-collapse-open / mg:animate-collapse-close animate max-height and max-width between the closed size
+ * (--mg-collapse-closed-height / -width) and the open size (--mg-collapse-height / -width). Only the variables of the
+ * animated axis are set: the other ones fall back to `none`, which does not change.
  */
 @theme {
-  --animate-collapse-open-vertical: mg-collapse-open-vertical 150ms cubic-bezier(0.4, 0, 0.2, 1)
-    forwards;
-  --animate-collapse-close-vertical: mg-collapse-close-vertical 150ms cubic-bezier(0.4, 0, 0.2, 1)
-    forwards;
-  --animate-collapse-open-horizontal: mg-collapse-open-horizontal 150ms cubic-bezier(0.4, 0, 0.2, 1)
-    forwards;
-  --animate-collapse-close-horizontal: mg-collapse-close-horizontal 150ms
-    cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  --animate-collapse-open: mg-collapse-open 150ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  --animate-collapse-close: mg-collapse-close 150ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
 
-  @keyframes mg-collapse-open-vertical {
+  @keyframes mg-collapse-open {
     from {
-      max-height: 0;
+      max-height: var(--mg-collapse-closed-height, none);
+      max-width: var(--mg-collapse-closed-width, none);
     }
     to {
-      max-height: var(--mg-collapse-height);
+      max-height: var(--mg-collapse-height, none);
+      max-width: var(--mg-collapse-width, none);
     }
   }
 
-  @keyframes mg-collapse-close-vertical {
+  @keyframes mg-collapse-close {
     from {
-      max-height: var(--mg-collapse-height);
+      max-height: var(--mg-collapse-height, none);
+      max-width: var(--mg-collapse-width, none);
     }
     to {
-      max-height: 0;
-    }
-  }
-
-  @keyframes mg-collapse-open-horizontal {
-    from {
-      max-width: 0;
-    }
-    to {
-      max-width: var(--mg-collapse-width);
-    }
-  }
-
-  @keyframes mg-collapse-close-horizontal {
-    from {
-      max-width: var(--mg-collapse-width);
-    }
-    to {
-      max-width: 0;
+      max-height: var(--mg-collapse-closed-height, none);
+      max-width: var(--mg-collapse-closed-width, none);
     }
   }
 }

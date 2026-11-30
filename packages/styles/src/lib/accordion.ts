@@ -64,11 +64,11 @@ export const accordionTrigger = cva(
 export const accordionContent = cva(
   [
     'mg:group/accordion-content mg:overflow-hidden mg:motion-reduce:animate-none',
-    'mg:[--mg-collapse-height:var(--ngp-accordion-content-height)] mg:[--mg-collapse-width:var(--ngp-accordion-content-width)]',
-    'mg:data-[orientation=vertical]:data-open:animate-collapse-open-vertical',
-    'mg:data-[orientation=vertical]:data-closed:animate-collapse-close-vertical',
-    'mg:data-[orientation=horizontal]:data-open:animate-collapse-open-horizontal',
-    'mg:data-[orientation=horizontal]:data-closed:animate-collapse-close-horizontal',
+    'mg:data-open:animate-collapse-open mg:data-closed:animate-collapse-close',
+    'mg:data-[orientation=vertical]:[--mg-collapse-closed-height:0px]',
+    'mg:data-[orientation=vertical]:[--mg-collapse-height:var(--ngp-accordion-content-height)]',
+    'mg:data-[orientation=horizontal]:[--mg-collapse-closed-width:0px]',
+    'mg:data-[orientation=horizontal]:[--mg-collapse-width:var(--ngp-accordion-content-width)]',
   ],
   {
     variants: {
