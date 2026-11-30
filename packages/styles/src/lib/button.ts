@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 /** Recipe of `mgButton` (states: `data-hover`, `data-press`, `data-focus-visible`, `data-disabled` from ng-primitives) */
 export const button = cva(
   [
-    'mg:inline-flex mg:items-center mg:justify-center mg:rounded-md mg:select-none',
+    'mg:group/button mg:inline-flex mg:items-center mg:justify-center mg:rounded-md mg:select-none',
     'mg:-outline-offset-1 mg:outline-blue-400 mg:focus-visible:outline mg:data-focus-visible:outline',
     'mg:data-disabled:opacity-50',
   ],

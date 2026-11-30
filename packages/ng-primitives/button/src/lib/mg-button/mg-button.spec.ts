@@ -33,6 +33,7 @@ describe('MgButton', () => {
     const button: HTMLElement = fixture.nativeElement.querySelector('button');
 
     expect(button.getAttribute('data-mg-slot')).toBe('button');
+    expect(button.classList).toContain('mg:group/button');
     expect(button.classList).toContain('mg:bg-stone-50');
     expect(button.classList).toContain('mg:text-base');
 
