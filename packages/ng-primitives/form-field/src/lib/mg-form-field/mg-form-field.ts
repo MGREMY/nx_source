@@ -1,39 +1,35 @@
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { createMgConfig } from '@mgremy/ng-primitives';
+import { formField, type FormFieldVariant } from '@mgremy/styles';
 import {
   injectFormFieldState,
   NgpFormField,
   provideFormFieldState,
 } from 'ng-primitives/form-field';
 
-import { Directive, input } from '@angular/core';
+import { computed, Directive, input } from '@angular/core';
 
-export type MgnpFormFieldCva = {
-  variant: 'default';
+export type MgFormFieldConfig = {
+  variant: FormFieldVariant;
 };
 
-export const [mgnpFormFieldVariants, provideMgnpFormFieldConfig, injectMgnpFormFieldConfig] =
-  createMgnpComponent<MgnpFormFieldCva>('form-field', { variant: 'default' });
+export const [provideMgFormFieldConfig, injectMgFormFieldConfig] =
+  createMgConfig<MgFormFieldConfig>('form-field', { variant: 'default' });
 
 @Directive({
-  selector: '[mgnpFormField]',
+  selector: '[mgFormField]',
   providers: [provideFormFieldState()],
-  hostDirectives: [
-    {
-      directive: NgpFormField,
-      inputs: [],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpFormField',
+  host: {
+    'data-mg-slot': 'form-field',
+    '[class]': 'classes()',
+  },
+  hostDirectives: [NgpFormField],
+  exportAs: 'mgFormField',
 })
-export class MgnpFormField {
-  readonly config = injectMgnpFormFieldConfig();
+export class MgFormField {
+  readonly config = injectMgFormFieldConfig();
   readonly state = injectFormFieldState();
 
-  readonly variant = input<MgnpFormFieldCva['variant']>(this.config.variant);
+  readonly variant = input<FormFieldVariant>(this.config.variant);
 
-  constructor() {
-    classes(() => mgnpFormFieldVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => formField({ variant: this.variant() }));
 }

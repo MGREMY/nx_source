@@ -1,37 +1,26 @@
-import { MgnpFormField, MgnpFormFieldCva } from '../mgnp-form-field/mgnp-form-field';
+import { MgFormField } from '../mg-form-field/mg-form-field';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { label } from '@mgremy/styles';
 import { injectLabelState, NgpLabel, provideLabelState } from 'ng-primitives/form-field';
 
-import { Directive, inject } from '@angular/core';
-
-export type MgnpLabelCva = MgnpFormFieldCva;
-
-export const [mgnpLabelVariants, provideMgnpLabelConfig, injectMgnpLabelConfig] =
-  createMgnpComponent<MgnpLabelCva>('label', { variant: 'default' });
+import { computed, Directive, inject } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpLabel]',
+  selector: '[mgLabel]',
   providers: [provideLabelState()],
-  hostDirectives: [
-    {
-      directive: NgpLabel,
-      inputs: [],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpLabel',
+  host: {
+    'data-mg-slot': 'label',
+    '[class]': 'classes()',
+  },
+  hostDirectives: [NgpLabel],
+  exportAs: 'mgLabel',
 })
-export class MgnpLabel {
-  private readonly _formField = inject(MgnpFormField);
-
-  readonly config = injectMgnpLabelConfig();
+export class MgLabel {
+  private readonly _formField = inject(MgFormField);
   readonly state = injectLabelState();
 
+  /** Variant of the formField: the part follows it */
   readonly variant = this._formField.variant;
 
-  constructor() {
-    classes(() => mgnpLabelVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => label({ variant: this.variant() }));
 }

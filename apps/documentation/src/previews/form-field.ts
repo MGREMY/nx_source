@@ -8,12 +8,12 @@ import {
   MgnpComboboxPortal,
 } from '@mgremy/ng-primitives/combobox';
 import {
-  MgnpDescription,
-  MgnpError,
-  MgnpFormField,
-  MgnpInputGroup,
-  MgnpInputGroupAddon,
-  MgnpLabel,
+  MgDescription,
+  MgError,
+  MgFormField,
+  MgInputGroup,
+  MgInputGroupAddon,
+  MgLabel,
 } from '@mgremy/ng-primitives/form-field';
 import { MgInput } from '@mgremy/ng-primitives/input';
 import {
@@ -40,12 +40,12 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 
 @Component({
   imports: [
-    MgnpFormField,
-    MgnpLabel,
-    MgnpInputGroup,
-    MgnpInputGroupAddon,
-    MgnpDescription,
-    MgnpError,
+    MgFormField,
+    MgLabel,
+    MgInputGroup,
+    MgInputGroupAddon,
+    MgDescription,
+    MgError,
     MgInput,
     MgCheckbox,
     MgnpCombobox,
@@ -70,62 +70,62 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
   ],
   template: `
     <form class="flex flex-col gap-4" [formGroup]="formGroup" (ngSubmit)="onSubmit()">
-      <div mgnpFormField>
-        <p mgnpLabel>User name</p>
-        <div mgnpInputGroup>
-          <div mgnpInputGroupAddon><p mgnpLabel>Name</p></div>
+      <div mgFormField>
+        <p mgLabel>User name</p>
+        <div mgInputGroup>
+          <div mgInputGroupAddon><p mgLabel>Name</p></div>
           <input mgInput [formControl]="formGroup.controls.name" />
         </div>
-        <p mgnpError mgnpErrorValidator="required">This field is required.</p>
+        <p mgError mgnpErrorValidator="required">This field is required.</p>
       </div>
-      <div mgnpFormField>
-        <div mgnpInputGroup>
-          <div mgnpInputGroupAddon><p mgnpLabel>Email</p></div>
+      <div mgFormField>
+        <div mgInputGroup>
+          <div mgInputGroupAddon><p mgLabel>Email</p></div>
           <input mgInput type="email" placeholder="email@domain.com" [formControl]="formGroup.controls.email" />
-          <span mgnpInputGroupAddon><ng-icon name="heroAtSymbolMini" /></span>
+          <span mgInputGroupAddon><ng-icon name="heroAtSymbolMini" /></span>
         </div>
-        <p mgnpError mgnpErrorValidator="required">This field is required.</p>
-        <p mgnpError>This field must be an email.</p>
+        <p mgError mgnpErrorValidator="required">This field is required.</p>
+        <p mgError>This field must be an email.</p>
       </div>
-      <div mgnpFormField>
-        <p mgnpLabel>Password</p>
+      <div mgFormField>
+        <p mgLabel>Password</p>
         <div mgPassword #password="mgPassword">
           <input mgInput mgPasswordInput type="password" [formControl]="formGroup.controls.password" />
           <button mgButton variant="ghost" mgPasswordToggle>
             <ng-icon [name]="password.state().visible() ? 'heroEyeSlashMini' : 'heroEyeMini'" />
           </button>
         </div>
-        <p mgnpError mgnpErrorValidator="required">This field is required.</p>
+        <p mgError mgnpErrorValidator="required">This field is required.</p>
       </div>
-      <div mgnpFormField>
-        <div mgnpInputGroup>
-          <div mgnpInputGroupAddon><p mgnpLabel>Birth date</p></div>
+      <div mgFormField>
+        <div mgInputGroup>
+          <div mgInputGroupAddon><p mgLabel>Birth date</p></div>
           <input mgInput type="date" [formControl]="formGroup.controls.birthDate" />
         </div>
-        <p mgnpError>This field is required.</p>
+        <p mgError>This field is required.</p>
       </div>
-      <div mgnpFormField>
-        <div mgnpInputGroup>
-          <div mgnpInputGroupAddon><p mgnpLabel>+33</p></div>
+      <div mgFormField>
+        <div mgInputGroup>
+          <div mgInputGroupAddon><p mgLabel>+33</p></div>
           <input mgInput placeholder="6.12.34.56.78" [formControl]="formGroup.controls.phoneNumber" />
-          <div mgnpInputGroupAddon><ng-icon name="heroPhoneMini" /></div>
+          <div mgInputGroupAddon><ng-icon name="heroPhoneMini" /></div>
         </div>
-        <p mgnpError mgnpErrorValidator="pattern">The phone number must have the french phone number form.</p>
+        <p mgError mgnpErrorValidator="pattern">The phone number must have the french phone number form.</p>
       </div>
-      <div mgnpFormField>
-        <p mgnpLabel>What is the meaning of life ?</p>
+      <div mgFormField>
+        <p mgLabel>What is the meaning of life ?</p>
         <div mgNumberField mgNumberFieldMin="0" [formControl]="formGroup.controls.lifeMeaning">
           <button mgNumberFieldDecrement>-</button>
           <input mgNumberFieldInput />
           <button mgNumberFieldIncrement>+</button>
         </div>
-        <p mgnpError mgnpErrorValidator="required">You must say what is, for you, the meaning of life.</p>
-        <p mgnpError mgnpErrorValidator="min">The meaning of life must be at least 0.</p>
+        <p mgError mgnpErrorValidator="required">You must say what is, for you, the meaning of life.</p>
+        <p mgError mgnpErrorValidator="min">The meaning of life must be at least 0.</p>
       </div>
-      <div mgnpFormField>
-        <p mgnpDescription>Choose the corresponding item depending on the account type.</p>
-        <div mgnpInputGroup>
-          <div mgnpInputGroupAddon><p mgnpLabel>Account type</p></div>
+      <div mgFormField>
+        <p mgDescription>Choose the corresponding item depending on the account type.</p>
+        <div mgInputGroup>
+          <div mgInputGroupAddon><p mgLabel>Account type</p></div>
           <div mgnpCombobox [formControl]="formGroup.controls.accountType">
             <button mgnpComboboxButton>
               {{ formGroup.controls.accountType.value || 'Select an option' }}
@@ -137,22 +137,22 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
             </div>
           </div>
         </div>
-        <p mgnpError mgnpErrorValidator="required">You must select one of the provided options.</p>
+        <p mgError mgnpErrorValidator="required">You must select one of the provided options.</p>
       </div>
-      <div mgnpFormField type="toggle">
+      <div mgFormField type="toggle">
         <div class="flex items-center justify-between gap-2">
-          <span mgnpLabel>I agree that some data can be sent to third-party services.</span>
+          <span mgLabel>I agree that some data can be sent to third-party services.</span>
           <span mgCheckbox [formControl]="formGroup.controls.acceptTelemetry">
             @if (formGroup.controls.acceptTelemetry.value === true) {
               <ng-icon name="heroCheckMini" />
             }
           </span>
         </div>
-        <p mgnpError mgnpErrorValidator="required">You must accept the conditions.</p>
+        <p mgError mgnpErrorValidator="required">You must accept the conditions.</p>
       </div>
-      <div mgnpFormField type="toggle">
+      <div mgFormField type="toggle">
         <div class="flex items-center justify-between gap-2">
-          <span mgnpLabel>Subscribe to the newsletter</span>
+          <span mgLabel>Subscribe to the newsletter</span>
           <button mgSwitch [formControl]="formGroup.controls.acceptNewsletter">
             <span mgSwitchThumb></span>
           </button>

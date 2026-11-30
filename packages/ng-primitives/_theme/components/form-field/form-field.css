@@ -1,8 +1,0 @@
-@layer components {
-  .mgnp-form-field {
-    @apply inline-flex flex-col;
-    @apply gap-1;
-  }
-
-  /* Variant */
-}

@@ -4,6 +4,7 @@ export * from './lib/breadcrumb';
 export * from './lib/button';
 export * from './lib/checkbox';
 export * from './lib/file-upload';
+export * from './lib/form-field';
 export * from './lib/input';
 export * from './lib/input-otp';
 export * from './lib/number-field';

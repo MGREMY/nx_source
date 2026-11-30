@@ -1,41 +1,30 @@
-import { MgnpFormField, MgnpFormFieldCva } from '../mgnp-form-field/mgnp-form-field';
+import { MgFormField } from '../mg-form-field/mg-form-field';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { description } from '@mgremy/styles';
 import {
   injectDescriptionState,
   NgpDescription,
   provideDescriptionState,
 } from 'ng-primitives/form-field';
 
-import { Directive, inject } from '@angular/core';
-
-export type MgnpDescriptionCva = MgnpFormFieldCva;
-
-export const [mgnpDescriptionVariants, provideMgnpDescriptionConfig, injectMgnpDescriptionConfig] =
-  createMgnpComponent<MgnpDescriptionCva>('description', { variant: 'default' });
+import { computed, Directive, inject } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpDescription]',
+  selector: '[mgDescription]',
   providers: [provideDescriptionState()],
-  hostDirectives: [
-    {
-      directive: NgpDescription,
-      inputs: [],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpDescription',
+  host: {
+    'data-mg-slot': 'description',
+    '[class]': 'classes()',
+  },
+  hostDirectives: [NgpDescription],
+  exportAs: 'mgDescription',
 })
-export class MgnpDescription {
-  private readonly _formField = inject(MgnpFormField);
-
-  readonly config = injectMgnpDescriptionConfig();
+export class MgDescription {
+  private readonly _formField = inject(MgFormField);
   readonly state = injectDescriptionState();
 
+  /** Variant of the formField: the part follows it */
   readonly variant = this._formField.variant;
 
-  constructor() {
-    classes(() => mgnpDescriptionVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => description({ variant: this.variant() }));
 }

@@ -1,29 +1,24 @@
-import { MgnpFormField, MgnpFormFieldCva } from '../mgnp-form-field/mgnp-form-field';
+import { MgFormField } from '../mg-form-field/mg-form-field';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { inputGroup } from '@mgremy/styles';
 
-import { Directive, inject } from '@angular/core';
-
-export type MgnpInputGroupCva = MgnpFormFieldCva;
-
-export const [mgnpInputGroupVariants, provideMgnpInputGroupConfig, injectMgnpInputGroupConfig] =
-  createMgnpComponent<MgnpInputGroupCva>('input-group', { variant: 'default' });
+import { computed, Directive, inject } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpInputGroup]',
+  selector: '[mgInputGroup]',
   providers: [],
+  host: {
+    'data-mg-slot': 'input-group',
+    '[class]': 'classes()',
+  },
   hostDirectives: [],
-  exportAs: 'mgnpInputGroup',
+  exportAs: 'mgInputGroup',
 })
-export class MgnpInputGroup {
-  private readonly _formField = inject(MgnpFormField);
+export class MgInputGroup {
+  private readonly _formField = inject(MgFormField);
 
-  readonly config = injectMgnpInputGroupConfig();
-
+  /** Variant of the formField: the part follows it */
   readonly variant = this._formField.variant;
 
-  constructor() {
-    classes(() => mgnpInputGroupVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => inputGroup({ variant: this.variant() }));
 }

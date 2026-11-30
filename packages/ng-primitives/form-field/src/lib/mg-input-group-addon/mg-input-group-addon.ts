@@ -1,32 +1,24 @@
-import { MgnpFormField, MgnpFormFieldCva } from '../mgnp-form-field/mgnp-form-field';
+import { MgFormField } from '../mg-form-field/mg-form-field';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { inputGroupAddon } from '@mgremy/styles';
 
-import { Directive, inject } from '@angular/core';
-
-export type MgnpInputGroupAddonCva = MgnpFormFieldCva;
-
-export const [
-  mgnpInputGroupAddonVariants,
-  provideMgnpInputGroupAddonConfig,
-  injectMgnpInputGroupAddonConfig,
-] = createMgnpComponent<MgnpInputGroupAddonCva>('input-group-addon', { variant: 'default' });
+import { computed, Directive, inject } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpInputGroupAddon]',
+  selector: '[mgInputGroupAddon]',
   providers: [],
+  host: {
+    'data-mg-slot': 'input-group-addon',
+    '[class]': 'classes()',
+  },
   hostDirectives: [],
-  exportAs: 'mgnpInputGroupAddon',
+  exportAs: 'mgInputGroupAddon',
 })
-export class MgnpInputGroupAddon {
-  private readonly _formField = inject(MgnpFormField);
+export class MgInputGroupAddon {
+  private readonly _formField = inject(MgFormField);
 
-  readonly config = injectMgnpInputGroupAddonConfig();
-
+  /** Variant of the formField: the part follows it */
   readonly variant = this._formField.variant;
 
-  constructor() {
-    classes(() => mgnpInputGroupAddonVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => inputGroupAddon({ variant: this.variant() }));
 }

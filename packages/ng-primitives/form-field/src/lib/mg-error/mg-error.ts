@@ -1,37 +1,31 @@
-import { MgnpFormField, MgnpFormFieldCva } from '../mgnp-form-field/mgnp-form-field';
+import { MgFormField } from '../mg-form-field/mg-form-field';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { error } from '@mgremy/styles';
 import { injectErrorState, NgpError, provideErrorState } from 'ng-primitives/form-field';
 
-import { Directive, inject } from '@angular/core';
-
-export type MgnpErrorCva = MgnpFormFieldCva;
-
-export const [mgnpErrorVariants, provideMgnpErrorConfig, injectMgnpErrorConfig] =
-  createMgnpComponent<MgnpErrorCva>('error', { variant: 'default' });
+import { computed, Directive, inject } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpError]',
+  selector: '[mgError]',
   providers: [provideErrorState()],
+  host: {
+    'data-mg-slot': 'error',
+    '[class]': 'classes()',
+  },
   hostDirectives: [
     {
       directive: NgpError,
-      inputs: ['ngpErrorValidator:mgnpErrorValidator'],
-      outputs: [],
+      inputs: ['ngpErrorValidator:mgErrorValidator'],
     },
   ],
-  exportAs: 'mgnpError',
+  exportAs: 'mgError',
 })
-export class MgnpError {
-  private readonly _formField = inject(MgnpFormField);
-
-  readonly config = injectMgnpErrorConfig();
+export class MgError {
+  private readonly _formField = inject(MgFormField);
   readonly state = injectErrorState();
 
+  /** Variant of the formField: the part follows it */
   readonly variant = this._formField.variant;
 
-  constructor() {
-    classes(() => mgnpErrorVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => error({ variant: this.variant() }));
 }
