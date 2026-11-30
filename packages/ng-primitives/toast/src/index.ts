@@ -1,1 +1,1 @@
-export * from './lib/mgnp-toast/mgnp-toast';
+export * from './lib/mg-toast/mg-toast';

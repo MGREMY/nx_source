@@ -14,4 +14,5 @@ export * from './lib/pagination';
 export * from './lib/password';
 export * from './lib/popover';
 export * from './lib/switch';
+export * from './lib/toast';
 export * from './lib/tooltip';

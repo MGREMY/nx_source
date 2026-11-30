@@ -6,7 +6,6 @@
 @import './components/color-picker.css';
 @import './components/combobox.css';
 @import './components/date-picker.css';
-@import './components/toast.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant light (&:where(:not(.dark, .dark *)));
