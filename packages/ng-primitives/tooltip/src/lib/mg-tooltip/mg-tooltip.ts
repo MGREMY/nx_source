@@ -1,30 +1,20 @@
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { tooltip } from '@mgremy/styles';
 import { injectTooltipState, NgpTooltip, provideTooltipState } from 'ng-primitives/tooltip';
 
-import { Directive } from '@angular/core';
-
-export type MgnpTooltipCva = Record<never, never>;
-
-export const [mgnpTooltipVariants, provideMgnpTooltipConfig, injectMgnpTooltipConfig] =
-  createMgnpComponent<MgnpTooltipCva>('tooltip', {});
+import { computed, Directive } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpTooltip]',
+  selector: '[mgTooltip]',
   providers: [provideTooltipState()],
-  hostDirectives: [
-    {
-      directive: NgpTooltip,
-      inputs: [],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpTooltip',
+  host: {
+    'data-mg-slot': 'tooltip',
+    '[class]': 'classes()',
+  },
+  hostDirectives: [NgpTooltip],
+  exportAs: 'mgTooltip',
 })
-export class MgnpTooltip {
+export class MgTooltip {
   readonly state = injectTooltipState();
 
-  constructor() {
-    classes(() => mgnpTooltipVariants());
-  }
+  protected readonly classes = computed(() => tooltip());
 }

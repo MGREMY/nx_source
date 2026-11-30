@@ -1,17 +1,17 @@
 import { MgButton } from '@mgremy/ng-primitives/button';
-import { MgnpTooltip, MgnpTooltipArrow, MgnpTooltipTrigger } from '@mgremy/ng-primitives/tooltip';
+import { MgTooltip, MgTooltipArrow, MgTooltipTrigger } from '@mgremy/ng-primitives/tooltip';
 
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [MgButton, MgnpTooltip, MgnpTooltipArrow, MgnpTooltipTrigger],
+  imports: [MgButton, MgTooltip, MgTooltipArrow, MgTooltipTrigger],
   template: `
-    <button mgButton [mgnpTooltipTrigger]="tooltip">Hover me</button>
+    <button mgButton [mgTooltipTrigger]="tooltip">Hover me</button>
 
     <ng-template #tooltip>
-      <div mgnpTooltip>
+      <div mgTooltip>
         Tooltip content
-        <div mgnpTooltipArrow></div>
+        <div mgTooltipArrow></div>
       </div>
     </ng-template>
   `,

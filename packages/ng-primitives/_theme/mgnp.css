@@ -10,7 +10,6 @@
 @import './components/menu.css';
 @import './components/popover.css';
 @import './components/toast.css';
-@import './components/tooltip.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant light (&:where(:not(.dark, .dark *)));

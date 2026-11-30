@@ -11,3 +11,4 @@ export * from './lib/number-field';
 export * from './lib/pagination';
 export * from './lib/password';
 export * from './lib/switch';
+export * from './lib/tooltip';

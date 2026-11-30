@@ -7,35 +7,34 @@ import {
 import { Directive } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpTooltipTrigger]',
+  selector: '[mgTooltipTrigger]',
   providers: [provideTooltipTriggerState()],
   hostDirectives: [
     {
       directive: NgpTooltipTrigger,
       inputs: [
-        'ngpTooltipTrigger:mgnpTooltipTrigger',
-        'ngpTooltipTriggerDisabled:mgnpTooltipTriggerDisabled',
-        'ngpTooltipTriggerPlacement:mgnpTooltipTriggerPlacement',
-        'ngpTooltipTriggerOffset:mgnpTooltipTriggerOffset',
-        'ngpTooltipTriggerShowDelay:mgnpTooltipTriggerShowDelay',
-        'ngpTooltipTriggerHideDelay:mgnpTooltipTriggerHideDelay',
-        'ngpTooltipTriggerFlip:mgnpTooltipTriggerFlip',
-        'ngpTooltipTriggerShift:mgnpTooltipTriggerShift',
-        'ngpTooltipTriggerContainer:mgnpTooltipTriggerContainer',
-        'ngpTooltipTriggerShowOnOverflow:mgnpTooltipTriggerShowOnOverflow',
-        'ngpTooltipTriggerAnchor:mgnpTooltipTriggerAnchor',
-        'ngpTooltipTriggerContext:mgnpTooltipTriggerContext',
-        'ngpTooltipTriggerUseTextContent:mgnpTooltipTriggerUseTextContent',
-        'ngpTooltipTriggerTrackPosition:mgnpTooltipTriggerTrackPosition',
-        'ngpTooltipTriggerScrollBehavior:mgnpTooltipTriggerScrollBehavior',
-        'ngpTooltipTriggerCooldown:mgnpTooltipTriggerCooldown',
-        'ngpTooltipTriggerHoverableContent:mgnpTooltipTriggerHoverableContent',
+        'ngpTooltipTrigger:mgTooltipTrigger',
+        'ngpTooltipTriggerDisabled:mgTooltipTriggerDisabled',
+        'ngpTooltipTriggerPlacement:mgTooltipTriggerPlacement',
+        'ngpTooltipTriggerOffset:mgTooltipTriggerOffset',
+        'ngpTooltipTriggerShowDelay:mgTooltipTriggerShowDelay',
+        'ngpTooltipTriggerHideDelay:mgTooltipTriggerHideDelay',
+        'ngpTooltipTriggerFlip:mgTooltipTriggerFlip',
+        'ngpTooltipTriggerShift:mgTooltipTriggerShift',
+        'ngpTooltipTriggerContainer:mgTooltipTriggerContainer',
+        'ngpTooltipTriggerShowOnOverflow:mgTooltipTriggerShowOnOverflow',
+        'ngpTooltipTriggerAnchor:mgTooltipTriggerAnchor',
+        'ngpTooltipTriggerContext:mgTooltipTriggerContext',
+        'ngpTooltipTriggerUseTextContent:mgTooltipTriggerUseTextContent',
+        'ngpTooltipTriggerTrackPosition:mgTooltipTriggerTrackPosition',
+        'ngpTooltipTriggerScrollBehavior:mgTooltipTriggerScrollBehavior',
+        'ngpTooltipTriggerCooldown:mgTooltipTriggerCooldown',
+        'ngpTooltipTriggerHoverableContent:mgTooltipTriggerHoverableContent',
       ],
-      outputs: [],
     },
   ],
-  exportAs: 'mgnpTooltipTrigger',
+  exportAs: 'mgTooltipTrigger',
 })
-export class MgnpTooltipTrigger {
+export class MgTooltipTrigger {
   readonly state = injectTooltipTriggerState();
 }
