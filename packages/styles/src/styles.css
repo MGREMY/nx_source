@@ -1,0 +1,22 @@
+/*
+ * Source of the CSS shipped with @mgremy/styles, compiled by the "build-css" target.
+ *
+ * - Utilities prefixed with "mg" (mg:bg-sky-300): the application classes and theme are not affected, and the colors
+ *   can be changed for the library only (--mg-color-*).
+ * - Utilities in the "components" layer: the application utilities always win over the library.
+ * - No preflight: the application owns its reset.
+ */
+/* Same layer order as Tailwind, whatever stylesheet the browser loads first */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme) prefix(mg);
+@import 'tailwindcss/utilities.css' layer(components);
+
+/* .cdk-visually-hidden, used by ng-primitives through @angular/cdk */
+@import '@angular/cdk/a11y-prebuilt.css';
+
+/* Classes are only written in the recipes */
+@source './lib';
+
+/* The dark mode follows the "dark" class set on <html> (ThemeService of @mgremy/core) */
+@custom-variant dark (&:where(.dark, .dark *));
