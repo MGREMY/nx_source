@@ -1,3 +1,3 @@
-export * from './lib/mgnp-input-otp/mgnp-input-otp';
-export * from './lib/mgnp-input-otp-input/mgnp-input-otp-input';
-export * from './lib/mgnp-input-otp-slot/mgnp-input-otp-slot';
+export * from './lib/mg-input-otp/mg-input-otp';
+export * from './lib/mg-input-otp-input/mg-input-otp-input';
+export * from './lib/mg-input-otp-slot/mg-input-otp-slot';

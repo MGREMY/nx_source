@@ -1,18 +1,18 @@
-import { MgnpInputOtp, MgnpInputOtpCva, MgnpInputOtpInput, MgnpInputOtpSlot } from '@mgremy/ng-primitives/input-otp';
+import { MgInputOtp, MgInputOtpConfig, MgInputOtpInput, MgInputOtpSlot } from '@mgremy/ng-primitives/input-otp';
 
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [MgnpInputOtp, MgnpInputOtpInput, MgnpInputOtpSlot],
+  imports: [MgInputOtp, MgInputOtpInput, MgInputOtpSlot],
   template: `
     <div class="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-2 w-full items-center">
       @for (size of _sizes; track $index) {
         <span>{{ size }}</span>
-        <div mgnpInputOtp [size]="size">
-          <input mgnpInputOtpInput />
+        <div mgInputOtp [size]="size">
+          <input mgInputOtpInput />
 
           @for (_ of slots; track $index) {
-            <div mgnpInputOtpSlot></div>
+            <div mgInputOtpSlot></div>
           }
         </div>
       }
@@ -23,6 +23,6 @@ import { Component } from '@angular/core';
   },
 })
 export default class SizeExample {
-  readonly _sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as MgnpInputOtpCva['size'][];
+  readonly _sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as MgInputOtpConfig['size'][];
   readonly slots = Array.from({ length: 6 }, (_, i) => i);
 }

@@ -1,43 +1,28 @@
-import { MgnpInputOtp, MgnpInputOtpCva } from '../mgnp-input-otp/mgnp-input-otp';
+import { MgInputOtp } from '../mg-input-otp/mg-input-otp';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { inputOtpInput } from '@mgremy/styles';
 import { NgpInputOtpInput } from 'ng-primitives/input-otp';
 
-import { Directive, inject } from '@angular/core';
-
-export type MgnpInputOtpInputCva = MgnpInputOtpCva;
-
-export const [
-  mgnpInputOtpInputVariants,
-  provideMgnpInputOtpInputConfig,
-  injectMgnpInputOtpInputConfig,
-] = createMgnpComponent<MgnpInputOtpInputCva>('input-otp-input', {
-  variant: 'default',
-  size: 'md',
-});
+import { computed, Directive, inject } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpInputOtpInput]',
+  selector: '[mgInputOtpInput]',
   providers: [],
-  hostDirectives: [
-    {
-      directive: NgpInputOtpInput,
-      inputs: [],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpInputOtpInput',
+  host: {
+    'data-mg-slot': 'input-otp-input',
+    '[class]': 'classes()',
+  },
+  hostDirectives: [NgpInputOtpInput],
+  exportAs: 'mgInputOtpInput',
 })
-export class MgnpInputOtpInput {
-  private readonly _inputOtp = inject(MgnpInputOtp);
+export class MgInputOtpInput {
+  private readonly _inputOtp = inject(MgInputOtp);
 
-  readonly config = injectMgnpInputOtpInputConfig();
-
+  /** Variant of the inputOtp: the part follows it */
   readonly variant = this._inputOtp.variant;
   readonly size = this._inputOtp.size;
 
-  constructor() {
-    classes(() => mgnpInputOtpInputVariants({ variant: this.variant(), size: this.size() }));
-  }
+  protected readonly classes = computed(() =>
+    inputOtpInput({ variant: this.variant(), size: this.size() })
+  );
 }
