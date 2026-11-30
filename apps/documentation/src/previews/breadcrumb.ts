@@ -1,12 +1,12 @@
 import {
-  MgnpBreadcrumb,
-  MgnpBreadcrumbCva,
-  MgnpBreadcrumbEllipsis,
-  MgnpBreadcrumbItem,
-  MgnpBreadcrumbLink,
-  MgnpBreadcrumbList,
-  MgnpBreadcrumbPage,
-  MgnpBreadcrumbSeparator,
+  MgBreadcrumb,
+  MgBreadcrumbConfig,
+  MgBreadcrumbEllipsis,
+  MgBreadcrumbItem,
+  MgBreadcrumbLink,
+  MgBreadcrumbList,
+  MgBreadcrumbPage,
+  MgBreadcrumbSeparator,
 } from '@mgremy/ng-primitives/breadcrumb';
 import { MgnpMenu, MgnpMenuItem, MgnpMenuTrigger } from '@mgremy/ng-primitives/menu';
 
@@ -18,13 +18,13 @@ import { RouterLink } from '@angular/router';
 
 @Component({
   imports: [
-    MgnpBreadcrumb,
-    MgnpBreadcrumbEllipsis,
-    MgnpBreadcrumbItem,
-    MgnpBreadcrumbLink,
-    MgnpBreadcrumbList,
-    MgnpBreadcrumbPage,
-    MgnpBreadcrumbSeparator,
+    MgBreadcrumb,
+    MgBreadcrumbEllipsis,
+    MgBreadcrumbItem,
+    MgBreadcrumbLink,
+    MgBreadcrumbList,
+    MgBreadcrumbPage,
+    MgBreadcrumbSeparator,
     MgnpMenu,
     MgnpMenuItem,
     MgnpMenuTrigger,
@@ -35,19 +35,19 @@ import { RouterLink } from '@angular/router';
     <div class="flex flex-col gap-2 w-full items-center justify-center">
       @for (variant of _variants; track $index) {
         <span>{{ variant }}</span>
-        <nav aria-label="Breadcrumb" mgnpBreadcrumb [variant]="variant">
-          <ol mgnpBreadcrumbList>
-            <li mgnpBreadcrumbItem>
-              <a mgnpBreadcrumbLink [routerLink]="['/']">Home</a>
+        <nav aria-label="Breadcrumb" mgBreadcrumb [variant]="variant">
+          <ol mgBreadcrumbList>
+            <li mgBreadcrumbItem>
+              <a mgBreadcrumbLink [routerLink]="['/']">Home</a>
             </li>
 
-            <li mgnpBreadcrumbSeparator aria-hidden="true">
+            <li mgBreadcrumbSeparator aria-hidden="true">
               <ng-icon name="heroChevronRight" />
             </li>
 
-            <li mgnpBreadcrumbItem>
+            <li mgBreadcrumbItem>
               <button [mgnpMenuTrigger]="breadcrumbMenu" type="button" aria-label="Toggle breadcrumb menu">
-                <span mgnpBreadcrumbEllipsis>
+                <span mgBreadcrumbEllipsis>
                   <ng-icon name="heroEllipsisHorizontal" />
                 </span>
               </button>
@@ -63,20 +63,20 @@ import { RouterLink } from '@angular/router';
               </ng-template>
             </li>
 
-            <li mgnpBreadcrumbSeparator aria-hidden="true">
+            <li mgBreadcrumbSeparator aria-hidden="true">
               <ng-icon name="heroChevronRight" />
             </li>
 
-            <li mgnpBreadcrumbItem>
+            <li mgBreadcrumbItem>
               <span>Components</span>
             </li>
 
-            <li mgnpBreadcrumbSeparator aria-hidden="true">
+            <li mgBreadcrumbSeparator aria-hidden="true">
               <ng-icon name="heroChevronRight" />
             </li>
 
-            <li mgnpBreadcrumbItem>
-              <a mgnpBreadcrumbPage [routerLink]="['/', 'components', 'breadcrumb']">Breadcrumb</a>
+            <li mgBreadcrumbItem>
+              <a mgBreadcrumbPage [routerLink]="['/', 'components', 'breadcrumb']">Breadcrumb</a>
             </li>
           </ol>
         </nav>
@@ -94,5 +94,5 @@ export default class Breadcrumb {
     'success',
     'warning',
     'danger',
-  ] as MgnpBreadcrumbCva['variant'][];
+  ] as MgBreadcrumbConfig['variant'][];
 }
