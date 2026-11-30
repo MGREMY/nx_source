@@ -1,46 +1,50 @@
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { createMgConfig } from '@mgremy/ng-primitives';
+import { switchRoot, type SwitchVariant } from '@mgremy/styles';
 import { injectSwitchState, NgpSwitch, provideSwitchState } from 'ng-primitives/switch';
 import { ChangeFn, provideValueAccessor, TouchedFn } from 'ng-primitives/utils';
 
-import { Directive, input } from '@angular/core';
+import { computed, Directive, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ControlValueAccessor } from '@angular/forms';
 
-export type MgnpSwitchCva = {
-  variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+export type MgSwitchConfig = {
+  variant: SwitchVariant;
 };
 
-export const [mgnpSwitchVariants, provideMgnpSwitchConfig, injectMgnpSwitchConfig] =
-  createMgnpComponent<MgnpSwitchCva>('switch', { variant: 'default' });
+export const [provideMgSwitchConfig, injectMgSwitchConfig] = createMgConfig<MgSwitchConfig>(
+  'switch',
+  { variant: 'default' }
+);
 
 @Directive({
-  selector: '[mgnpSwitch]',
-  providers: [provideSwitchState(), provideValueAccessor(MgnpSwitch)],
+  selector: '[mgSwitch]',
+  providers: [provideSwitchState(), provideValueAccessor(MgSwitch)],
   host: {
+    'data-mg-slot': 'switch',
+    '[class]': 'classes()',
     '(focusout)': 'onTouchedFn?.()',
   },
   hostDirectives: [
     {
       directive: NgpSwitch,
-      inputs: ['ngpSwitchChecked:mgnpSwitchChecked', 'ngpSwitchDisabled:mgnpSwitchDisabled'],
-      outputs: ['ngpSwitchCheckedChange:mgnpSwitchCheckedChange'],
+      inputs: ['ngpSwitchChecked:mgSwitchChecked', 'ngpSwitchDisabled:mgSwitchDisabled'],
+      outputs: ['ngpSwitchCheckedChange:mgSwitchCheckedChange'],
     },
   ],
-  exportAs: 'mgnpSwitch',
+  exportAs: 'mgSwitch',
 })
-export class MgnpSwitch implements ControlValueAccessor {
-  readonly config = injectMgnpSwitchConfig();
+export class MgSwitch implements ControlValueAccessor {
+  readonly config = injectMgSwitchConfig();
   readonly state = injectSwitchState();
 
   protected onChangeFn?: ChangeFn<boolean>;
   protected onTouchedFn?: TouchedFn;
 
-  readonly variant = input<MgnpSwitchCva['variant']>(this.config.variant);
+  readonly variant = input<SwitchVariant>(this.config.variant);
+
+  protected readonly classes = computed(() => switchRoot({ variant: this.variant() }));
 
   constructor() {
-    classes(() => mgnpSwitchVariants({ variant: this.variant() }));
-
     this.state()
       .checkedChange.pipe(takeUntilDestroyed())
       .subscribe((value) => this.onChangeFn?.(value));
