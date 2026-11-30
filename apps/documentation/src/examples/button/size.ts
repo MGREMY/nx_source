@@ -1,12 +1,12 @@
-import { MgnpButton, MgnpButtonCva } from '@mgremy/ng-primitives/button';
+import { MgButton, MgButtonConfig } from '@mgremy/ng-primitives/button';
 
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [MgnpButton],
+  imports: [MgButton],
   template: `
     @for (size of _sizes; track $index) {
-      <button mgnpButton [size]="size">{{ size }}</button>
+      <button mgButton [size]="size">{{ size }}</button>
     }
   `,
   host: {
@@ -14,5 +14,5 @@ import { Component } from '@angular/core';
   },
 })
 export default class SizeExample {
-  readonly _sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as MgnpButtonCva['size'][];
+  readonly _sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as MgButtonConfig['size'][];
 }

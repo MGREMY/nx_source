@@ -50,6 +50,17 @@ function createMgnpComponentConfig<T>(
   return [provideConfig, injectConfig];
 }
 
+/**
+ * Application-wide defaults of a directive: `provide` overrides them (in the application providers), `inject` reads
+ * them (in the directive, as default values of its inputs).
+ */
+export function createMgConfig<const T extends object>(
+  name: string,
+  defaultConfig: T
+): [provider: (config: Partial<T>) => ValueProvider, injector: () => T] {
+  return createMgnpComponentConfig(name, defaultConfig);
+}
+
 export function createMgnpComponent<const Cva extends MgnpCvaSchema>(
   name: string,
   defaultConfig: Cva

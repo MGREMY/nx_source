@@ -1,20 +1,20 @@
-import { MgnpButton, MgnpButtonCva } from '@mgremy/ng-primitives/button';
+import { MgButton, MgButtonConfig } from '@mgremy/ng-primitives/button';
 
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [MgnpButton],
+  imports: [MgButton],
   template: `
     <p class="font-bold">Solid</p>
     <div class="flex flex-wrap gap-4 items-center justify-center">
       @for (color of _colors; track $index) {
-        <button mgnpButton [variant]="color">{{ color }}</button>
+        <button mgButton [variant]="color">{{ color }}</button>
       }
     </div>
     <p class="font-bold">Disabled</p>
     <div class="flex flex-wrap gap-4 items-center justify-center">
       @for (color of _colors; track $index) {
-        <button mgnpButton disabled [variant]="color">{{ color }}</button>
+        <button mgButton disabled [variant]="color">{{ color }}</button>
       }
     </div>
   `,
@@ -32,5 +32,5 @@ export default class Button {
     'success',
     'warning',
     'danger',
-  ] as MgnpButtonCva['variant'][];
+  ] as MgButtonConfig['variant'][];
 }

@@ -1,4 +1,4 @@
-import { MgnpButton } from '@mgremy/ng-primitives/button';
+import { MgButton } from '@mgremy/ng-primitives/button';
 import { MgnpCheckbox } from '@mgremy/ng-primitives/checkbox';
 import {
   MgnpCombobox,
@@ -55,7 +55,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
     MgnpComboboxPortal,
     MgnpSwitch,
     MgnpSwitchThumb,
-    MgnpButton,
+    MgButton,
     MgnpPassword,
     MgnpPasswordInput,
     MgnpPasswordToggle,
@@ -91,7 +91,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
         <p mgnpLabel>Password</p>
         <div mgnpPassword #password="mgnpPassword">
           <input mgnpInput mgnpPasswordInput type="password" [formControl]="formGroup.controls.password" />
-          <button mgnpButton variant="ghost" mgnpPasswordToggle>
+          <button mgButton variant="ghost" mgnpPasswordToggle>
             <ng-icon [name]="password.state().visible() ? 'heroEyeSlashMini' : 'heroEyeMini'" />
           </button>
         </div>
@@ -159,7 +159,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
         </div>
       </div>
 
-      <button mgnpButton type="submit" variant="primary" [disabled]="formGroup.invalid">Submit</button>
+      <button mgButton type="submit" variant="primary" [disabled]="formGroup.invalid">Submit</button>
     </form>
   `,
   providers: [

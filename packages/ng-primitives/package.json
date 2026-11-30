@@ -18,6 +18,7 @@
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
     "@angular/forms": "^22.0.0",
+    "@mgremy/styles": "^0.23.1",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "ng-primitives": "^0.131.2",

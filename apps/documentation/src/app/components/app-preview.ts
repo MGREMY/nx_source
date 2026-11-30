@@ -1,5 +1,5 @@
 import { MgnpLoader } from '@mgremy/ng-primitives-extended/loader';
-import { MgnpButton } from '@mgremy/ng-primitives/button';
+import { MgButton } from '@mgremy/ng-primitives/button';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroArrowPath } from '@ng-icons/heroicons/outline';
@@ -20,7 +20,7 @@ import { codeToHtml } from 'shiki';
 
 @Component({
   selector: 'app-preview',
-  imports: [NgComponentOutlet, NgClass, NgIcon, FormsModule, MgnpLoader, MgnpButton],
+  imports: [NgComponentOutlet, NgClass, NgIcon, FormsModule, MgnpLoader, MgButton],
   template: `
     <div class="flex flex-col">
       <div class="flex items-center justify-between gap-x-2">
@@ -51,7 +51,7 @@ import { codeToHtml } from 'shiki';
 
         <div class="flex gap-x-2">
           <button
-            mgnpButton
+            mgButton
             size="lg"
             (click)="reload()"
             class="flex items-center">

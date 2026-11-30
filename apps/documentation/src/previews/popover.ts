@@ -1,16 +1,16 @@
-import { MgnpButton } from '@mgremy/ng-primitives/button';
+import { MgButton } from '@mgremy/ng-primitives/button';
 import { MgnpPopover, MgnpPopoverCva, MgnpPopoverTrigger } from '@mgremy/ng-primitives/popover';
 
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [MgnpPopover, MgnpPopoverTrigger, MgnpButton],
+  imports: [MgnpPopover, MgnpPopoverTrigger, MgButton],
   template: `
     <div class="flex flex-col gap-2 w-full items-center justify-center">
       @for (variant of _variants; track $index) {
         <span>{{ variant }}</span>
         <button
-          mgnpButton
+          mgButton
           [aria-label]="'Open ' + variant + ' popover'"
           [variant]="variant"
           [mgnpPopoverTrigger]="popover">

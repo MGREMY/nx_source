@@ -2,7 +2,7 @@
   "name": "ng-primitives",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/ng-primitives/src",
-  "prefix": "mgnp",
+  "prefix": "mg",
   "projectType": "library",
   "release": {
     "version": {

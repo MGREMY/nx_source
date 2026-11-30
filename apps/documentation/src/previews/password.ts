@@ -1,4 +1,4 @@
-import { MgnpButton } from '@mgremy/ng-primitives/button';
+import { MgButton } from '@mgremy/ng-primitives/button';
 import { MgnpInput } from '@mgremy/ng-primitives/input';
 import { MgnpPassword, MgnpPasswordInput, MgnpPasswordToggle } from '@mgremy/ng-primitives/password';
 
@@ -8,7 +8,7 @@ import { heroEyeMini, heroEyeSlashMini } from '@ng-icons/heroicons/mini';
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [MgnpPassword, MgnpPasswordInput, MgnpPasswordToggle, MgnpInput, MgnpButton, NgIcon],
+  imports: [MgnpPassword, MgnpPasswordInput, MgnpPasswordToggle, MgnpInput, MgButton, NgIcon],
   template: `
     <div mgnpPassword #password="mgnpPassword">
       <input
@@ -17,7 +17,7 @@ import { Component } from '@angular/core';
         placeholder="Enter your password"
         type="password"
         autocomplete="current-password" />
-      <button mgnpButton variant="ghost" mgnpPasswordToggle>
+      <button mgButton variant="ghost" mgnpPasswordToggle>
         <ng-icon [name]="password.state().visible() ? 'heroEyeSlashMini' : 'heroEyeMini'" />
       </button>
     </div>

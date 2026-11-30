@@ -1,11 +1,11 @@
-import { MgnpButton } from '@mgremy/ng-primitives/button';
+import { MgButton } from '@mgremy/ng-primitives/button';
 
 import { injectContentFiles } from '@analogjs/content';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [RouterLink, MgnpButton],
+  imports: [RouterLink, MgButton],
   template: `
     <main class="flex flex-col items-center p-6">
       <div class="grid w-full grid-cols-1 gap-6 lg:w-3/4 lg:grid-cols-2 lg:gap-0">
@@ -36,7 +36,7 @@ import { RouterLink } from '@angular/router';
         </div>
         <div class="flex flex-col items-center justify-center gap-6 md:flex-row">
           <a
-            mgnpButton
+            mgButton
             size="lg"
             variant="ghost"
             [routerLink]="['/', 'documentation', 'core']">
@@ -44,7 +44,7 @@ import { RouterLink } from '@angular/router';
           </a>
           <div class="flex flex-col gap-4 sm:flex-row">
             <a
-              mgnpButton
+              mgButton
               size="lg"
               variant="primary"
               href="https://github.com/MGREMY/nx_source"
@@ -53,7 +53,7 @@ import { RouterLink } from '@angular/router';
               Github
             </a>
             <a
-              mgnpButton
+              mgButton
               size="lg"
               variant="primary"
               href="https://www.npmjs.com/package/@mgremy/ng-primitives"

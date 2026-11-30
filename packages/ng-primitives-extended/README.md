@@ -29,16 +29,16 @@ In your template, when you are using a primitive from `ng-primitives`, add the c
 directive:
 
 ```typescript
-import { MgnpButton } from '@mgremy/ng-primitives/button';
+import { MgButton } from '@mgremy/ng-primitives/button';
 import { NgpButton } from 'ng-primitives/button';
 
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [NgpButton, MgnpButton],
+  imports: [NgpButton, MgButton],
   template: `<button
     ngpButton
-    mgnpButton>
+    mgButton>
     Default
   </button>`,
 })

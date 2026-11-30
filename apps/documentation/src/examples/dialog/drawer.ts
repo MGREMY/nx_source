@@ -1,4 +1,4 @@
-import { MgnpButton } from '@mgremy/ng-primitives/button';
+import { MgButton } from '@mgremy/ng-primitives/button';
 import {
   MgnpDialog,
   MgnpDialogDescription,
@@ -10,9 +10,9 @@ import {
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [MgnpButton, MgnpDialog, MgnpDialogDescription, MgnpDialogOverlay, MgnpDialogTitle, MgnpDialogTrigger],
+  imports: [MgButton, MgnpDialog, MgnpDialogDescription, MgnpDialogOverlay, MgnpDialogTitle, MgnpDialogTrigger],
   template: `
-    <button mgnpButton [mgnpDialogTrigger]="drawer">Launch Drawer</button>
+    <button mgButton [mgnpDialogTrigger]="drawer">Launch Drawer</button>
 
     <ng-template #drawer let-close="close">
       <div mgnpDialogOverlay mode="drawer">
@@ -20,8 +20,8 @@ import { Component } from '@angular/core';
           <h1 mgnpDialogTitle>Publish this article?</h1>
           <p mgnpDialogDescription>Are you sure you want to publish this article? This action is irreversible.</p>
           <div class="flex gap-2 justify-end items-center mt-4">
-            <button (click)="close()" mgnpButton variant="danger">Cancel</button>
-            <button (click)="close()" mgnpButton variant="ghost">Confirm</button>
+            <button (click)="close()" mgButton variant="danger">Cancel</button>
+            <button (click)="close()" mgButton variant="ghost">Confirm</button>
           </div>
         </div>
       </div>
