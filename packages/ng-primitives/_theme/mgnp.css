@@ -7,7 +7,6 @@
 @import './components/combobox.css';
 @import './components/date-picker.css';
 @import './components/dialog.css';
-@import './components/menu.css';
 @import './components/toast.css';
 
 @custom-variant dark (&:where(.dark, .dark *));

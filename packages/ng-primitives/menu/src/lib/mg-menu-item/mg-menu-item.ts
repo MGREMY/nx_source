@@ -1,40 +1,34 @@
-import { MgnpMenu, MgnpMenuCva } from '../mgnp-menu/mgnp-menu';
+import { MgMenu } from '../mg-menu/mg-menu';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { menuItem } from '@mgremy/styles';
 import { injectMenuItemState, NgpMenuItem, provideMenuItemState } from 'ng-primitives/menu';
 
-import { Directive, inject } from '@angular/core';
-
-export type MgnpMenuItemCva = MgnpMenuCva;
-
-export const [mgnpMenuItemVariants, provideMgnpMenuItemConfig, injectMgnpMenuItemConfig] =
-  createMgnpComponent<MgnpMenuItemCva>('menu-item', { variant: 'default' });
+import { computed, Directive, inject } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpMenuItem]',
+  selector: '[mgMenuItem]',
   providers: [provideMenuItemState()],
+  host: {
+    'data-mg-slot': 'menu-item',
+    '[class]': 'classes()',
+  },
   hostDirectives: [
     {
       directive: NgpMenuItem,
       inputs: [
-        'ngpMenuItemDisabled:mgnpMenuItemDisabled',
-        'ngpMenuItemCloseOnSelect:mgnpMenuItemCloseOnSelect',
+        'ngpMenuItemDisabled:mgMenuItemDisabled',
+        'ngpMenuItemCloseOnSelect:mgMenuItemCloseOnSelect',
       ],
-      outputs: [],
     },
   ],
-  exportAs: 'mgnpMenuItem',
+  exportAs: 'mgMenuItem',
 })
-export class MgnpMenuItem {
-  private readonly _menu = inject(MgnpMenu);
-
-  readonly config = injectMgnpMenuItemConfig();
+export class MgMenuItem {
+  private readonly _menu = inject(MgMenu);
   readonly state = injectMenuItemState();
 
+  /** Variant of the menu: the part follows it */
   readonly variant = this._menu.variant;
 
-  constructor() {
-    classes(() => mgnpMenuItemVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => menuItem({ variant: this.variant() }));
 }

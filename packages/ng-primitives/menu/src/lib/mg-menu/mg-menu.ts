@@ -1,35 +1,37 @@
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { createMgConfig } from '@mgremy/ng-primitives';
+import { menu, type MenuVariant } from '@mgremy/styles';
 import { injectMenuState, NgpMenu, provideMenuState } from 'ng-primitives/menu';
 
-import { Directive, input } from '@angular/core';
+import { computed, Directive, input } from '@angular/core';
 
-export type MgnpMenuCva = {
-  variant: 'default';
+export type MgMenuConfig = {
+  variant: MenuVariant;
 };
 
-export const [mgnpMenuVariants, provideMgnpMenuConfig, injectMgnpMenuConfig] =
-  createMgnpComponent<MgnpMenuCva>('menu', { variant: 'default' });
+export const [provideMgMenuConfig, injectMgMenuConfig] = createMgConfig<MgMenuConfig>('menu', {
+  variant: 'default',
+});
 
 @Directive({
-  selector: '[mgnpMenu]',
+  selector: '[mgMenu]',
   providers: [provideMenuState()],
+  host: {
+    'data-mg-slot': 'menu',
+    '[class]': 'classes()',
+  },
   hostDirectives: [
     {
       directive: NgpMenu,
-      inputs: ['ngpMenuWrap:mgnpMenuWrap'],
-      outputs: [],
+      inputs: ['ngpMenuWrap:mgMenuWrap'],
     },
   ],
-  exportAs: 'mgnpMenu',
+  exportAs: 'mgMenu',
 })
-export class MgnpMenu {
-  readonly config = injectMgnpMenuConfig();
+export class MgMenu {
+  readonly config = injectMgMenuConfig();
   readonly state = injectMenuState();
 
-  readonly variant = input<MgnpMenuCva['variant']>(this.config.variant);
+  readonly variant = input<MenuVariant>(this.config.variant);
 
-  constructor() {
-    classes(() => mgnpMenuVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => menu({ variant: this.variant() }));
 }

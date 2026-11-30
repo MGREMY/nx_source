@@ -7,6 +7,7 @@ export * from './lib/file-upload';
 export * from './lib/form-field';
 export * from './lib/input';
 export * from './lib/input-otp';
+export * from './lib/menu';
 export * from './lib/number-field';
 export * from './lib/pagination';
 export * from './lib/password';

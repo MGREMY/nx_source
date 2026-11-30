@@ -7,31 +7,30 @@ import {
 import { Directive } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpMenuTrigger]',
+  selector: '[mgMenuTrigger]',
   providers: [provideMenuTriggerState()],
   hostDirectives: [
     {
       directive: NgpMenuTrigger,
       inputs: [
-        'ngpMenuTrigger:mgnpMenuTrigger',
-        'ngpMenuTriggerDisabled:mgnpMenuTriggerDisabled',
-        'ngpMenuTriggerPlacement:mgnpMenuTriggerPlacement',
-        'ngpMenuTriggerOffset:mgnpMenuTriggerOffset',
-        'ngpMenuTriggerFlip:mgnpMenuTriggerFlip',
-        'ngpMenuTriggerShift:mgnpMenuTriggerShift',
-        'ngpMenuTriggerContainer:mgnpMenuTriggerContainer',
-        'ngpMenuTriggerScrollBehavior:mgnpMenuTriggerScrollBehavior',
-        'ngpMenuTriggerCooldown:mgnpMenuTriggerCooldown',
-        'ngpMenuTriggerContext:mgnpMenuTriggerContext',
-        'ngpMenuTriggerOpenTriggers:mgnpMenuTriggerOpenTriggers',
-        'ngpMenuTriggerShowDelay:mgnpMenuTriggerShowDelay',
-        'ngpMenuTriggerHideDelay:mgnpMenuTriggerHideDelay',
+        'ngpMenuTrigger:mgMenuTrigger',
+        'ngpMenuTriggerDisabled:mgMenuTriggerDisabled',
+        'ngpMenuTriggerPlacement:mgMenuTriggerPlacement',
+        'ngpMenuTriggerOffset:mgMenuTriggerOffset',
+        'ngpMenuTriggerFlip:mgMenuTriggerFlip',
+        'ngpMenuTriggerShift:mgMenuTriggerShift',
+        'ngpMenuTriggerContainer:mgMenuTriggerContainer',
+        'ngpMenuTriggerScrollBehavior:mgMenuTriggerScrollBehavior',
+        'ngpMenuTriggerCooldown:mgMenuTriggerCooldown',
+        'ngpMenuTriggerContext:mgMenuTriggerContext',
+        'ngpMenuTriggerOpenTriggers:mgMenuTriggerOpenTriggers',
+        'ngpMenuTriggerShowDelay:mgMenuTriggerShowDelay',
+        'ngpMenuTriggerHideDelay:mgMenuTriggerHideDelay',
       ],
-      outputs: [],
     },
   ],
-  exportAs: 'mgnpMenuTrigger',
+  exportAs: 'mgMenuTrigger',
 })
-export class MgnpMenuTrigger {
+export class MgMenuTrigger {
   readonly state = injectMenuTriggerState();
 }

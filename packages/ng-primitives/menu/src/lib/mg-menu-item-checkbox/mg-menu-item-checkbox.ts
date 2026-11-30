@@ -1,47 +1,39 @@
-import { MgnpMenu, MgnpMenuCva } from '../mgnp-menu/mgnp-menu';
+import { MgMenu } from '../mg-menu/mg-menu';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { menuItemCheckbox } from '@mgremy/styles';
 import {
   injectMenuItemCheckboxState,
   NgpMenuItemCheckbox,
   provideMenuItemCheckboxState,
 } from 'ng-primitives/menu';
 
-import { Directive, inject } from '@angular/core';
-
-export type MgnpMenuItemCheckboxCva = MgnpMenuCva;
-
-export const [
-  mgnpMenuItemCheckboxVariants,
-  provideMgnpMenuItemCheckboxConfig,
-  injectMgnpMenuItemCheckboxConfig,
-] = createMgnpComponent<MgnpMenuItemCheckboxCva>('menu-item-checkbox', { variant: 'default' });
+import { computed, Directive, inject } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpMenuItemCheckbox]',
+  selector: '[mgMenuItemCheckbox]',
   providers: [provideMenuItemCheckboxState()],
+  host: {
+    'data-mg-slot': 'menu-item-checkbox',
+    '[class]': 'classes()',
+  },
   hostDirectives: [
     {
       directive: NgpMenuItemCheckbox,
       inputs: [
-        'ngpMenuItemCheckboxChecked:mgnpMenuItemCheckboxchecked',
-        'ngpMenuItemCheckboxDisabled:mgnpMenuItemCheckboxDisabled',
+        'ngpMenuItemCheckboxChecked:mgMenuItemCheckboxchecked',
+        'ngpMenuItemCheckboxDisabled:mgMenuItemCheckboxDisabled',
       ],
-      outputs: ['ngpMenuItemCheckboxCheckedChange:mgnpMenuItemCheckboxCheckedChange'],
+      outputs: ['ngpMenuItemCheckboxCheckedChange:mgMenuItemCheckboxCheckedChange'],
     },
   ],
-  exportAs: 'mgnpMenuItemCheckbox',
+  exportAs: 'mgMenuItemCheckbox',
 })
-export class MgnpMenuItemCheckbox {
-  private readonly _menu = inject(MgnpMenu);
-
-  readonly config = injectMgnpMenuItemCheckboxConfig();
+export class MgMenuItemCheckbox {
+  private readonly _menu = inject(MgMenu);
   readonly state = injectMenuItemCheckboxState();
 
+  /** Variant of the menu: the part follows it */
   readonly variant = this._menu.variant;
 
-  constructor() {
-    classes(() => mgnpMenuItemCheckboxVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => menuItemCheckbox({ variant: this.variant() }));
 }

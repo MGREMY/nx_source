@@ -1,50 +1,41 @@
-import { MgnpMenu, MgnpMenuCva } from '../mgnp-menu/mgnp-menu';
+import { MgMenu } from '../mg-menu/mg-menu';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { submenuTrigger } from '@mgremy/styles';
 import {
   injectSubmenuTriggerState,
   NgpSubmenuTrigger,
   provideSubmenuTriggerState,
 } from 'ng-primitives/menu';
 
-import { Directive, inject } from '@angular/core';
-
-export type MgnpSubmenuTriggerCva = MgnpMenuCva;
-
-export const [
-  mgnpSubmenuTriggerVariants,
-  provideMgnpSubmenuTriggerConfig,
-  injectMgnpSubmenuTriggerConfig,
-] = createMgnpComponent<MgnpSubmenuTriggerCva>('submenu-trigger', { variant: 'default' });
+import { computed, Directive, inject } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpSubmenuTrigger]',
+  selector: '[mgSubmenuTrigger]',
   providers: [provideSubmenuTriggerState()],
+  host: {
+    'data-mg-slot': 'submenu-trigger',
+    '[class]': 'classes()',
+  },
   hostDirectives: [
     {
       directive: NgpSubmenuTrigger,
       inputs: [
-        'ngpSubmenuTrigger:mgnpSubmenuTrigger',
-        'ngpSubmenuTriggerDisabled:mgnpSubmenuTriggerDisabled',
-        'ngpSubmenuTriggerPlacement:mgnpSubmenuTriggerPlacement',
-        'ngpSubmenuTriggerOffset:mgnpSubmenuTriggerOffset',
-        'ngpSubmenuTriggerFlip:mgnpSubmenuTriggerFlip',
+        'ngpSubmenuTrigger:mgSubmenuTrigger',
+        'ngpSubmenuTriggerDisabled:mgSubmenuTriggerDisabled',
+        'ngpSubmenuTriggerPlacement:mgSubmenuTriggerPlacement',
+        'ngpSubmenuTriggerOffset:mgSubmenuTriggerOffset',
+        'ngpSubmenuTriggerFlip:mgSubmenuTriggerFlip',
       ],
-      outputs: [],
     },
   ],
-  exportAs: 'mgnpSubmenuTrigger',
+  exportAs: 'mgSubmenuTrigger',
 })
-export class MgnpSubmenuTrigger {
-  private readonly _menu = inject(MgnpMenu);
-
-  readonly config = injectMgnpSubmenuTriggerConfig();
+export class MgSubmenuTrigger {
+  private readonly _menu = inject(MgMenu);
   readonly state = injectSubmenuTriggerState();
 
+  /** Variant of the menu: the part follows it */
   readonly variant = this._menu.variant;
 
-  constructor() {
-    classes(() => mgnpSubmenuTriggerVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => submenuTrigger({ variant: this.variant() }));
 }

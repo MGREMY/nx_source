@@ -8,7 +8,7 @@ import {
   MgBreadcrumbPage,
   MgBreadcrumbSeparator,
 } from '@mgremy/ng-primitives/breadcrumb';
-import { MgnpMenu, MgnpMenuItem, MgnpMenuTrigger } from '@mgremy/ng-primitives/menu';
+import { MgMenu, MgMenuItem, MgMenuTrigger } from '@mgremy/ng-primitives/menu';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroChevronRight, heroEllipsisHorizontal } from '@ng-icons/heroicons/outline';
@@ -25,9 +25,9 @@ import { RouterLink } from '@angular/router';
     MgBreadcrumbList,
     MgBreadcrumbPage,
     MgBreadcrumbSeparator,
-    MgnpMenu,
-    MgnpMenuItem,
-    MgnpMenuTrigger,
+    MgMenu,
+    MgMenuItem,
+    MgMenuTrigger,
     NgIcon,
     RouterLink,
   ],
@@ -46,19 +46,19 @@ import { RouterLink } from '@angular/router';
             </li>
 
             <li mgBreadcrumbItem>
-              <button [mgnpMenuTrigger]="breadcrumbMenu" type="button" aria-label="Toggle breadcrumb menu">
+              <button [mgMenuTrigger]="breadcrumbMenu" type="button" aria-label="Toggle breadcrumb menu">
                 <span mgBreadcrumbEllipsis>
                   <ng-icon name="heroEllipsisHorizontal" />
                 </span>
               </button>
 
               <ng-template #breadcrumbMenu>
-                <div mgnpMenu>
-                  <button mgnpMenuItem>Some</button>
-                  <button mgnpMenuItem>Other</button>
-                  <button mgnpMenuItem>Options</button>
-                  <button mgnpMenuItem>Or</button>
-                  <button mgnpMenuItem>Actions</button>
+                <div mgMenu>
+                  <button mgMenuItem>Some</button>
+                  <button mgMenuItem>Other</button>
+                  <button mgMenuItem>Options</button>
+                  <button mgMenuItem>Or</button>
+                  <button mgMenuItem>Actions</button>
                 </div>
               </ng-template>
             </li>
