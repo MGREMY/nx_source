@@ -1,35 +1,33 @@
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { createMgConfig } from '@mgremy/ng-primitives';
+import { avatar, type AvatarVariant } from '@mgremy/styles';
 import { injectAvatarState, NgpAvatar, provideAvatarState } from 'ng-primitives/avatar';
 
-import { Directive, input } from '@angular/core';
+import { computed, Directive, input } from '@angular/core';
 
-export type MgnpAvatarCva = {
-  variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+export type MgAvatarConfig = {
+  variant: AvatarVariant;
 };
 
-export const [mgnpAvatarVariants, provideMgnpAvatarConfig, injectMgnpAvatarConfig] =
-  createMgnpComponent<MgnpAvatarCva>('avatar', { variant: 'default' });
+export const [provideMgAvatarConfig, injectMgAvatarConfig] = createMgConfig<MgAvatarConfig>(
+  'avatar',
+  { variant: 'default' }
+);
 
 @Directive({
-  selector: '[mgnpAvatar]',
+  selector: '[mgAvatar]',
   providers: [provideAvatarState()],
-  hostDirectives: [
-    {
-      directive: NgpAvatar,
-      inputs: [],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpAvatar',
+  host: {
+    'data-mg-slot': 'avatar',
+    '[class]': 'classes()',
+  },
+  hostDirectives: [NgpAvatar],
+  exportAs: 'mgAvatar',
 })
-export class MgnpAvatar {
-  readonly config = injectMgnpAvatarConfig();
+export class MgAvatar {
+  readonly config = injectMgAvatarConfig();
   readonly state = injectAvatarState();
 
-  readonly variant = input<MgnpAvatarCva['variant']>(this.config.variant);
+  readonly variant = input<AvatarVariant>(this.config.variant);
 
-  constructor() {
-    classes(() => mgnpAvatarVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => avatar({ variant: this.variant() }));
 }

@@ -1,3 +1,3 @@
-export * from './lib/mgnp-avatar/mgnp-avatar';
-export * from './lib/mgnp-avatar-fallback/mgnp-avatar-fallback';
-export * from './lib/mgnp-avatar-image/mgnp-avatar-image';
+export * from './lib/mg-avatar/mg-avatar';
+export * from './lib/mg-avatar-fallback/mg-avatar-fallback';
+export * from './lib/mg-avatar-image/mg-avatar-image';
