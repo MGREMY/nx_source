@@ -1,5 +1,5 @@
 import { MgButton } from '@mgremy/ng-primitives/button';
-import { MgnpCheckbox } from '@mgremy/ng-primitives/checkbox';
+import { MgCheckbox } from '@mgremy/ng-primitives/checkbox';
 import {
   MgnpCombobox,
   MgnpComboboxButton,
@@ -15,7 +15,7 @@ import {
   MgnpInputGroupAddon,
   MgnpLabel,
 } from '@mgremy/ng-primitives/form-field';
-import { MgnpInput } from '@mgremy/ng-primitives/input';
+import { MgInput } from '@mgremy/ng-primitives/input';
 import {
   MgnpNumberField,
   MgnpNumberFieldDecrement,
@@ -23,7 +23,7 @@ import {
   MgnpNumberFieldInput,
 } from '@mgremy/ng-primitives/number-field';
 import { MgnpPassword, MgnpPasswordInput, MgnpPasswordToggle } from '@mgremy/ng-primitives/password';
-import { MgnpSwitch, MgnpSwitchThumb } from '@mgremy/ng-primitives/switch';
+import { MgSwitch, MgSwitchThumb } from '@mgremy/ng-primitives/switch';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
@@ -46,15 +46,15 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
     MgnpInputGroupAddon,
     MgnpDescription,
     MgnpError,
-    MgnpInput,
-    MgnpCheckbox,
+    MgInput,
+    MgCheckbox,
     MgnpCombobox,
     MgnpComboboxDropdown,
     MgnpComboboxButton,
     MgnpComboboxOption,
     MgnpComboboxPortal,
-    MgnpSwitch,
-    MgnpSwitchThumb,
+    MgSwitch,
+    MgSwitchThumb,
     MgButton,
     MgnpPassword,
     MgnpPasswordInput,
@@ -66,8 +66,8 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
     NgIcon,
     FormField,
     FormRoot,
-    MgnpSwitch,
-    MgnpSwitchThumb,
+    MgSwitch,
+    MgSwitchThumb,
   ],
   template: `
     <form class="flex flex-col gap-4" [formRoot]="form">
@@ -75,14 +75,14 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
         <p mgnpLabel>User name</p>
         <div mgnpInputGroup>
           <div mgnpInputGroupAddon><p mgnpLabel>Name</p></div>
-          <input mgnpInput [formField]="form.name" />
+          <input mgInput [formField]="form.name" />
         </div>
         <p mgnpError mgnpErrorValidator="required">This field is required.</p>
       </div>
       <div mgnpFormField>
         <div mgnpInputGroup>
           <div mgnpInputGroupAddon><p mgnpLabel>Email</p></div>
-          <input mgnpInput type="email" placeholder="email@domain.com" [formField]="form.email" />
+          <input mgInput type="email" placeholder="email@domain.com" [formField]="form.email" />
           <span mgnpInputGroupAddon><ng-icon name="heroAtSymbolMini" /></span>
         </div>
         <p mgnpError mgnpErrorValidator="required">This field is required.</p>
@@ -91,7 +91,7 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
       <div mgnpFormField>
         <p mgnpLabel>Password</p>
         <div mgnpPassword #password="mgnpPassword">
-          <input mgnpInput mgnpPasswordInput type="password" [formField]="form.password" />
+          <input mgInput mgnpPasswordInput type="password" [formField]="form.password" />
           <button mgButton variant="ghost" mgnpPasswordToggle>
             <ng-icon [name]="password.state().visible() ? 'heroEyeSlashMini' : 'heroEyeMini'" />
           </button>
@@ -101,14 +101,14 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
       <div mgnpFormField>
         <div mgnpInputGroup>
           <div mgnpInputGroupAddon><p mgnpLabel>Birth date</p></div>
-          <input mgnpInput type="date" [formField]="form.birthDate" />
+          <input mgInput type="date" [formField]="form.birthDate" />
         </div>
         <p mgnpError>This field is required.</p>
       </div>
       <div mgnpFormField>
         <div mgnpInputGroup>
           <div mgnpInputGroupAddon><p mgnpLabel>+33</p></div>
-          <input mgnpInput placeholder="6.12.34.56.78" [formField]="form.phoneNumber" />
+          <input mgInput placeholder="6.12.34.56.78" [formField]="form.phoneNumber" />
           <div mgnpInputGroupAddon><ng-icon name="heroPhoneMini" /></div>
         </div>
         <p mgnpError mgnpErrorValidator="pattern">The phone number must have the french phone number form.</p>
@@ -143,7 +143,7 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
       <div mgnpFormField type="toggle">
         <div class="flex items-center justify-between gap-2">
           <span mgnpLabel>I agree that some data can be sent to third-party services.</span>
-          <span mgnpCheckbox [formField]="form.acceptTelemetry">
+          <span mgCheckbox [formField]="form.acceptTelemetry">
             @if (form.acceptTelemetry().value() === true) {
               <ng-icon name="heroCheckMini" />
             }
@@ -154,8 +154,8 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
       <div mgnpFormField type="toggle">
         <div class="flex items-center justify-between gap-2">
           <span mgnpLabel>Subscribe to the newsletter</span>
-          <button mgnpSwitch [formField]="form.acceptNewsletter">
-            <span mgnpSwitchThumb></span>
+          <button mgSwitch [formField]="form.acceptNewsletter">
+            <span mgSwitchThumb></span>
           </button>
         </div>
       </div>

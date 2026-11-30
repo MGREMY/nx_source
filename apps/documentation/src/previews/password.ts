@@ -1,5 +1,5 @@
 import { MgButton } from '@mgremy/ng-primitives/button';
-import { MgnpInput } from '@mgremy/ng-primitives/input';
+import { MgInput } from '@mgremy/ng-primitives/input';
 import { MgnpPassword, MgnpPasswordInput, MgnpPasswordToggle } from '@mgremy/ng-primitives/password';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -8,11 +8,11 @@ import { heroEyeMini, heroEyeSlashMini } from '@ng-icons/heroicons/mini';
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [MgnpPassword, MgnpPasswordInput, MgnpPasswordToggle, MgnpInput, MgButton, NgIcon],
+  imports: [MgnpPassword, MgnpPasswordInput, MgnpPasswordToggle, MgInput, MgButton, NgIcon],
   template: `
     <div mgnpPassword #password="mgnpPassword">
       <input
-        mgnpInput
+        mgInput
         mgnpPasswordInput
         placeholder="Enter your password"
         type="password"

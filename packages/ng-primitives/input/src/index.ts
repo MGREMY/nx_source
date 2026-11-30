@@ -1,1 +1,1 @@
-export * from './lib/mgnp-input/mgnp-input';
+export * from './lib/mg-input/mg-input';

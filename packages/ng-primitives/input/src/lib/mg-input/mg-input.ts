@@ -1,35 +1,32 @@
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { createMgConfig } from '@mgremy/ng-primitives';
+import { input as inputRecipe, type InputVariant } from '@mgremy/styles';
 import { injectInputState, NgpInput, provideInputState } from 'ng-primitives/input';
 
-import { Directive, input } from '@angular/core';
+import { computed, Directive, input } from '@angular/core';
 
-export type MgnpInputCva = {
-  variant: 'default';
+export type MgInputConfig = {
+  variant: InputVariant;
 };
 
-export const [mgnpInputVariants, provideMgnpInputConfig, injectMgnpInputConfig] =
-  createMgnpComponent<MgnpInputCva>('input', { variant: 'default' });
+export const [provideMgInputConfig, injectMgInputConfig] = createMgConfig<MgInputConfig>('input', {
+  variant: 'default',
+});
 
 @Directive({
-  selector: '[mgnpInput]',
+  selector: '[mgInput]',
   providers: [provideInputState()],
-  hostDirectives: [
-    {
-      directive: NgpInput,
-      inputs: ['disabled:disabled'],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpInput',
+  host: {
+    'data-mg-slot': 'input',
+    '[class]': 'classes()',
+  },
+  hostDirectives: [{ directive: NgpInput, inputs: ['disabled'] }],
+  exportAs: 'mgInput',
 })
-export class MgnpInput {
-  readonly config = injectMgnpInputConfig();
+export class MgInput {
+  readonly config = injectMgInputConfig();
   readonly state = injectInputState();
 
-  readonly variant = input<MgnpInputCva['variant']>(this.config.variant);
+  readonly variant = input<InputVariant>(this.config.variant);
 
-  constructor() {
-    classes(() => mgnpInputVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => inputRecipe({ variant: this.variant() }));
 }
