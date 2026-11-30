@@ -1,44 +1,35 @@
-import { MgnpNumberField, MgnpNumberFieldCva } from '../mgnp-number-field/mgnp-number-field';
+import { MgNumberField } from '../mg-number-field/mg-number-field';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { numberFieldInput } from '@mgremy/styles';
 import {
   injectNumberFieldInputState,
   NgpNumberFieldInput,
   provideNumberFieldInputState,
 } from 'ng-primitives/number-field';
 
-import { Directive, inject } from '@angular/core';
-
-export type MgnpNumberFieldInputCva = MgnpNumberFieldCva;
-
-export const [
-  mgnpNumberFieldInputVariants,
-  provideMgnpNumberFieldInputConfig,
-  injectMgnpNumberFieldInputConfig,
-] = createMgnpComponent<MgnpNumberFieldInputCva>('number-field-input', { variant: 'default' });
+import { computed, Directive, inject } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpNumberFieldInput]',
+  selector: '[mgNumberFieldInput]',
   providers: [provideNumberFieldInputState()],
+  host: {
+    'data-mg-slot': 'number-field-input',
+    '[class]': 'classes()',
+  },
   hostDirectives: [
     {
       directive: NgpNumberFieldInput,
-      inputs: ['ngpNumberFieldInputAllowWheelScrub:mgnpNumberFieldInputAllowWheelScrub'],
-      outputs: [],
+      inputs: ['ngpNumberFieldInputAllowWheelScrub:mgNumberFieldInputAllowWheelScrub'],
     },
   ],
-  exportAs: 'mgnpNumberFieldInput',
+  exportAs: 'mgNumberFieldInput',
 })
-export class MgnpNumberFieldInput {
-  private readonly _numberField = inject(MgnpNumberField);
-
-  readonly config = injectMgnpNumberFieldInputConfig();
+export class MgNumberFieldInput {
+  private readonly _numberField = inject(MgNumberField);
   readonly state = injectNumberFieldInputState();
 
+  /** Variant of the numberField: the part follows it */
   readonly variant = this._numberField.variant;
 
-  constructor() {
-    classes(() => mgnpNumberFieldInputVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => numberFieldInput({ variant: this.variant() }));
 }

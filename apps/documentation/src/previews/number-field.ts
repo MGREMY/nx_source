@@ -1,23 +1,23 @@
 import {
-  MgnpNumberField,
-  MgnpNumberFieldCva,
-  MgnpNumberFieldDecrement,
-  MgnpNumberFieldIncrement,
-  MgnpNumberFieldInput,
+  MgNumberField,
+  MgNumberFieldConfig,
+  MgNumberFieldDecrement,
+  MgNumberFieldIncrement,
+  MgNumberFieldInput,
 } from '@mgremy/ng-primitives/number-field';
 
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [MgnpNumberField, MgnpNumberFieldInput, MgnpNumberFieldIncrement, MgnpNumberFieldDecrement],
+  imports: [MgNumberField, MgNumberFieldInput, MgNumberFieldIncrement, MgNumberFieldDecrement],
   template: `
     <div class="flex flex-col gap-2 w-full items-center justify-center">
       @for (variant of _variants; track $index) {
         <span>{{ variant }}</span>
-        <div mgnpNumberField [variant]="variant">
-          <button mgnpNumberFieldDecrement>-</button>
-          <input mgnpNumberFieldInput />
-          <button mgnpNumberFieldIncrement>+</button>
+        <div mgNumberField [variant]="variant">
+          <button mgNumberFieldDecrement>-</button>
+          <input mgNumberFieldInput />
+          <button mgNumberFieldIncrement>+</button>
         </div>
       }
     </div>
@@ -32,5 +32,5 @@ export default class NumberField {
     'success',
     'warning',
     'danger',
-  ] as MgnpNumberFieldCva['variant'][];
+  ] as MgNumberFieldConfig['variant'][];
 }

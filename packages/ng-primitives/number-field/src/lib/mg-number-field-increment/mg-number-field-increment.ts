@@ -1,46 +1,30 @@
-import { MgnpNumberField, MgnpNumberFieldCva } from '../mgnp-number-field/mgnp-number-field';
+import { MgNumberField } from '../mg-number-field/mg-number-field';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { numberFieldIncrement } from '@mgremy/styles';
 import {
   injectNumberFieldIncrementState,
   NgpNumberFieldIncrement,
   provideNumberFieldIncrementState,
 } from 'ng-primitives/number-field';
 
-import { Directive, inject } from '@angular/core';
-
-export type MgnpNumberFieldIncrementCva = MgnpNumberFieldCva;
-
-export const [
-  mgnpNumberFieldIncrementVariants,
-  provideMgnpNumberFieldIncrementConfig,
-  injectMgnpNumberFieldIncrementConfig,
-] = createMgnpComponent<MgnpNumberFieldIncrementCva>('number-field-increment', {
-  variant: 'default',
-});
+import { computed, Directive, inject } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpNumberFieldIncrement]',
+  selector: '[mgNumberFieldIncrement]',
   providers: [provideNumberFieldIncrementState()],
-  hostDirectives: [
-    {
-      directive: NgpNumberFieldIncrement,
-      inputs: [],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpNumberFieldIncrement',
+  host: {
+    'data-mg-slot': 'number-field-increment',
+    '[class]': 'classes()',
+  },
+  hostDirectives: [NgpNumberFieldIncrement],
+  exportAs: 'mgNumberFieldIncrement',
 })
-export class MgnpNumberFieldIncrement {
-  private readonly _numberField = inject(MgnpNumberField);
-
-  readonly config = injectMgnpNumberFieldIncrementConfig();
+export class MgNumberFieldIncrement {
+  private readonly _numberField = inject(MgNumberField);
   readonly state = injectNumberFieldIncrementState();
 
+  /** Variant of the numberField: the part follows it */
   readonly variant = this._numberField.variant;
 
-  constructor() {
-    classes(() => mgnpNumberFieldIncrementVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => numberFieldIncrement({ variant: this.variant() }));
 }

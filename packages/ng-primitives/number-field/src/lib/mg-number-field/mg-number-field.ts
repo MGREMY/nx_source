@@ -1,5 +1,5 @@
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { createMgConfig } from '@mgremy/ng-primitives';
+import { numberField, type NumberFieldVariant } from '@mgremy/styles';
 import {
   injectNumberFieldState,
   NgpNumberField,
@@ -7,52 +7,54 @@ import {
 } from 'ng-primitives/number-field';
 import { ChangeFn, provideValueAccessor, TouchedFn } from 'ng-primitives/utils';
 
-import { Directive, input } from '@angular/core';
+import { computed, Directive, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ControlValueAccessor } from '@angular/forms';
 
-export type MgnpNumberFieldCva = {
-  variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+export type MgNumberFieldConfig = {
+  variant: NumberFieldVariant;
 };
 
-export const [mgnpNumberFieldVariants, provideMgnpNumberFieldConfig, injectMgnpNumberFieldConfig] =
-  createMgnpComponent<MgnpNumberFieldCva>('number-field', { variant: 'default' });
+export const [provideMgNumberFieldConfig, injectMgNumberFieldConfig] =
+  createMgConfig<MgNumberFieldConfig>('number-field', { variant: 'default' });
 
 @Directive({
-  selector: '[mgnpNumberField]',
-  providers: [provideNumberFieldState(), provideValueAccessor(MgnpNumberField)],
+  selector: '[mgNumberField]',
+  providers: [provideNumberFieldState(), provideValueAccessor(MgNumberField)],
   host: {
+    'data-mg-slot': 'number-field',
+    '[class]': 'classes()',
     '(focusout)': 'onTouchedFn?.()',
   },
   hostDirectives: [
     {
       directive: NgpNumberField,
       inputs: [
-        'ngpNumberFieldValue:mgnpNumberFieldValue',
-        'ngpNumberFieldMin:mgnpNumberFieldMin',
-        'ngpNumberFieldMax:mgnpNumberFieldMax',
-        'ngpNumberFieldStep:mgnpNumberFieldStep',
-        'ngpNumberFieldLargeStep:mgnpNumberFieldLargeStep',
-        'ngpNumberFieldDisabled:mgnpNumberFieldDisabled',
-        'ngpNumberFieldReadonly:mgnpNumberFieldReadonly',
+        'ngpNumberFieldValue:mgNumberFieldValue',
+        'ngpNumberFieldMin:mgNumberFieldMin',
+        'ngpNumberFieldMax:mgNumberFieldMax',
+        'ngpNumberFieldStep:mgNumberFieldStep',
+        'ngpNumberFieldLargeStep:mgNumberFieldLargeStep',
+        'ngpNumberFieldDisabled:mgNumberFieldDisabled',
+        'ngpNumberFieldReadonly:mgNumberFieldReadonly',
       ],
-      outputs: ['ngpNumberFieldValueChange:mgnpNumberFieldValueChange'],
+      outputs: ['ngpNumberFieldValueChange:mgNumberFieldValueChange'],
     },
   ],
-  exportAs: 'mgnpNumberField',
+  exportAs: 'mgNumberField',
 })
-export class MgnpNumberField implements ControlValueAccessor {
-  readonly config = injectMgnpNumberFieldConfig();
+export class MgNumberField implements ControlValueAccessor {
+  readonly config = injectMgNumberFieldConfig();
   readonly state = injectNumberFieldState();
 
-  readonly variant = input<MgnpNumberFieldCva['variant']>(this.config.variant);
+  readonly variant = input<NumberFieldVariant>(this.config.variant);
+
+  protected readonly classes = computed(() => numberField({ variant: this.variant() }));
 
   protected onChangeFn?: ChangeFn<number | null>;
   protected onTouchedFn?: TouchedFn;
 
   constructor() {
-    classes(() => mgnpNumberFieldVariants({ variant: this.variant() }));
-
     this.state()
       .valueChange.pipe(takeUntilDestroyed())
       .subscribe((value) => this.onChangeFn?.(value));
