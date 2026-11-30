@@ -25,23 +25,23 @@ interface ContentAttributes {
   template: `
     @if (!sidebarOpen()) {
       <button
-        class="absolute w-6 h-6 left-4 top-16 inline-flex lg:hidden items-center justify-center cursor-pointer"
+        class="absolute top-16 left-4 inline-flex h-6 w-6 cursor-pointer items-center justify-center lg:hidden"
         (click)="toggleSidebar()">
         <ng-icon name="heroBars3BottomLeft" />
       </button>
     }
 
     <div
-      class="flex min-h-[calc(100dvh-(--spacing(16)))] max-h-[calc(100dvh-(--spacing(16)))] divide-x divide-border px-6 pt-6 lg:pt-3 pb-0 gap-8">
-      <aside class="sticky left-0 hidden z-1 pr-2 lg:inline-block w-sm shrink-0 overflow-y-scroll">
+      class="flex max-h-[calc(100dvh-(--spacing(16)))] min-h-[calc(100dvh-(--spacing(16)))] gap-8 divide-x divide-border px-6 pt-6 pb-0 lg:pt-3">
+      <aside class="sticky left-0 z-1 hidden w-sm shrink-0 overflow-y-scroll pr-2 lg:inline-block">
         <app-sidebar
           [(isOpen)]="sidebarOpen"
           [tree]="sidebarTree" />
       </aside>
 
-      <main class="flex gap-6 min-h-0 min-w-0 w-full">
+      <main class="flex min-h-0 w-full min-w-0 gap-6">
         <article
-          class="prose dark:prose-invert max-w-none min-w-0 flex-auto overflow-y-scroll scrollbar-none"
+          class="prose max-w-none min-w-0 flex-auto scrollbar-none overflow-y-scroll dark:prose-invert"
           data-page-content
           appHeadingAnchor
           appSourceLink
@@ -56,7 +56,7 @@ interface ContentAttributes {
 
         <app-quick-links
           #quickLinks="appQuickLinks"
-          class="hidden xl:inline-block w-56 shrink-0" />
+          class="hidden w-56 shrink-0 xl:inline-block" />
       </main>
     </div>
   `,

@@ -1,15 +1,15 @@
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
-
-import { Directive, input } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ControlValueAccessor } from '@angular/forms';
 import {
   injectPaginationState,
   NgpPagination,
   providePaginationState,
 } from 'ng-primitives/pagination';
 import { ChangeFn, provideValueAccessor, TouchedFn } from 'ng-primitives/utils';
+
+import { Directive, input } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ControlValueAccessor } from '@angular/forms';
 
 export type MgnpPaginationCva = {
   variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';

@@ -12,13 +12,13 @@ type ComponentGroup = {
   selector: 'app-css-content',
   imports: [NgClass],
   template: `
-    <div class="flex flex-col grow">
+    <div class="flex grow flex-col">
       @if (selectedMetadata() && selectedMetadata()!.length > 1) {
         <div
-          class="flex flex-row justify-around border-b border-b-border overflow-x-auto transition-colors">
+          class="flex flex-row justify-around overflow-x-auto border-b border-b-border transition-colors">
           @for (componentGroup of selectedMetadata(); track componentGroup.name) {
             <button
-              class="w-full min-w-32 items-center py-2 border-b hover:cursor-pointer hover:bg-muted/10 transition-colors"
+              class="w-full min-w-32 items-center border-b py-2 transition-colors hover:cursor-pointer hover:bg-muted/10"
               [ngClass]="{
                 'border-accent text-accent': selectedStyle() === componentGroup.name,
                 'border-transparent text-default-foreground/75':
@@ -31,14 +31,14 @@ type ComponentGroup = {
         </div>
       }
       <div
-        class="*:pb-0 *:mb-0 *:mt-0 transition-[max-height]"
+        class="transition-[max-height] *:mt-0 *:mb-0 *:pb-0"
         [ngClass]="{
           'max-h-48 overflow-y-clip': isOpen() === false,
           'max-h-128 overflow-y-auto': isOpen() === true,
         }"
         [innerHTML]="style()"></div>
       <button
-        class="w-full items-center rounded-b-md h-8 bg-muted/10 hover:cursor-pointer transition-colors"
+        class="h-8 w-full items-center rounded-b-md bg-muted/10 transition-colors hover:cursor-pointer"
         (click)="isOpen.update((x) => !x)">
         {{ isOpen() === false ? 'Show all' : 'Collapse' }}
       </button>

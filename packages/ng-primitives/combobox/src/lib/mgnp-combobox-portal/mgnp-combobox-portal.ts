@@ -1,5 +1,6 @@
-import { Directive } from '@angular/core';
 import { NgpComboboxPortal } from 'ng-primitives/combobox';
+
+import { Directive } from '@angular/core';
 
 @Directive({
   selector: '[mgnpComboboxPortal]',

@@ -1,8 +1,8 @@
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
+import { injectAccordionState, NgpAccordion, provideAccordionState } from 'ng-primitives/accordion';
 
 import { Directive, input } from '@angular/core';
-import { injectAccordionState, NgpAccordion, provideAccordionState } from 'ng-primitives/accordion';
 
 export type MgnpAccordionCva = {
   variant: 'default';

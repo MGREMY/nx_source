@@ -8,33 +8,33 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink, MgnpButton],
   template: `
     <main class="flex flex-col items-center p-6">
-      <div class="grid grid-cols-1 w-full gap-6 lg:gap-0 lg:w-3/4 lg:grid-cols-2">
+      <div class="grid w-full grid-cols-1 gap-6 lg:w-3/4 lg:grid-cols-2 lg:gap-0">
         <div class="flex flex-col items-center justify-center gap-6">
-          <h1 class="font-bold text-4xl sm:text-6xl text-primary">@mgremy</h1>
+          <h1 class="text-4xl font-bold text-primary sm:text-6xl">@mgremy</h1>
           <ul class="list-inside">
             <li>
-              <span class="text-accent font-semibold">
+              <span class="font-semibold text-accent">
                 {{ componentCount }}+ styled components
               </span>
               - Built on headless
-              <span class="italic font-bold">ng-primitives</span>
+              <span class="font-bold italic">ng-primitives</span>
             </li>
             <li>
-              <span class="text-accent font-semibold">Tailwindcss 4</span>
+              <span class="font-semibold text-accent">Tailwindcss 4</span>
               - Fully themed with CSS custom properties
             </li>
             <li>
-              <span class="text-accent font-semibold">Accessible by default</span>
+              <span class="font-semibold text-accent">Accessible by default</span>
               - WAI-ARIA compliant via
-              <span class="italic font-bold">ng-primitives</span>
+              <span class="font-bold italic">ng-primitives</span>
             </li>
             <li>
-              <span class="text-accent font-semibold">Zoneless ready</span>
+              <span class="font-semibold text-accent">Zoneless ready</span>
               - Build for Angular's future
             </li>
           </ul>
         </div>
-        <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+        <div class="flex flex-col items-center justify-center gap-6 md:flex-row">
           <a
             mgnpButton
             size="lg"
@@ -42,7 +42,7 @@ import { RouterLink } from '@angular/router';
             [routerLink]="['/', 'documentation', 'core']">
             Get Started
           </a>
-          <div class="flex flex-col sm:flex-row gap-4">
+          <div class="flex flex-col gap-4 sm:flex-row">
             <a
               mgnpButton
               size="lg"

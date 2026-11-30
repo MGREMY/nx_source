@@ -30,9 +30,9 @@ directive:
 
 ```typescript
 import { MgnpButton } from '@mgremy/ng-primitives/button';
+import { NgpButton } from 'ng-primitives/button';
 
 import { Component } from '@angular/core';
-import { NgpButton } from 'ng-primitives/button';
 
 @Component({
   imports: [NgpButton, MgnpButton],

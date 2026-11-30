@@ -3,13 +3,13 @@ import { AppCssContent } from './components/app-css-content';
 import { AppExamples } from './components/app-examples';
 import { AppMetadata } from './components/app-metadata';
 import { AppPreview } from './components/app-preview';
+
 import {
   provideConfig,
   provideEnvironmentConfig,
   provideStorageConfig,
   provideThemeConfig,
 } from '@mgremy/core';
-import { langInterceptor } from '@mgremy/core/interceptors';
 
 import { provideNgIconsConfig } from '@ng-icons/core';
 
@@ -35,7 +35,7 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(),
     provideClientHydration(),
     provideBrowserGlobalErrorListeners(),
-    provideHttpClient(withFetch(), withInterceptors([langInterceptor, requestContextInterceptor])),
+    provideHttpClient(withFetch(), withInterceptors([requestContextInterceptor])),
     provideFileRouter(withComponentInputBinding()),
     provideContent(withMarkdownRenderer(), withShikiHighlighter()),
     provideNgIconsConfig({

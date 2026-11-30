@@ -1,12 +1,12 @@
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
-
-import { Directive, input } from '@angular/core';
 import {
   injectFormFieldState,
   NgpFormField,
   provideFormFieldState,
 } from 'ng-primitives/form-field';
+
+import { Directive, input } from '@angular/core';
 
 export type MgnpFormFieldCva = {
   variant: 'default';

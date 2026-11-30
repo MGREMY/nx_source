@@ -1,9 +1,10 @@
 import { MgnpCombobox, MgnpComboboxCva } from '../mgnp-combobox/mgnp-combobox';
+
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
+import { NgpComboboxOption } from 'ng-primitives/combobox';
 
 import { Directive, inject } from '@angular/core';
-import { NgpComboboxOption } from 'ng-primitives/combobox';
 
 export type MgnpComboboxOptionCva = MgnpComboboxCva;
 

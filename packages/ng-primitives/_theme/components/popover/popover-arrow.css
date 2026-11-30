@@ -2,8 +2,8 @@
   .mgnp-popover-arrow {
     @apply absolute rotate-45;
     @apply pointer-events-none;
-    @apply w-2 h-2;
-    @apply border rounded-xs;
+    @apply h-2 w-2;
+    @apply rounded-xs border;
 
     @variant data-[placement=top] {
       @apply top-[calc(100%-5px)];

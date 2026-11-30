@@ -3,9 +3,9 @@
     --mgnp-rotate-icon: 0deg;
 
     @apply mgnp-focus;
-    @apply flex justify-between items-center;
+    @apply flex items-center justify-between;
     @apply shadow-none;
-    @apply font-medium text-base;
+    @apply text-base font-medium;
 
     ng-icon {
       @apply motion-safe:transition-transform;
@@ -25,7 +25,7 @@
 
   /* Orientation */
   .mgnp-accordion-trigger-orientation-vertical {
-    @apply w-full h-11 py-0 px-4;
+    @apply h-11 w-full px-4 py-0;
     @apply not-group-last/mgnp-accordion-item:border-b;
   }
 
@@ -33,7 +33,7 @@
     writing-mode: sideways-lr;
     text-orientation: sideways;
 
-    @apply w-11 h-full py-0 px-4;
+    @apply h-full w-11 px-4 py-0;
     @apply not-group-last/mgnp-accordion-item:border-r;
   }
 }

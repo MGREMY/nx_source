@@ -1,6 +1,6 @@
 @layer components {
   .mgnp-number-field {
-    @apply flex flex-row w-full;
+    @apply flex w-full flex-row;
     @apply rounded-lg;
     @apply bg-default;
 
@@ -8,11 +8,11 @@
       @apply border-t border-b;
 
       @variant first {
-        @apply border-l rounded-l-lg;
+        @apply rounded-l-lg border-l;
       }
 
       @variant last {
-        @apply border-r rounded-r-lg;
+        @apply rounded-r-lg border-r;
       }
     }
   }

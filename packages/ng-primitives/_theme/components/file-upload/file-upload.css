@@ -4,7 +4,7 @@
     @apply inline-block;
     @apply cursor-pointer;
     @apply px-8 py-4;
-    @apply border border-dashed rounded-lg;
+    @apply rounded-lg border border-dashed;
   }
 
   /* Variant */

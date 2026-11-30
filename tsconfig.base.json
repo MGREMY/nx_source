@@ -5,12 +5,11 @@
     "sourceMap": true,
     "declaration": false,
     "moduleResolution": "bundler",
-    "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "esnext",
     "module": "esnext",
-    "lib": ["dom", "es2022"],
+    "lib": ["dom", "es2023"],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "paths": {
@@ -49,14 +48,14 @@
       ],
       "@mgremy/core": ["./packages/core/src/index.ts"],
       "@mgremy/core/guards": ["./packages/core/guards/src/index.ts"],
-      "@mgremy/core/interceptors": ["./packages/core/interceptors/src/index.ts"],
       "@mgremy/core/models": ["./packages/core/models/src/index.ts"],
       "@mgremy/core/pipes": ["./packages/core/pipes/src/index.ts"],
       "@mgremy/core/resolvers": ["./packages/core/resolvers/src/index.ts"],
       "@mgremy/core/types": ["./packages/core/types/src/index.ts"],
       "@mgremy/core/utils": ["./packages/core/utils/src/index.ts"],
       "@mgremy/plugin": ["./packages/plugin/src/index.ts"],
-      "@mgremy/nx-source-plugin": ["./tools/nx-source-plugin/src/index.ts"]
+      "@mgremy/nx-source-plugin": ["./tools/nx-source-plugin/src/index.ts"],
+      "@mgremy/core/validators": ["./packages/core/validators/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

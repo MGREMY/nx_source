@@ -1,8 +1,8 @@
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
+import { NgpToast } from 'ng-primitives/toast';
 
 import { Directive, input } from '@angular/core';
-import { NgpToast } from 'ng-primitives/toast';
 
 export type MgnpToastCva = {
   variant: 'default';

@@ -2,7 +2,7 @@
   .mgnp-breadcrumb-ellipsis {
     @apply mgnp-focus;
     @apply inline-flex items-center justify-center;
-    @apply w-4 h-4;
+    @apply h-4 w-4;
     @apply rounded-lg;
 
     ng-icon {

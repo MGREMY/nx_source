@@ -6,9 +6,9 @@
     @apply box-border;
     @apply p-1;
     @apply mt-1;
-    @apply min-w-fit w-(--ngp-combobox-width);
+    @apply w-(--ngp-combobox-width) min-w-fit;
     @apply max-h-60;
-    @apply border rounded-lg;
+    @apply rounded-lg border;
     @apply shadow-lg;
 
     @variant data-enter {

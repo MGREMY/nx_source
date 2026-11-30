@@ -11,7 +11,7 @@
 
   /* Mode */
   .mgnp-dialog-mode-modal {
-    @apply max-w-8/12 max-h-8/12;
+    @apply max-h-8/12 max-w-8/12;
     @apply rounded-md;
 
     @variant data-enter {
@@ -24,7 +24,7 @@
   }
 
   .mgnp-dialog-mode-drawer {
-    @apply max-w-8/12 h-full;
+    @apply h-full max-w-8/12;
 
     @variant data-enter {
       @apply animate-mg-show-x;

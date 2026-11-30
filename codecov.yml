@@ -1,0 +1,5 @@
+# Each project is uploaded with its own flag (see .github/workflows/reusable_codecov.yml). A pull request only tests
+# the affected projects: the last coverage of the others is carried forward.
+flag_management:
+  default_rules:
+    carryforward: true

@@ -1,5 +1,5 @@
 import { environment } from '../environments/environment';
-import { routes } from './app.routes';
+import { appRoutes } from './app.routes';
 
 import {
   provideAuthConfig,
@@ -9,33 +9,37 @@ import {
   provideThemeConfig,
   provideTranslationConfig,
 } from '@mgremy/core';
-import { authInterceptor, langInterceptor } from '@mgremy/core/interceptors';
 
 import { provideNgIconsConfig } from '@ng-icons/core';
 
-import { provideHttpClient, withInterceptors, withXsrfConfiguration } from '@angular/common/http';
-import { ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
+import { provideHttpClient, withXsrfConfiguration } from '@angular/common/http';
+import {
+  ApplicationConfig,
+  provideBrowserGlobalErrorListeners,
+  provideZonelessChangeDetection,
+} from '@angular/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZonelessChangeDetection(),
+    provideBrowserGlobalErrorListeners(),
+    // The BFF session is a cookie: the anti-forgery header is required on unsafe requests
     provideHttpClient(
       withXsrfConfiguration({
         headerName: 'X-XSRF-TOKEN',
         cookieName: 'XSRF-TOKEN',
-      }),
-      withInterceptors([authInterceptor, langInterceptor])
+      })
     ),
-    provideRouter(routes, withComponentInputBinding()),
+    provideRouter(appRoutes, withComponentInputBinding()),
     provideNgIconsConfig({
       size: '16px',
     }),
-    provideConfig(),
-    provideThemeConfig(),
-    provideAuthConfig(),
     provideEnvironmentConfig({ value: environment }),
+    provideConfig(),
     provideStorageConfig(),
+    provideThemeConfig(),
     provideTranslationConfig(),
+    provideAuthConfig(),
   ],
 };

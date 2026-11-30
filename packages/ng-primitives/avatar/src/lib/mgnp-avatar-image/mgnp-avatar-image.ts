@@ -1,13 +1,14 @@
 import { MgnpAvatar, MgnpAvatarCva } from '../mgnp-avatar/mgnp-avatar';
+
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
-
-import { Directive, inject } from '@angular/core';
 import {
   injectAvatarImageState,
   NgpAvatarImage,
   provideAvatarImageState,
 } from 'ng-primitives/avatar';
+
+import { Directive, inject } from '@angular/core';
 
 export type MgnpAvatarImageCva = MgnpAvatarCva;
 

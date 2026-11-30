@@ -1,5 +1,6 @@
 import { MgnpNavbarContent } from '../mgnp-navbar-content/mgnp-navbar-content';
 import { MgnpNavbar, MgnpNavbarCva } from '../mgnp-navbar/mgnp-navbar';
+
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
 

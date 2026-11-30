@@ -51,25 +51,25 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
           </ul>
         </div>
 
-        <div class="flex flex-row flex-1 md:flex-none items-center justify-end gap-4">
+        <div class="flex flex-1 flex-row items-center justify-end gap-4 md:flex-none">
           <a
-            class="inline-flex items-center cursor-pointer"
+            class="inline-flex cursor-pointer items-center"
             href="https://github.com/mgremy/nx_source"
             target="_blank">
             <ng-icon name="octMarkGithub" />
           </a>
           <button
-            class="inline-flex items-center cursor-pointer"
+            class="inline-flex cursor-pointer items-center"
             (click)="toggleTheme()">
             <ng-icon
               name="heroSun"
-              class="dark:hidden! inline-block!" />
+              class="inline-block! dark:hidden!" />
             <ng-icon
               name="heroMoon"
               class="hidden! dark:inline-block!" />
           </button>
           <button
-            class="md:hidden! inline-flex items-center cursor-pointer"
+            class="inline-flex cursor-pointer items-center md:hidden!"
             (click)="navbarContent.toggle()">
             <ng-icon name="heroBars4" />
           </button>
@@ -87,9 +87,6 @@ export class AppComponent {
   private readonly _themeService = inject(THEME_SERVICE);
 
   toggleTheme(): void {
-    const currentTheme = this._themeService.getTheme();
-
-    if (currentTheme === 'light') this._themeService.setTheme('dark');
-    else if (currentTheme === 'dark') this._themeService.setTheme('light');
+    this._themeService.toggle();
   }
 }

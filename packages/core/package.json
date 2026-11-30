@@ -1,21 +1,22 @@
 {
   "name": "@mgremy/core",
   "version": "0.23.1",
-  "license": "Apache-2.0",
-  "publishConfig": {
-    "access": "public"
-  },
   "repository": {
     "url": "https://github.com/MGREMY/nx_source"
   },
+  "license": "Apache-2.0",
+  "sideEffects": false,
   "peerDependencies": {
+    "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
+    "@angular/forms": "^22.0.0",
+    "@angular/router": "^22.0.0",
     "@ngx-translate/core": "^18.0.0",
     "@ngx-translate/http-loader": "^18.0.0",
-    "angular-oauth2-oidc": "^22.0.0",
-    "jwt-decode": "^4.0.0",
     "rxjs": "^7.8.0",
     "zod": "^4.4.3"
   },
-  "sideEffects": false
+  "publishConfig": {
+    "access": "public"
+  }
 }

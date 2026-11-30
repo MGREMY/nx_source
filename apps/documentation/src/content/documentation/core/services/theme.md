@@ -20,12 +20,18 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-This is the default **THEME_SERVICE** provider :
+> **provideThemeConfig()** requires **provideStorageConfig()**: the chosen theme is stored.
+
+An app initializer applies the theme before the first render. Without a stored choice, the system
+preference (`prefers-color-scheme`) is used. The **dark** theme toggles the `dark` class on
+`<html>`.
+
+## Usage
 
 ```typescript
-export function provideThemeConfig(options?: {
-  service?: Type<IThemeService>;
-}): (Provider | EnvironmentProviders)[] {
-  return [{ provide: THEME_SERVICE, useClass: options?.service ?? ThemeService }];
-}
+const themeService = inject(THEME_SERVICE);
+
+themeService.theme(); // Signal<'light' | 'dark'>
+themeService.setTheme('dark');
+themeService.toggle();
 ```

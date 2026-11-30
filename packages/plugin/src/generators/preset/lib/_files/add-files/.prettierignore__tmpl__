@@ -1,0 +1,8 @@
+# Add files here to ignore them from prettier formatting
+/dist
+/tmp
+/coverage
+/.nx
+/.angular
+pnpm-lock.yaml
+dependency-graph.svg

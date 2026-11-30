@@ -50,3 +50,6 @@ __screenshots__/
 .nx/self-healing
 .nx/migrate-runs
 vitest.config.*.timestamp*
+
+# Dependency graph generation
+dependency-graph.svg

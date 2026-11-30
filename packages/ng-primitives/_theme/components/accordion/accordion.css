@@ -1,6 +1,6 @@
 @layer components {
   .mgnp-accordion {
-    @apply border rounded-lg;
+    @apply rounded-lg border;
     @apply shadow-sm;
   }
 
@@ -16,6 +16,6 @@
   }
 
   .mgnp-accordion-orientation-horizontal {
-    @apply flex flex-row h-full max-h-96;
+    @apply flex h-full max-h-96 flex-row;
   }
 }

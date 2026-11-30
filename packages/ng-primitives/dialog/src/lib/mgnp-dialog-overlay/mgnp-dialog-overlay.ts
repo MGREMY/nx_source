@@ -1,12 +1,12 @@
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
-
-import { Directive, input } from '@angular/core';
 import {
   injectDialogOverlayState,
   NgpDialogOverlay,
   provideDialogOverlayState,
 } from 'ng-primitives/dialog';
+
+import { Directive, input } from '@angular/core';
 
 export type MgnpDialogOverlayCva = {
   variant: 'default';

@@ -2,41 +2,77 @@ name: PR check
 
 on:
   pull_request:
+  # Gives Codecov the coverage of main to compare the pull requests with
+  push:
+    branches: [main]
 
 permissions:
   contents: read
 
-concurrency: ${{ github.ref }}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   main:
-    name: lint & build
+    name: Format, lint, test & build the code
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # nx-set-shas looks for the last successful run on main
+      actions: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
+      # Version read from the "packageManager" field of package.json
       - name: Install pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 10
           run_install: false
 
       - name: Install NodeJS
         uses: actions/setup-node@v4
         with:
+          node-version-file: .nvmrc
           cache: 'pnpm'
 
       - name: Install dependencies
-        shell: bash
-        run: pnpm i --frozen-lockfile
+        run: pnpm install --frozen-lockfile
 
-      - name: Print Environment Info
-        shell: bash
-        run: pnpm exec nx report
+      - name: Check formatting
+        run: pnpm run format:check
 
-      - name: Lint, Build & Test
-        shell: bash
-        run: pnpm exec nx run-many --target=lint,build,test --all
+      - name: Check dependency rules
+        run: pnpm run lint:deps
+
+      # NX_BASE / NX_HEAD: the base of the pull request, or on main the last commit with a successful run
+      - name: Set the affected base and head
+        uses: nrwl/nx-set-shas@v5
+
+      - name: Lint & build the code
+        run: pnpm exec nx affected -t lint build
+
+      # Coverage settings: targetDefaults of nx.json (@angular/build:unit-test); reports land in coverage/
+      - name: Test the code
+        run: pnpm exec nx affected -t test --coverage
+
+      - name: Upload coverage
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: coverage
+          if-no-files-found: ignore
+
+  # Opt-in: set the repository variable CODECOV_ENABLED to "true" once the repository is linked on codecov.io.
+  codecov:
+    name: Codecov
+    needs: main
+    if: ${{ !cancelled() && vars.CODECOV_ENABLED == 'true' }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/reusable_codecov.yml

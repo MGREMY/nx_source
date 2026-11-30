@@ -1,10 +1,10 @@
 @layer components {
   .mgnp-loader {
-    @apply self-center mx-auto;
+    @apply mx-auto self-center;
   }
 
   .mgnp-loader-svg {
-    @apply w-8 h-8;
+    @apply h-8 w-8;
     @apply fill-primary;
     @apply animate-spin;
   }

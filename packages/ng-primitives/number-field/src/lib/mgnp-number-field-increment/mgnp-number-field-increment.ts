@@ -1,13 +1,14 @@
 import { MgnpNumberField, MgnpNumberFieldCva } from '../mgnp-number-field/mgnp-number-field';
+
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
-
-import { Directive, inject } from '@angular/core';
 import {
   injectNumberFieldIncrementState,
   NgpNumberFieldIncrement,
   provideNumberFieldIncrementState,
 } from 'ng-primitives/number-field';
+
+import { Directive, inject } from '@angular/core';
 
 export type MgnpNumberFieldIncrementCva = MgnpNumberFieldCva;
 

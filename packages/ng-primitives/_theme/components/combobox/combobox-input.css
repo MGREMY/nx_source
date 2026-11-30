@@ -1,6 +1,6 @@
 @layer components {
   .mgnp-combobox-input {
-    @apply w-full h-full;
+    @apply h-full w-full;
     @apply border-none;
     @apply outline-none;
     @apply bg-transparent;

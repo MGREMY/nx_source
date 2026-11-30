@@ -24,12 +24,12 @@ The recommended way of providing an **IEnvironment** is to use Angular's functio
 files depending on the current configuration (e.g. development / production). You can then import
 **environment.ts** and give it as a value.
 
-This is the default **ENVIRONMENT_VALUE** provider :
+The environment holds the build-time defaults:
 
 ```typescript
-export function provideEnvironmentConfig(options: {
-  value: IEnvironment;
-}): (Provider | EnvironmentProviders)[] {
-  return [{ provide: ENVIRONMENT_VALUE, useValue: options.value }];
+export interface IEnvironment {
+  production: boolean;
+  apiUrl: string;
+  defaultLanguage: string;
 }
 ```

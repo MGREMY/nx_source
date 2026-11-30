@@ -34,7 +34,7 @@
     }
 
     @variant data-range-end {
-      @apply rounded-r-md rounded-l-none;
+      @apply rounded-l-none rounded-r-md;
     }
 
     @variant data-range-start {

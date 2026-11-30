@@ -1,0 +1,38 @@
+import nx from '@nx/eslint-plugin';
+
+export default [
+  ...nx.configs['flat/base'],
+  ...nx.configs['flat/typescript'],
+  ...nx.configs['flat/javascript'],
+  {
+    ignores: ['**/dist', '**/node_modules', '**/.angular', '**/.nx', '**/tmp', '**/out-tsc'],
+  },
+  {
+    files: [
+      '**/*.ts',
+      '**/*.tsx',
+      '**/*.cts',
+      '**/*.mts',
+      '**/*.js',
+      '**/*.jsx',
+      '**/*.cjs',
+      '**/*.mjs',
+    ],
+    rules: {
+      // Layers, from the project tags: app -> shared -> core (finer, folder-level rules: dependency-cruiser.mjs)
+      '@nx/enforce-module-boundaries': [
+        'error',
+        {
+          enforceBuildableLibDependency: true,
+          allowCircularSelfDependency: true,
+          allow: ['^.*/eslint(\\.base)?\\.config\\.[cm]?js$', '^.*/tools/eslint/.*\\.config\\.[cm]?js$'],
+          depConstraints: [
+            { sourceTag: 'app', onlyDependOnLibsWithTags: ['shared', 'core'] },
+            { sourceTag: 'shared', onlyDependOnLibsWithTags: ['shared', 'core'] },
+            { sourceTag: 'core', onlyDependOnLibsWithTags: ['core'] },
+          ],
+        },
+      ],
+    },
+  },
+];

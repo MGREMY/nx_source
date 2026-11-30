@@ -1,6 +1,6 @@
 @layer components {
   .mgnp-combobox-button {
-    @apply inline-flex justify-between items-center;
+    @apply inline-flex items-center justify-between;
     @apply h-full;
     @apply bg-transparent;
     @apply border-none;

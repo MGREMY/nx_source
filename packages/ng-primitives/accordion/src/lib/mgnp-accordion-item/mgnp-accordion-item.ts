@@ -1,13 +1,14 @@
 import { MgnpAccordion, MgnpAccordionCva } from '../mgnp-accordion/mgnp-accordion';
+
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
-
-import { Directive, inject } from '@angular/core';
 import {
   injectAccordionItemState,
   NgpAccordionItem,
   provideAccordionItemState,
 } from 'ng-primitives/accordion';
+
+import { Directive, inject } from '@angular/core';
 
 export type MgnpAccordionItemCva = MgnpAccordionCva;
 

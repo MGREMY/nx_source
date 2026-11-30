@@ -7,7 +7,7 @@
 
       ul {
         @apply flex flex-row gap-4;
-        @apply mt-0 mx-4;
+        @apply mx-4 mt-0;
       }
     }
 

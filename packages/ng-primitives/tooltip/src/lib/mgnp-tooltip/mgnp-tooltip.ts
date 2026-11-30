@@ -1,8 +1,8 @@
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
+import { injectTooltipState, NgpTooltip, provideTooltipState } from 'ng-primitives/tooltip';
 
 import { Directive } from '@angular/core';
-import { injectTooltipState, NgpTooltip, provideTooltipState } from 'ng-primitives/tooltip';
 
 export type MgnpTooltipCva = Record<never, never>;
 

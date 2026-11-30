@@ -1,9 +1,10 @@
-import { Directive } from '@angular/core';
 import {
   injectPopoverTriggerState,
   NgpPopoverTrigger,
   providePopoverTriggerState,
 } from 'ng-primitives/popover';
+
+import { Directive } from '@angular/core';
 
 @Directive({
   selector: '[mgnpPopoverTrigger]',

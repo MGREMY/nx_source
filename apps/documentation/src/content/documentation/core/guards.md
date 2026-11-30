@@ -44,7 +44,8 @@ export default [
 ] as Routes;
 ```
 
-> If **authGuard** fails, it triggers the **login()** fuction from **AUTH_SERVICE**
+> If **authGuard** fails, it triggers the **login()** function from **AUTH_SERVICE**, coming back to
+> the requested page after the login
 >
 > If **notAuthGuard** fails, it redirect to the **returnPath** value or **/** not provided
 
@@ -69,7 +70,8 @@ export default [
       hasRoleGuard: {
         mode: 'any',
         roles: ['admin'],
-      },
+        redirectTo: ['/', 'dashboard'],
+      } satisfies HasRoleGuardData,
     },
   },
   {
@@ -85,10 +87,14 @@ export default [
 ] as Routes;
 ```
 
-> If **hasRoleGuard** fails, it returns **false**, cancelling navigation.
+> If the user is not authenticated, **hasRoleGuard** triggers the **login()** function from
+> **AUTH_SERVICE**. If the user is authenticated but lacks the roles, it redirects to
+> **redirectTo**.
 
 ### Parameters
 
-| name |    type    | default value |  available values  |
-| :--: | :--------: | :-----------: | :----------------: |
-| mode | **string** |    **any**    | **any** \| **all** |
+|    name    |            type            | default value |  available values  |
+| :--------: | :------------------------: | :-----------: | :----------------: |
+|   roles    |        **string[]**        |      ---      |        ---         |
+|    mode    |         **string**         |    **any**    | **any** \| **all** |
+| redirectTo | **string** \| **string[]** |   **['/']**   |        ---         |

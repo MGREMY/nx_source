@@ -2,15 +2,16 @@ import {
   MgnpDialogOverlay,
   MgnpDialogOverlayCva,
 } from '../mgnp-dialog-overlay/mgnp-dialog-overlay';
+
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
-
-import { Directive, inject } from '@angular/core';
 import {
   injectDialogTitleState,
   NgpDialogTitle,
   provideDialogTitleState,
 } from 'ng-primitives/dialog';
+
+import { Directive, inject } from '@angular/core';
 
 export type MgnpDialogTitleCva = MgnpDialogOverlayCva;
 

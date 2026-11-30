@@ -3,7 +3,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "tools/nx-source-plugin/src",
   "projectType": "library",
-  "tags": [],
+  "tags": ["tooling"],
   "targets": {
     "build": {
       "executor": "@nx/js:tsc",

@@ -1,4 +1,5 @@
 import { MgnpTable, MgnpTableCva } from '../mgnp-table/mgnp-table';
+
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
 

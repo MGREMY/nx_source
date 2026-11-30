@@ -1,9 +1,10 @@
-import { Directive } from '@angular/core';
 import {
   injectMenuTriggerState,
   NgpMenuTrigger,
   provideMenuTriggerState,
 } from 'ng-primitives/menu';
+
+import { Directive } from '@angular/core';
 
 @Directive({
   selector: '[mgnpMenuTrigger]',

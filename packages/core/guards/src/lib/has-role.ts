@@ -1,18 +1,29 @@
 import { AUTH_SERVICE } from '@mgremy/core';
 
 import { inject } from '@angular/core';
-import { ActivatedRouteSnapshot, CanActivateFn } from '@angular/router';
+import {
+  ActivatedRouteSnapshot,
+  CanActivateFn,
+  Router,
+  RouterStateSnapshot,
+} from '@angular/router';
+
+export type HasRoleGuardData = {
+  roles: string[];
+  /** `any` (default): at least one of the roles; `all`: every role */
+  mode?: 'all' | 'any' | undefined;
+  /** Where an authenticated user lacking the roles is sent, `['/']` by default */
+  redirectTo?: string | string[] | undefined;
+};
 
 /**
  * Check if connected user has role
  *
  * @remarks
- * This guards waits for `hasRoleGuard.roles` as data from angular route (as shown in the example)
- * The behavior can be changed between `any` and `all`
+ * This guard reads `hasRoleGuard` from the route data (as shown in the example).
  *
- * `any` checks if the user has at least one role provided
- *
- * `all` checks if the user has every role provided
+ * An anonymous user is sent to the login page (coming back to the requested page); an authenticated user lacking the
+ * roles is redirected to `redirectTo` (`['/']` by default).
  *
  * @example
   {
@@ -22,39 +33,33 @@ import { ActivatedRouteSnapshot, CanActivateFn } from '@angular/router';
       hasRoleGuard: {
         mode: 'any',
         roles: [roles.Admin],
-      },
+        redirectTo: ['/', 'dashboard'],
+      } satisfies HasRoleGuardData,
     },
   },
  */
-export const hasRoleGuard: CanActivateFn = (route: ActivatedRouteSnapshot) => {
+export const hasRoleGuard: CanActivateFn = (
+  route: ActivatedRouteSnapshot,
+  state: RouterStateSnapshot
+) => {
+  const data = route.data['hasRoleGuard'] as HasRoleGuardData | undefined;
+
+  if (data === undefined || !Array.isArray(data.roles) || data.roles.length === 0) {
+    throw new Error('hasRoleGuard: `data.hasRoleGuard.roles` must be set on the route');
+  }
+
   const authService = inject(AUTH_SERVICE);
-  const guardData = route.data['hasRoleGuard'];
 
-  if (guardData?.roles === undefined || !Array.isArray(guardData.roles)) {
-    throw new Error('Role must be passed as an array');
+  if (authService.hasRoles(data.roles, data.mode ?? 'any')) {
+    return true;
   }
 
-  const roles: string[] = guardData.roles;
-  const mode: 'all' | 'any' = guardData.mode ?? 'any';
-
-  if (authService.isAuthenticated()) {
-    const accessToken = authService.getDecodedAccessToken();
-
-    if (accessToken !== undefined) {
-      const accessTokenRoles = accessToken.roles;
-
-      if (accessTokenRoles != undefined) {
-        const matchedRoles = accessTokenRoles.filter((x) => roles.includes(x));
-
-        switch (mode) {
-          case 'all':
-            return matchedRoles.length === roles.length;
-          case 'any':
-            return matchedRoles.length > 0;
-        }
-      }
-    }
+  if (!authService.isAuthenticated()) {
+    authService.login(state.url);
+    return false;
   }
 
-  return false;
+  const redirectTo = data.redirectTo ?? ['/'];
+
+  return inject(Router).createUrlTree(Array.isArray(redirectTo) ? redirectTo : [redirectTo]);
 };

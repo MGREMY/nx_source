@@ -1,0 +1,7 @@
+# Normalize line endings (Prettier: endOfLine lf)
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.ttf binary
+*.woff binary
+*.woff2 binary

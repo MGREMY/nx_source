@@ -3,7 +3,7 @@
     @apply flex items-center justify-center;
     @apply size-full;
     @apply rounded-full;
-    @apply font-medium text-sm;
+    @apply text-sm font-medium;
   }
 
   /* Variant */

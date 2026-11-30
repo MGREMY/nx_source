@@ -2,7 +2,7 @@
   .mgnp-tooltip-arrow {
     @apply absolute rotate-45;
     @apply pointer-events-none;
-    @apply w-2 h-2;
+    @apply h-2 w-2;
     @apply rounded-xs;
     @apply bg-background;
 

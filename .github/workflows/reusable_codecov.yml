@@ -1,0 +1,74 @@
+name: 'Reusable - Codecov'
+
+# Uploads the coverage produced by the calling workflow to Codecov, authenticated with OIDC (no token to store).
+# The caller must grant "contents: read" and "id-token: write" to the job calling this workflow.
+#
+# Each project is uploaded with its own flag (the name of its coverage folder): only the affected projects are tested,
+# Codecov carries the coverage of the others forward (see codecov.yml).
+
+on:
+  workflow_call:
+    inputs:
+      coverage-artifact:
+        description:
+          Name of the artifact holding the coverage folder
+          (<folder>/**/<project>/cobertura-coverage.xml).
+        type: string
+        default: coverage
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  list:
+    name: List coverage files
+    runs-on: ubuntu-latest
+    outputs:
+      projects: ${{ steps.list.outputs.projects }}
+
+    steps:
+      # No artifact when no project was tested
+      - name: Download coverage
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.coverage-artifact }}
+          path: coverage
+
+      - name: List coverage files
+        id: list
+        run: |
+          projects=$(find coverage -name cobertura-coverage.xml 2>/dev/null \
+            | jq -R -s -c 'split("\n") | map(select(. != "")) | map({ file: ., flag: (split("/") | .[-2]) })')
+          echo "projects=$projects" >> "$GITHUB_OUTPUT"
+
+  upload:
+    name: Upload coverage (${{ matrix.flag }})
+    needs: list
+    if: ${{ needs.list.outputs.projects != '[]' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.list.outputs.projects) }}
+
+    steps:
+      # The Codecov CLI reads the commit and the repository files from the checkout
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download coverage
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.coverage-artifact }}
+          path: coverage
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v7
+        with:
+          use_oidc: true
+          files: ${{ matrix.file }}
+          flags: ${{ matrix.flag }}
+          disable_search: true
+          fail_ci_if_error: true

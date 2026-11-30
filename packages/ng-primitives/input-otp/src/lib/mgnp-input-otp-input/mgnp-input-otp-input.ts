@@ -1,9 +1,10 @@
 import { MgnpInputOtp, MgnpInputOtpCva } from '../mgnp-input-otp/mgnp-input-otp';
+
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
+import { NgpInputOtpInput } from 'ng-primitives/input-otp';
 
 import { Directive, inject } from '@angular/core';
-import { NgpInputOtpInput } from 'ng-primitives/input-otp';
 
 export type MgnpInputOtpInputCva = MgnpInputOtpCva;
 

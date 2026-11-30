@@ -5,7 +5,7 @@
     @apply mgnp-focus;
     @apply flex items-center justify-center;
     @apply cursor-pointer;
-    @apply w-8 h-8;
+    @apply h-8 w-8;
     @apply rounded-lg;
     @apply text-sm font-medium;
     @apply shadow-md;

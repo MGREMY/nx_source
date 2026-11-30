@@ -1,6 +1,6 @@
 @layer components {
   .mgnp-button {
-    @apply select-none mgnp-focus;
+    @apply mgnp-focus select-none;
     @apply inline-flex items-center justify-center;
     @apply rounded-md;
 

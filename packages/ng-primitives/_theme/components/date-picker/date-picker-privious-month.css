@@ -4,7 +4,7 @@
     all: unset;
     @apply mgnp-focus;
     @apply bg-default;
-    @apply flex items-center justify-center size-8;
+    @apply flex size-8 items-center justify-center;
     @apply rounded-md border;
   }
 

@@ -5,15 +5,15 @@
     @apply z-(--ngp-toast-z-index);
     @apply transform-(--y);
     @apply inline-flex items-center justify-between;
-    @apply w-87.5 h-fit;
+    @apply h-fit w-87.5;
     @apply px-3 py-4;
-    @apply border rounded-md;
+    @apply rounded-md border;
     @apply box-border shadow-sm;
 
     @variant data-enter {
       --y: translateY(0);
 
-      @apply opacity-100 animate-mg-show-y;
+      @apply animate-mg-show-y opacity-100;
     }
 
     @variant data-exit {
@@ -58,8 +58,8 @@
       ::after {
         content: '';
 
-        @apply w-full h-[calc(var(--ngp-toast-gap)+1px)];
-        @apply absolute left-0 bottom-full;
+        @apply h-[calc(var(--ngp-toast-gap)+1px)] w-full;
+        @apply absolute bottom-full left-0;
       }
     }
 

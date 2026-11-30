@@ -20,7 +20,7 @@ export class PaginationContainer<TResult> {
     const pageNumber = this.pageNumber();
     const pageSize = this.pageSize();
     const sortRequest = this.sortRequest();
-    const filterRequest = this.filterRequest();
+    const filterRequests = this.filterRequests();
 
     if (pageNumber <= 0 || pageSize <= 0) {
       return undefined;
@@ -32,7 +32,7 @@ export class PaginationContainer<TResult> {
       sortRequests: Object.entries(sortRequest)
         .filter(([, v]) => v !== undefined)
         .map(([k, v]) => ({ propertyName: k, isDescending: v }) as SortRequest<TResult>),
-      filterRequest: filterRequest,
+      filterRequests: filterRequests,
     };
 
     return paginationRequest;
@@ -43,8 +43,8 @@ export class PaginationContainer<TResult> {
   public readonly sortRequest = signal<Record<keyof TResult, boolean | undefined>>(
     {} as Record<keyof TResult, boolean | undefined>
   );
-  public readonly filterRequest = signal<FilterRequest<TResult>[]>([], {
-    debugName: 'filterRequest',
+  public readonly filterRequests = signal<FilterRequest<TResult>[]>([], {
+    debugName: 'filterRequests',
     equal: () => false,
   });
   public readonly resource: ResourceRef<PaginationResponse<TResult> | undefined>;

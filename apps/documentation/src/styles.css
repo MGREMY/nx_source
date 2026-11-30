@@ -22,7 +22,7 @@
   }
 
   .prose .heading-anchor {
-    @apply inline-flex ml-2 text-muted! transition-colors;
+    @apply ml-2 inline-flex text-muted! transition-colors;
 
     @variant hover {
       @apply text-default-foreground!;

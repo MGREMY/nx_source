@@ -1,13 +1,14 @@
 import { MgnpFormField, MgnpFormFieldCva } from '../mgnp-form-field/mgnp-form-field';
+
 import { createMgnpComponent } from '@mgremy/ng-primitives';
 import { classes } from '@mgremy/ng-primitives/utils';
-
-import { Directive, inject } from '@angular/core';
 import {
   injectDescriptionState,
   NgpDescription,
   provideDescriptionState,
 } from 'ng-primitives/form-field';
+
+import { Directive, inject } from '@angular/core';
 
 export type MgnpDescriptionCva = MgnpFormFieldCva;
 
