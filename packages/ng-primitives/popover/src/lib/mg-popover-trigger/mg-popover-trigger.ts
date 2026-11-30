@@ -7,34 +7,34 @@ import {
 import { Directive } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpPopoverTrigger]',
+  selector: '[mgPopoverTrigger]',
   providers: [providePopoverTriggerState()],
   hostDirectives: [
     {
       directive: NgpPopoverTrigger,
       inputs: [
-        'ngpPopoverTrigger:mgnpPopoverTrigger',
-        'ngpPopoverTriggerDisabled:mgnpPopoverTriggerDisabled',
-        'ngpPopoverTriggerPlacement:mgnpPopoverTriggerPlacement',
-        'ngpPopoverTriggerOffset:mgnpPopoverTriggerOffset',
-        'ngpPopoverTriggerShowDelay:mgnpPopoverTriggerShowDelay',
-        'ngpPopoverTriggerHideDelay:mgnpPopoverTriggerHideDelay',
-        'ngpPopoverTriggerFlip:mgnpPopoverTriggerFlip',
-        'ngpPopoverTriggerShift:mgnpPopoverTriggerShift',
-        'ngpPopoverTriggerContainer:mgnpPopoverTriggerContainer',
-        'ngpPopoverTriggerCloseOnOutsideClick:mgnpPopoverTriggerCloseOnOutsideClick',
-        'ngpPopoverTriggerCloseOnEscape:mgnpPopoverTriggerCloseOnEscape',
-        'ngpPopoverTriggerScrollBehavior:mgnpPopoverTriggerScrollBehavior',
-        'ngpPopoverTriggerContext:mgnpPopoverTriggerContext',
-        'ngpPopoverTriggerAnchor:mgnpPopoverTriggerAnchor',
-        'ngpPopoverTriggerTrackPosition:mgnpPopoverTriggerTrackPosition',
-        'ngpPopoverTriggerCooldown:mgnpPopoverTriggerCooldown',
+        'ngpPopoverTrigger:mgPopoverTrigger',
+        'ngpPopoverTriggerDisabled:mgPopoverTriggerDisabled',
+        'ngpPopoverTriggerPlacement:mgPopoverTriggerPlacement',
+        'ngpPopoverTriggerOffset:mgPopoverTriggerOffset',
+        'ngpPopoverTriggerShowDelay:mgPopoverTriggerShowDelay',
+        'ngpPopoverTriggerHideDelay:mgPopoverTriggerHideDelay',
+        'ngpPopoverTriggerFlip:mgPopoverTriggerFlip',
+        'ngpPopoverTriggerShift:mgPopoverTriggerShift',
+        'ngpPopoverTriggerContainer:mgPopoverTriggerContainer',
+        'ngpPopoverTriggerCloseOnOutsideClick:mgPopoverTriggerCloseOnOutsideClick',
+        'ngpPopoverTriggerCloseOnEscape:mgPopoverTriggerCloseOnEscape',
+        'ngpPopoverTriggerScrollBehavior:mgPopoverTriggerScrollBehavior',
+        'ngpPopoverTriggerContext:mgPopoverTriggerContext',
+        'ngpPopoverTriggerAnchor:mgPopoverTriggerAnchor',
+        'ngpPopoverTriggerTrackPosition:mgPopoverTriggerTrackPosition',
+        'ngpPopoverTriggerCooldown:mgPopoverTriggerCooldown',
       ],
-      outputs: ['ngpPopoverTriggerOpenChange:mgnpPopoverTriggerOpenChange'],
+      outputs: ['ngpPopoverTriggerOpenChange:mgPopoverTriggerOpenChange'],
     },
   ],
-  exportAs: 'mgnpPopoverTrigger',
+  exportAs: 'mgPopoverTrigger',
 })
-export class MgnpPopoverTrigger {
+export class MgPopoverTrigger {
   readonly state = injectPopoverTriggerState();
 }

@@ -1,35 +1,33 @@
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { createMgConfig } from '@mgremy/ng-primitives';
+import { popover, type PopoverVariant } from '@mgremy/styles';
 import { injectPopoverState, NgpPopover, providePopoverState } from 'ng-primitives/popover';
 
-import { Directive, input } from '@angular/core';
+import { computed, Directive, input } from '@angular/core';
 
-export type MgnpPopoverCva = {
-  variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+export type MgPopoverConfig = {
+  variant: PopoverVariant;
 };
 
-export const [mgnpPopoverVariants, provideMgnpPopoverConfig, injectMgnpPopoverConfig] =
-  createMgnpComponent<MgnpPopoverCva>('popover', { variant: 'default' });
+export const [provideMgPopoverConfig, injectMgPopoverConfig] = createMgConfig<MgPopoverConfig>(
+  'popover',
+  { variant: 'default' }
+);
 
 @Directive({
-  selector: '[mgnpPopover]',
+  selector: '[mgPopover]',
   providers: [providePopoverState()],
-  hostDirectives: [
-    {
-      directive: NgpPopover,
-      inputs: [],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpPopover',
+  host: {
+    'data-mg-slot': 'popover',
+    '[class]': 'classes()',
+  },
+  hostDirectives: [NgpPopover],
+  exportAs: 'mgPopover',
 })
-export class MgnpPopover {
-  readonly config = injectMgnpPopoverConfig();
+export class MgPopover {
+  readonly config = injectMgPopoverConfig();
   readonly state = injectPopoverState();
 
-  readonly variant = input<MgnpPopoverCva['variant']>(this.config.variant);
+  readonly variant = input<PopoverVariant>(this.config.variant);
 
-  constructor() {
-    classes(() => mgnpPopoverVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => popover({ variant: this.variant() }));
 }
