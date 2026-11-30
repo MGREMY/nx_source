@@ -7,21 +7,21 @@ import {
 import { Directive } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpDialogTrigger]',
+  selector: '[mgDialogTrigger]',
   providers: [provideDialogTriggerState()],
   hostDirectives: [
     {
       directive: NgpDialogTrigger,
       inputs: [
-        'ngpDialogTrigger:mgnpDialogTrigger',
-        'ngpDialogTriggerCloseOnEscape:mgnpDialogTriggerCloseOnEscape',
-        'ngpDialogTriggerCloseOnOutsideClick:mgnpDialogTriggerCloseOnOutsideClick',
+        'ngpDialogTrigger:mgDialogTrigger',
+        'ngpDialogTriggerCloseOnEscape:mgDialogTriggerCloseOnEscape',
+        'ngpDialogTriggerCloseOnOutsideClick:mgDialogTriggerCloseOnOutsideClick',
       ],
-      outputs: ['ngpDialogTriggerClosed:mgnpDialogTriggerClosed'],
+      outputs: ['ngpDialogTriggerClosed:mgDialogTriggerClosed'],
     },
   ],
-  exportAs: 'mgnpDialogTrigger',
+  exportAs: 'mgDialogTrigger',
 })
-export class MgnpDialogTrigger {
+export class MgDialogTrigger {
   readonly state = injectDialogTriggerState();
 }

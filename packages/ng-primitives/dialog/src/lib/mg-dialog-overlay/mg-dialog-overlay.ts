@@ -1,56 +1,59 @@
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { createMgConfig } from '@mgremy/ng-primitives';
+import {
+  dialogOverlay,
+  type DialogOverlayMode,
+  type DialogOverlayPosition,
+  type DialogOverlayVariant,
+} from '@mgremy/styles';
 import {
   injectDialogOverlayState,
   NgpDialogOverlay,
   provideDialogOverlayState,
 } from 'ng-primitives/dialog';
 
-import { Directive, input } from '@angular/core';
+import { computed, Directive, input } from '@angular/core';
 
-export type MgnpDialogOverlayCva = {
-  variant: 'default';
-  mode: 'modal' | 'drawer';
-  position: 'start' | 'end';
+export type MgDialogOverlayConfig = {
+  variant: DialogOverlayVariant;
+  mode: DialogOverlayMode;
+  position: DialogOverlayPosition;
 };
 
-export const [
-  mgnpDialogOverlayVariants,
-  provideMgnpDialogOverlayConfig,
-  injectMgnpDialogOverlayConfig,
-] = createMgnpComponent<MgnpDialogOverlayCva>('dialog-overlay', {
-  variant: 'default',
-  mode: 'modal',
-  position: 'end',
-});
+export const [provideMgDialogOverlayConfig, injectMgDialogOverlayConfig] =
+  createMgConfig<MgDialogOverlayConfig>('dialog-overlay', {
+    variant: 'default',
+    mode: 'modal',
+    position: 'end',
+  });
 
 @Directive({
-  selector: '[mgnpDialogOverlay]',
+  selector: '[mgDialogOverlay]',
   providers: [provideDialogOverlayState()],
+  host: {
+    'data-mg-slot': 'dialog-overlay',
+    '[class]': 'classes()',
+  },
   hostDirectives: [
     {
       directive: NgpDialogOverlay,
-      inputs: ['ngpDialogOverlayCloseOnClick:mgnpDialogOverlayCloseOnClick'],
-      outputs: [],
+      inputs: ['ngpDialogOverlayCloseOnClick:mgDialogOverlayCloseOnClick'],
     },
   ],
-  exportAs: 'mgnpDialogOverlay',
+  exportAs: 'mgDialogOverlay',
 })
-export class MgnpDialogOverlay {
-  readonly config = injectMgnpDialogOverlayConfig();
+export class MgDialogOverlay {
+  readonly config = injectMgDialogOverlayConfig();
   readonly state = injectDialogOverlayState();
 
-  readonly variant = input<MgnpDialogOverlayCva['variant']>(this.config.variant);
-  readonly mode = input<MgnpDialogOverlayCva['mode']>(this.config.mode);
-  readonly drawerPosition = input<MgnpDialogOverlayCva['position']>(this.config.position);
+  readonly variant = input<DialogOverlayVariant>(this.config.variant);
+  readonly mode = input<DialogOverlayMode>(this.config.mode);
+  readonly drawerPosition = input<DialogOverlayPosition>(this.config.position);
 
-  constructor() {
-    classes(() =>
-      mgnpDialogOverlayVariants({
-        variant: this.variant(),
-        mode: this.mode(),
-        position: this.drawerPosition(),
-      })
-    );
-  }
+  protected readonly classes = computed(() =>
+    dialogOverlay({
+      variant: this.variant(),
+      mode: this.mode(),
+      position: this.drawerPosition(),
+    })
+  );
 }

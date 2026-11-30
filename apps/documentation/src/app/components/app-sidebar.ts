@@ -1,4 +1,4 @@
-import { MgnpDialog, MgnpDialogOverlay } from '@mgremy/ng-primitives/dialog';
+import { MgDialog, MgDialogOverlay } from '@mgremy/ng-primitives/dialog';
 import { NgpDialogContext, NgpDialogManager } from 'ng-primitives/dialog';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -137,17 +137,17 @@ export class AppSidebarItem {
 
 @Component({
   selector: 'app-sidebar',
-  imports: [AppSidebarItem, NgTemplateOutlet, MgnpDialog, MgnpDialogOverlay],
+  imports: [AppSidebarItem, NgTemplateOutlet, MgDialog, MgDialogOverlay],
   template: `
     <ng-container [ngTemplateOutlet]="content" />
 
     <ng-template #drawer>
       <div
-        mgnpDialogOverlay
+        mgDialogOverlay
         mode="drawer"
         drawerPosition="start">
         <div
-          mgnpDialog
+          mgDialog
           class="w-10/12 overflow-y-auto">
           <ng-container [ngTemplateOutlet]="content" />
         </div>

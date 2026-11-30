@@ -3,6 +3,7 @@ export * from './lib/avatar';
 export * from './lib/breadcrumb';
 export * from './lib/button';
 export * from './lib/checkbox';
+export * from './lib/dialog';
 export * from './lib/file-upload';
 export * from './lib/form-field';
 export * from './lib/input';

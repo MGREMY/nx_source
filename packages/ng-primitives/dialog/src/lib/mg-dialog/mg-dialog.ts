@@ -1,51 +1,40 @@
-import {
-  MgnpDialogOverlay,
-  MgnpDialogOverlayCva,
-} from '../mgnp-dialog-overlay/mgnp-dialog-overlay';
+import { MgDialogOverlay } from '../mg-dialog-overlay/mg-dialog-overlay';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { dialog } from '@mgremy/styles';
 import { injectDialogState, NgpDialog, provideDialogState } from 'ng-primitives/dialog';
 
-import { Directive, inject } from '@angular/core';
-
-export type MgnpDialogCva = MgnpDialogOverlayCva;
-
-export const [mgnpDialogVariants, provideMgnpDialogConfig, injectMgnpDialogConfig] =
-  createMgnpComponent<MgnpDialogCva>('dialog', {
-    variant: 'default',
-    mode: 'modal',
-    position: 'end',
-  });
+import { computed, Directive, inject } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpDialog]',
+  selector: '[mgDialog]',
   providers: [provideDialogState()],
+  host: {
+    'data-mg-slot': 'dialog',
+    '[class]': 'classes()',
+  },
   hostDirectives: [
     {
       directive: NgpDialog,
-      inputs: ['ngpDialogRole:mgnpDialogRole', 'ngpDialogModal:mgnpDialogModal'],
-      outputs: [],
+      inputs: ['ngpDialogRole:mgDialogRole', 'ngpDialogModal:mgDialogModal'],
     },
   ],
-  exportAs: 'mgnpDialog',
+  exportAs: 'mgDialog',
 })
-export class MgnpDialog {
-  private readonly _overlay = inject(MgnpDialogOverlay);
+export class MgDialog {
+  private readonly _overlay = inject(MgDialogOverlay);
 
   readonly state = injectDialogState();
 
+  /** Variant of the overlay: the part follows it */
   readonly variant = this._overlay.variant;
   readonly mode = this._overlay.mode;
   readonly drawerPosition = this._overlay.drawerPosition;
 
-  constructor() {
-    classes(() =>
-      mgnpDialogVariants({
-        variant: this.variant(),
-        mode: this.mode(),
-        position: this.drawerPosition(),
-      })
-    );
-  }
+  protected readonly classes = computed(() =>
+    dialog({
+      variant: this.variant(),
+      mode: this.mode(),
+      position: this.drawerPosition(),
+    })
+  );
 }

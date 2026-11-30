@@ -1,56 +1,38 @@
-import {
-  MgnpDialogOverlay,
-  MgnpDialogOverlayCva,
-} from '../mgnp-dialog-overlay/mgnp-dialog-overlay';
+import { MgDialogOverlay } from '../mg-dialog-overlay/mg-dialog-overlay';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { dialogTitle } from '@mgremy/styles';
 import {
   injectDialogTitleState,
   NgpDialogTitle,
   provideDialogTitleState,
 } from 'ng-primitives/dialog';
 
-import { Directive, inject } from '@angular/core';
-
-export type MgnpDialogTitleCva = MgnpDialogOverlayCva;
-
-export const [mgnpDialogTitleVariants, provideMgnpDialogTitleConfig, injectMgnpDialogTitleConfig] =
-  createMgnpComponent<MgnpDialogTitleCva>('dialog-title', {
-    variant: 'default',
-    mode: 'modal',
-    position: 'end',
-  });
+import { computed, Directive, inject } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpDialogTitle]',
+  selector: '[mgDialogTitle]',
   providers: [provideDialogTitleState()],
-  hostDirectives: [
-    {
-      directive: NgpDialogTitle,
-      inputs: [],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpDialogTitle',
+  host: {
+    'data-mg-slot': 'dialog-title',
+    '[class]': 'classes()',
+  },
+  hostDirectives: [NgpDialogTitle],
+  exportAs: 'mgDialogTitle',
 })
-export class MgnpDialogTitle {
-  private readonly _overlay = inject(MgnpDialogOverlay);
-
-  readonly config = injectMgnpDialogTitleConfig();
+export class MgDialogTitle {
+  private readonly _overlay = inject(MgDialogOverlay);
   readonly state = injectDialogTitleState();
 
+  /** Variant of the overlay: the part follows it */
   readonly variant = this._overlay.variant;
   readonly mode = this._overlay.mode;
   readonly drawerPosition = this._overlay.drawerPosition;
 
-  constructor() {
-    classes(() =>
-      mgnpDialogTitleVariants({
-        variant: this.variant(),
-        mode: this.mode(),
-        position: this.drawerPosition(),
-      })
-    );
-  }
+  protected readonly classes = computed(() =>
+    dialogTitle({
+      variant: this.variant(),
+      mode: this.mode(),
+      position: this.drawerPosition(),
+    })
+  );
 }
