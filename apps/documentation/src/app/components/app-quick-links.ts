@@ -18,12 +18,12 @@ import { filter } from 'rxjs/operators';
 @Component({
   selector: 'app-quick-links',
   template: `
-    <h2 class="mb-2 font-semibold text-primary transition-colors">On this page</h2>
+    <h2 class="mb-2 font-semibold text-black transition-colors dark:text-white">On this page</h2>
     <ul>
       @for (link of links(); track link.id) {
         <li>
           <button
-            class="block h-8 cursor-pointer items-center truncate rounded-lg py-1.5 font-light text-default-foreground/75 transition-colors hover:text-accent"
+            class="block h-8 cursor-pointer items-center truncate rounded-lg py-1.5 font-light text-black/75 transition-colors hover:text-black dark:text-white/75 dark:hover:text-white"
             [class.pl-4]="link.level === 3">
             {{ link.text }}
           </button>

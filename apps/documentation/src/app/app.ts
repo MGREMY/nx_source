@@ -27,7 +27,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
     <header class="sticky top-0 z-60 h-16">
       <nav
         mgnpNavbar
-        class="border-b-2 border-b-primary">
+        class="border-b-2 border-b-black dark:border-b-white">
         <a
           class="cursor-pointer"
           [routerLink]="['/']">

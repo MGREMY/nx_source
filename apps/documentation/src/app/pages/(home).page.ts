@@ -10,26 +10,26 @@ import { RouterLink } from '@angular/router';
     <main class="flex flex-col items-center p-6">
       <div class="grid w-full grid-cols-1 gap-6 lg:w-3/4 lg:grid-cols-2 lg:gap-0">
         <div class="flex flex-col items-center justify-center gap-6">
-          <h1 class="text-4xl font-bold text-primary sm:text-6xl">@mgremy</h1>
+          <h1 class="text-4xl font-bold text-black sm:text-6xl dark:text-white">@mgremy</h1>
           <ul class="list-inside">
             <li>
-              <span class="font-semibold text-accent">
+              <span class="font-semibold text-black dark:text-white">
                 {{ componentCount }}+ styled components
               </span>
               - Built on headless
               <span class="font-bold italic">ng-primitives</span>
             </li>
             <li>
-              <span class="font-semibold text-accent">Tailwindcss 4</span>
+              <span class="font-semibold text-black dark:text-white">Tailwindcss 4</span>
               - Fully themed with CSS custom properties
             </li>
             <li>
-              <span class="font-semibold text-accent">Accessible by default</span>
+              <span class="font-semibold text-black dark:text-white">Accessible by default</span>
               - WAI-ARIA compliant via
               <span class="font-bold italic">ng-primitives</span>
             </li>
             <li>
-              <span class="font-semibold text-accent">Zoneless ready</span>
+              <span class="font-semibold text-black dark:text-white">Zoneless ready</span>
               - Build for Angular's future
             </li>
           </ul>

@@ -32,7 +32,7 @@ interface ContentAttributes {
     }
 
     <div
-      class="flex max-h-[calc(100dvh-(--spacing(16)))] min-h-[calc(100dvh-(--spacing(16)))] gap-8 divide-x divide-border px-6 pt-6 pb-0 lg:pt-3">
+      class="flex max-h-[calc(100dvh-(--spacing(16)))] min-h-[calc(100dvh-(--spacing(16)))] gap-8 divide-x divide-black/10 px-6 pt-6 pb-0 lg:pt-3 dark:divide-white/15">
       <aside class="sticky left-0 z-1 hidden w-sm shrink-0 overflow-y-scroll pr-2 lg:inline-block">
         <app-sidebar
           [(isOpen)]="sidebarOpen"

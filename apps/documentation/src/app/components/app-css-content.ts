@@ -18,10 +18,11 @@ type ComponentGroup = {
           class="flex flex-row justify-around overflow-x-auto border-b border-b-border transition-colors">
           @for (componentGroup of selectedMetadata(); track componentGroup.name) {
             <button
-              class="w-full min-w-32 items-center border-b py-2 transition-colors hover:cursor-pointer hover:bg-muted/10"
+              class="w-full min-w-32 items-center border-b py-2 transition-colors hover:cursor-pointer hover:bg-black/5 dark:hover:bg-white/10"
               [ngClass]="{
-                'border-accent text-accent': selectedStyle() === componentGroup.name,
-                'border-transparent text-default-foreground/75':
+                'border-black text-black dark:border-white dark:text-white':
+                  selectedStyle() === componentGroup.name,
+                'border-transparent text-black/75 dark:text-white/75':
                   selectedStyle() !== componentGroup.name,
               }"
               (click)="selectedStyle.set(componentGroup.name)">
@@ -38,7 +39,7 @@ type ComponentGroup = {
         }"
         [innerHTML]="style()"></div>
       <button
-        class="h-8 w-full items-center rounded-b-md bg-muted/10 transition-colors hover:cursor-pointer"
+        class="h-8 w-full items-center rounded-b-md bg-black/5 transition-colors hover:cursor-pointer dark:bg-white/10"
         (click)="isOpen.update((x) => !x)">
         {{ isOpen() === false ? 'Show all' : 'Collapse' }}
       </button>

@@ -12,8 +12,8 @@ import { NgpToastManager } from 'ng-primitives/toast';
     <ng-template #toast let-dismiss="dismiss">
       <div mgnpToast>
         <div class="flex flex-col gap-1">
-          <p class="text-lg font-semibold text-default-foreground">This is a toast message</p>
-          <p class="text-muted">It will disappear in 3 seconds</p>
+          <p class="text-lg font-semibold text-black dark:text-white">This is a toast message</p>
+          <p class="text-black/50 dark:text-white/50">It will disappear in 3 seconds</p>
         </div>
         <button (click)="dismiss()" mgButton variant="ghost">Dismiss</button>
       </div>

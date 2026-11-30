@@ -46,9 +46,9 @@ export type SidebarTree = {
   template: `
     <div class="flex items-center">
       <button
-        class="w-full cursor-pointer rounded-lg p-1 pl-2 transition-colors hover:bg-muted/10"
+        class="w-full cursor-pointer rounded-lg p-1 pl-2 transition-colors hover:bg-black/5 dark:hover:bg-white/10"
         [ngClass]="{
-          'text-accent': isActive(),
+          'text-black dark:text-white': isActive(),
         }"
         (click)="onClick()">
         <h2 class="mb-1 flex items-center justify-between gap-2 transition-colors">
@@ -64,7 +64,7 @@ export type SidebarTree = {
       </button>
       @if (item().tree && item().tree!.length > 0) {
         <button
-          class="cursor-pointer rounded-lg p-1 px-2 transition-colors hover:bg-muted/10"
+          class="cursor-pointer rounded-lg p-1 px-2 transition-colors hover:bg-black/5 dark:hover:bg-white/10"
           (click)="toggle()">
           <ng-icon
             class="transition"
