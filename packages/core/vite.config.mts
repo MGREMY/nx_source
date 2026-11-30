@@ -21,6 +21,11 @@ export default defineConfig(() => ({
     coverage: {
       reportsDirectory: '../../coverage/packages/core',
       provider: 'v8' as const,
+      // Cobertura: uploaded to Codecov by the CI
+      reporter: ['text-summary', 'html', 'cobertura'],
+      // Every source file, tested or not (secondary entry points included)
+      include: ['**/src/**/*.ts'],
+      exclude: ['**/*.spec.ts', '**/test-setup.ts', '**/index.ts'],
     },
   },
 }));
