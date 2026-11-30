@@ -1,57 +1,63 @@
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { createMgConfig } from '@mgremy/ng-primitives';
+import { checkbox, type CheckboxSize, type CheckboxVariant } from '@mgremy/styles';
 import { injectCheckboxState, NgpCheckbox, provideCheckboxState } from 'ng-primitives/checkbox';
 import { ChangeFn, provideValueAccessor, TouchedFn } from 'ng-primitives/utils';
 
-import { Directive, input } from '@angular/core';
+import { computed, Directive, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ControlValueAccessor } from '@angular/forms';
 
-export type MgnpCheckboxCva = {
-  variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
-  size: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type MgCheckboxConfig = {
+  variant: CheckboxVariant;
+  size: CheckboxSize;
 };
 
-export const [mgnpCheckboxVariants, provideMgnpCheckboxConfig, injectMgnpCheckboxConfig] =
-  createMgnpComponent<MgnpCheckboxCva>('checkbox', { variant: 'default', size: 'md' });
+export const [provideMgCheckboxConfig, injectMgCheckboxConfig] = createMgConfig<MgCheckboxConfig>(
+  'checkbox',
+  { variant: 'default', size: 'md' }
+);
 
 @Directive({
-  selector: `[mgnpCheckbox]`,
-  providers: [provideCheckboxState(), provideValueAccessor(MgnpCheckbox)],
+  selector: '[mgCheckbox]',
+  providers: [provideCheckboxState(), provideValueAccessor(MgCheckbox)],
   host: {
+    'data-mg-slot': 'checkbox',
+    '[class]': 'classes()',
     '(focusout)': 'onTouchedFn?.()',
   },
   hostDirectives: [
     {
       directive: NgpCheckbox,
       inputs: [
-        'ngpCheckboxChecked:mgnpCheckboxChecked',
-        'ngpCheckboxDefaultChecked:mgnpCheckboxDefaultChecked',
-        'ngpCheckboxIndeterminate:mgnpCheckboxIndeterminate',
-        'ngpCheckboxRequired:mgnpCheckboxRequired',
-        'ngpCheckboxDisabled:mgnpCheckboxDisabled',
+        'ngpCheckboxChecked:mgCheckboxChecked',
+        'ngpCheckboxDefaultChecked:mgCheckboxDefaultChecked',
+        'ngpCheckboxIndeterminate:mgCheckboxIndeterminate',
+        'ngpCheckboxRequired:mgCheckboxRequired',
+        'ngpCheckboxDisabled:mgCheckboxDisabled',
       ],
       outputs: [
-        'ngpCheckboxCheckedChange:mgnpCheckboxCheckedChange',
-        'ngpCheckboxIndeterminateChange:mgnpCheckboxIndeterminateChange',
+        'ngpCheckboxCheckedChange:mgCheckboxCheckedChange',
+        'ngpCheckboxIndeterminateChange:mgCheckboxIndeterminateChange',
       ],
     },
   ],
-  exportAs: 'mgnpCheckbox',
+  exportAs: 'mgCheckbox',
 })
-export class MgnpCheckbox implements ControlValueAccessor {
-  readonly config = injectMgnpCheckboxConfig();
+export class MgCheckbox implements ControlValueAccessor {
+  readonly config = injectMgCheckboxConfig();
   readonly state = injectCheckboxState();
 
   protected onChangeFn?: ChangeFn<boolean>;
   protected onTouchedFn?: TouchedFn;
 
-  readonly variant = input<MgnpCheckboxCva['variant']>(this.config.variant);
-  readonly size = input<MgnpCheckboxCva['size']>(this.config.size);
+  readonly variant = input<CheckboxVariant>(this.config.variant);
+  readonly size = input<CheckboxSize>(this.config.size);
+
+  protected readonly classes = computed(() =>
+    checkbox({ variant: this.variant(), size: this.size() })
+  );
 
   constructor() {
-    classes(() => mgnpCheckboxVariants({ variant: this.variant(), size: this.size() }));
-
     this.state()
       .checkedChange.pipe(takeUntilDestroyed())
       .subscribe((value) => this.onChangeFn?.(value));
