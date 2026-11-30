@@ -1,51 +1,50 @@
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { createMgConfig } from '@mgremy/ng-primitives';
+import { fileDropzone, type FileDropzoneVariant } from '@mgremy/styles';
 import {
   injectFileDropzoneState,
   NgpFileDropzone,
   provideFileDropzoneState,
 } from 'ng-primitives/file-upload';
 
-import { Directive, input } from '@angular/core';
+import { computed, Directive, input } from '@angular/core';
 
-export type MgnpFileDropzoneCva = {
-  variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+export type MgFileDropzoneConfig = {
+  variant: FileDropzoneVariant;
 };
 
-export const [
-  mgnpFileDropzoneVariants,
-  provideMgnpFileDropzoneConfig,
-  injectMgnpFileDropzoneConfig,
-] = createMgnpComponent<MgnpFileDropzoneCva>('file-dropzone', { variant: 'default' });
+export const [provideMgFileDropzoneConfig, injectMgFileDropzoneConfig] =
+  createMgConfig<MgFileDropzoneConfig>('file-dropzone', { variant: 'default' });
 
 @Directive({
-  selector: '[mgnpFileDropzone]',
+  selector: '[mgFileDropzone]',
   providers: [provideFileDropzoneState()],
+  host: {
+    'data-mg-slot': 'file-dropzone',
+    '[class]': 'classes()',
+  },
   hostDirectives: [
     {
       directive: NgpFileDropzone,
       inputs: [
-        'ngpFileDropzoneFileTypes:mgnpFileDropzoneFileTypes',
-        'ngpFileDropzoneMultiple:mgnpFileDropzoneMultiple',
-        'ngpFileDropzoneDirectory:mgnpFileDropzoneDirectory',
-        'ngpFileDropzoneDisabled:mgnpFileDropzoneDisabled',
+        'ngpFileDropzoneFileTypes:mgFileDropzoneFileTypes',
+        'ngpFileDropzoneMultiple:mgFileDropzoneMultiple',
+        'ngpFileDropzoneDirectory:mgFileDropzoneDirectory',
+        'ngpFileDropzoneDisabled:mgFileDropzoneDisabled',
       ],
       outputs: [
-        'ngpFileDropzoneSelected:mgnpFileDropzoneSelected',
-        'ngpFileDropzoneRejected:mgnpFileDropzoneRejected',
-        'ngpFileDropzoneDragOver:mgnpFileDropzoneDragOver',
+        'ngpFileDropzoneSelected:mgFileDropzoneSelected',
+        'ngpFileDropzoneRejected:mgFileDropzoneRejected',
+        'ngpFileDropzoneDragOver:mgFileDropzoneDragOver',
       ],
     },
   ],
-  exportAs: 'mgnpFileDropzone',
+  exportAs: 'mgFileDropzone',
 })
-export class MgnpFileDropzone {
-  readonly config = injectMgnpFileDropzoneConfig();
+export class MgFileDropzone {
+  readonly config = injectMgFileDropzoneConfig();
   readonly state = injectFileDropzoneState();
 
-  readonly variant = input<MgnpFileDropzoneCva['variant']>(this.config.variant);
+  readonly variant = input<FileDropzoneVariant>(this.config.variant);
 
-  constructor() {
-    classes(() => mgnpFileDropzoneVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => fileDropzone({ variant: this.variant() }));
 }

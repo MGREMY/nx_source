@@ -1,4 +1,4 @@
-import { MgnpFileDropzone } from '@mgremy/ng-primitives/file-upload';
+import { MgFileDropzone } from '@mgremy/ng-primitives/file-upload';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroDocumentArrowUp } from '@ng-icons/heroicons/outline';
@@ -6,13 +6,13 @@ import { heroDocumentArrowUp } from '@ng-icons/heroicons/outline';
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [MgnpFileDropzone, NgIcon],
+  imports: [MgFileDropzone, NgIcon],
   template: `
     <div
-      mgnpFileDropzone
-      (mgnpFileDropzoneSelected)="onFileSelected($event)"
-      (mgnpFileDropzoneRejected)="onFileRejected()"
-      mgnpFileDropzoneMultiple>
+      mgFileDropzone
+      (mgFileDropzoneSelected)="onFileSelected($event)"
+      (mgFileDropzoneRejected)="onFileRejected()"
+      mgFileDropzoneMultiple>
       <div class="flex flex-col gap-3 items-center justify-center">
         <ng-icon name="heroDocumentArrowUp" />
         <span class="font-semibold text-lg">Drag and drop files here.</span>

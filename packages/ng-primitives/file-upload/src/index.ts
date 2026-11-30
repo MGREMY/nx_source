@@ -1,2 +1,2 @@
-export * from './lib/mgnp-file-dropzone/mgnp-file-dropzone';
-export * from './lib/mgnp-file-upload/mgnp-file-upload';
+export * from './lib/mg-file-dropzone/mg-file-dropzone';
+export * from './lib/mg-file-upload/mg-file-upload';

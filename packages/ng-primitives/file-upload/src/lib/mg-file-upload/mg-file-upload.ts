@@ -1,50 +1,52 @@
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { createMgConfig } from '@mgremy/ng-primitives';
+import { fileUpload, type FileUploadVariant } from '@mgremy/styles';
 import {
   injectFileUploadState,
   NgpFileUpload,
   provideFileUploadState,
 } from 'ng-primitives/file-upload';
 
-import { Directive, input } from '@angular/core';
+import { computed, Directive, input } from '@angular/core';
 
-export type MgnpFileUploadCva = {
-  variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+export type MgFileUploadConfig = {
+  variant: FileUploadVariant;
 };
 
-export const [mgnpFileUploadVariants, provideMgnpFileUploadConfig, injectMgnpFileUploadConfig] =
-  createMgnpComponent<MgnpFileUploadCva>('file-upload', { variant: 'default' });
+export const [provideMgFileUploadConfig, injectMgFileUploadConfig] =
+  createMgConfig<MgFileUploadConfig>('file-upload', { variant: 'default' });
 
 @Directive({
-  selector: '[mgnpFileUpload]',
+  selector: '[mgFileUpload]',
   providers: [provideFileUploadState()],
+  host: {
+    'data-mg-slot': 'file-upload',
+    '[class]': 'classes()',
+  },
   hostDirectives: [
     {
       directive: NgpFileUpload,
       inputs: [
-        'ngpFileUploadFileTypes:mgnpFileUploadFileTypes',
-        'ngpFileUploadMultiple:mgnpFileUploadMultiple',
-        'ngpFileUploadDirectory:mgnpFileUploadDirectory',
-        'ngpFileUploadDragDrop:mgnpFileUploadDragDrop',
-        'ngpFileUploadDisabled:mgnpFileUploadDisabled',
+        'ngpFileUploadFileTypes:mgFileUploadFileTypes',
+        'ngpFileUploadMultiple:mgFileUploadMultiple',
+        'ngpFileUploadDirectory:mgFileUploadDirectory',
+        'ngpFileUploadDragDrop:mgFileUploadDragDrop',
+        'ngpFileUploadDisabled:mgFileUploadDisabled',
       ],
       outputs: [
-        'ngpFileUploadSelected:mgnpFileUploadSelected',
-        'ngpFileUploadCanceled:mgnpFileUploadCanceled',
-        'ngpFileUploadRejected:mgnpFileUploadRejected',
-        'ngpFileUploadDragOver:mgnpFileUploadDragOver',
+        'ngpFileUploadSelected:mgFileUploadSelected',
+        'ngpFileUploadCanceled:mgFileUploadCanceled',
+        'ngpFileUploadRejected:mgFileUploadRejected',
+        'ngpFileUploadDragOver:mgFileUploadDragOver',
       ],
     },
   ],
-  exportAs: 'mgnpFileUpload',
+  exportAs: 'mgFileUpload',
 })
-export class MgnpFileUpload {
-  readonly config = injectMgnpFileUploadConfig();
+export class MgFileUpload {
+  readonly config = injectMgFileUploadConfig();
   readonly state = injectFileUploadState();
 
-  readonly variant = input<MgnpFileUploadCva['variant']>(this.config.variant);
+  readonly variant = input<FileUploadVariant>(this.config.variant);
 
-  constructor() {
-    classes(() => mgnpFileUploadVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => fileUpload({ variant: this.variant() }));
 }
