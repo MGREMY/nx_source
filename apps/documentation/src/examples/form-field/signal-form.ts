@@ -17,12 +17,12 @@ import {
 } from '@mgremy/ng-primitives/form-field';
 import { MgInput } from '@mgremy/ng-primitives/input';
 import {
-  MgnpNumberField,
-  MgnpNumberFieldDecrement,
-  MgnpNumberFieldIncrement,
-  MgnpNumberFieldInput,
+  MgNumberField,
+  MgNumberFieldDecrement,
+  MgNumberFieldIncrement,
+  MgNumberFieldInput,
 } from '@mgremy/ng-primitives/number-field';
-import { MgnpPassword, MgnpPasswordInput, MgnpPasswordToggle } from '@mgremy/ng-primitives/password';
+import { MgPassword, MgPasswordInput, MgPasswordToggle } from '@mgremy/ng-primitives/password';
 import { MgSwitch, MgSwitchThumb } from '@mgremy/ng-primitives/switch';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -56,13 +56,13 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
     MgSwitch,
     MgSwitchThumb,
     MgButton,
-    MgnpPassword,
-    MgnpPasswordInput,
-    MgnpPasswordToggle,
-    MgnpNumberField,
-    MgnpNumberFieldInput,
-    MgnpNumberFieldIncrement,
-    MgnpNumberFieldDecrement,
+    MgPassword,
+    MgPasswordInput,
+    MgPasswordToggle,
+    MgNumberField,
+    MgNumberFieldInput,
+    MgNumberFieldIncrement,
+    MgNumberFieldDecrement,
     NgIcon,
     FormField,
     FormRoot,
@@ -90,9 +90,9 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
       </div>
       <div mgnpFormField>
         <p mgnpLabel>Password</p>
-        <div mgnpPassword #password="mgnpPassword">
-          <input mgInput mgnpPasswordInput type="password" [formField]="form.password" />
-          <button mgButton variant="ghost" mgnpPasswordToggle>
+        <div mgPassword #password="mgPassword">
+          <input mgInput mgPasswordInput type="password" [formField]="form.password" />
+          <button mgButton variant="ghost" mgPasswordToggle>
             <ng-icon [name]="password.state().visible() ? 'heroEyeSlashMini' : 'heroEyeMini'" />
           </button>
         </div>
@@ -115,10 +115,10 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
       </div>
       <div mgnpFormField>
         <p mgnpLabel>What is the meaning of life ?</p>
-        <div mgnpNumberField mgnpNumberFieldMin="0" [formField]="form.LifeMeaning">
-          <button mgnpNumberFieldDecrement>-</button>
-          <input mgnpNumberFieldInput />
-          <button mgnpNumberFieldIncrement>+</button>
+        <div mgNumberField mgNumberFieldMin="0" [formField]="form.LifeMeaning">
+          <button mgNumberFieldDecrement>-</button>
+          <input mgNumberFieldInput />
+          <button mgNumberFieldIncrement>+</button>
         </div>
         <p mgnpError mgnpErrorValidator="required">You must say what is, for you, the meaning of life.</p>
         <p mgnpError mgnpErrorValidator="min">The meaning of life must be at least 0.</p>

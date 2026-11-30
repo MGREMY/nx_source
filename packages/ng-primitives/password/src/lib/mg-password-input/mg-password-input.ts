@@ -7,19 +7,22 @@ import {
 import { Directive } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpPasswordInput]',
+  selector: '[mgPasswordInput]',
   providers: [providePasswordInputState()],
+  host: {
+    'data-mg-slot': 'password-input',
+  },
   hostDirectives: [
     {
       directive: NgpPasswordInput,
       inputs: [
         'disabled:disabled',
-        'ngpPasswordInputIgnorePasswordManagers:mgnpPasswordInputIgnorePasswordManagers',
+        'ngpPasswordInputIgnorePasswordManagers:mgPasswordInputIgnorePasswordManagers',
       ],
     },
   ],
-  exportAs: 'mgnpPasswordInput',
+  exportAs: 'mgPasswordInput',
 })
-export class MgnpPasswordInput {
+export class MgPasswordInput {
   readonly state = injectPasswordInputState();
 }
