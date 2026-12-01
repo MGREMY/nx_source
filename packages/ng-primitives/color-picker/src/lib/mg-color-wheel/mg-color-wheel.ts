@@ -1,44 +1,36 @@
-import { MgnpColorPicker, MgnpColorPickerCva } from '../mgnp-color-picker/mgnp-color-picker';
+import { MgColorPicker } from '../mg-color-picker/mg-color-picker';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { colorWheel } from '@mgremy/styles';
 import { injectColorWheelState, NgpColorWheel, provideColorWheelState } from 'ng-primitives/color';
 
 import { computed, Directive, inject } from '@angular/core';
 
-export type MgnpColorWheelCva = MgnpColorPickerCva;
-
-export const [mgnpColorWheelVariants, provideMgnpColorWheelConfig, injectMgnpColorWheelConfig] =
-  createMgnpComponent<MgnpColorWheelCva>('color-wheel', {
-    variant: 'default',
-  });
-
 @Directive({
-  selector: '[mgnpColorWheel]',
+  selector: '[mgColorWheel]',
   providers: [provideColorWheelState()],
+  host: {
+    'data-mg-slot': 'color-wheel',
+    '[class]': 'classes()',
+  },
   hostDirectives: [
     {
       directive: NgpColorWheel,
       inputs: [
-        'ngpColorWheelValue:mgnpColorWheelValue',
-        'ngpColorWheelDefaultValue:mgnpColorWheelDefaultValue',
-        'ngpColorWheelColorSpace:mgnpColorWheelColorSpace',
-        'ngpColorWheelDisabled:mgnpColorWheelDisabled',
+        'ngpColorWheelValue:mgColorWheelValue',
+        'ngpColorWheelDefaultValue:mgColorWheelDefaultValue',
+        'ngpColorWheelColorSpace:mgColorWheelColorSpace',
+        'ngpColorWheelDisabled:mgColorWheelDisabled',
       ],
-      outputs: ['ngpColorWheelValueChange:mgnpColorWheelValueChange'],
+      outputs: ['ngpColorWheelValueChange:mgColorWheelValueChange'],
     },
   ],
-  exportAs: 'mgnpColorWheel',
+  exportAs: 'mgColorWheel',
 })
-export class MgnpColorWheel {
-  private readonly _colorPicker = inject(MgnpColorPicker, { optional: true });
-
-  readonly config = injectMgnpColorWheelConfig();
+export class MgColorWheel {
+  private readonly _colorPicker = inject(MgColorPicker, { optional: true });
   readonly state = injectColorWheelState();
 
-  readonly variant = computed(() => this._colorPicker?.variant() ?? this.config.variant);
+  readonly variant = computed(() => this._colorPicker?.variant() ?? 'default');
 
-  constructor() {
-    classes(() => mgnpColorWheelVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => colorWheel({ variant: this.variant() }));
 }

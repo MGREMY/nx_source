@@ -1,7 +1,6 @@
-import { MgnpColorPicker, MgnpColorPickerCva } from '../mgnp-color-picker/mgnp-color-picker';
+import { MgColorPicker } from '../mg-color-picker/mg-color-picker';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { colorWheelThumb } from '@mgremy/styles';
 import {
   injectColorWheelThumbState,
   NgpColorWheelThumb,
@@ -10,37 +9,21 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
-export type MgnpColorWheelThumbCva = MgnpColorPickerCva;
-
-export const [
-  mgnpColorWheelThumbVariants,
-  provideMgnpColorWheelThumbConfig,
-  injectMgnpColorWheelThumbConfig,
-] = createMgnpComponent<MgnpColorWheelThumbCva>('color-wheel-thumb', {
-  variant: 'default',
-});
-
 @Directive({
-  selector: '[mgnpColorWheelThumb]',
+  selector: '[mgColorWheelThumb]',
   providers: [provideColorWheelThumbState()],
-  hostDirectives: [
-    {
-      directive: NgpColorWheelThumb,
-      inputs: [],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpColorWheelThumb',
+  host: {
+    'data-mg-slot': 'color-wheel-thumb',
+    '[class]': 'classes()',
+  },
+  hostDirectives: [NgpColorWheelThumb],
+  exportAs: 'mgColorWheelThumb',
 })
-export class MgnpColorWheelThumb {
-  private readonly _colorPicker = inject(MgnpColorPicker, { optional: true });
-
-  readonly config = injectMgnpColorWheelThumbConfig();
+export class MgColorWheelThumb {
+  private readonly _colorPicker = inject(MgColorPicker, { optional: true });
   readonly state = injectColorWheelThumbState();
 
-  readonly variant = computed(() => this._colorPicker?.variant() ?? this.config.variant);
+  readonly variant = computed(() => this._colorPicker?.variant() ?? 'default');
 
-  constructor() {
-    classes(() => mgnpColorWheelThumbVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => colorWheelThumb({ variant: this.variant() }));
 }

@@ -1,25 +1,25 @@
 import {
   Color,
-  MgnpColorField,
-  MgnpColorPicker,
-  MgnpColorSwatch,
-  MgnpColorWheel,
-  MgnpColorWheelThumb,
+  MgColorField,
+  MgColorPicker,
+  MgColorSwatch,
+  MgColorWheel,
+  MgColorWheelThumb,
 } from '@mgremy/ng-primitives/color-picker';
 
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [MgnpColorPicker, MgnpColorField, MgnpColorWheel, MgnpColorWheelThumb, MgnpColorSwatch],
+  imports: [MgColorPicker, MgColorField, MgColorWheel, MgColorWheelThumb, MgColorSwatch],
   template: `
-    <div mgnpColorPicker class="justify-self-center" [mgnpColorPickerDefaultValue]="c">
-      <div mgnpColorWheel>
-        <div mgnpColorWheelThumb></div>
+    <div mgColorPicker class="justify-self-center" [mgColorPickerDefaultValue]="c">
+      <div mgColorWheel>
+        <div mgColorWheelThumb></div>
       </div>
 
       <div class="flex flex-row gap-4 items-center">
-        <div mgnpColorSwatch></div>
-        <input mgnpColorField aria-label="Hex" />
+        <div mgColorSwatch></div>
+        <input mgColorField aria-label="Hex" />
       </div>
     </div>
   `,

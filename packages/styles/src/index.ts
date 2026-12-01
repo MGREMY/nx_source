@@ -3,6 +3,7 @@ export * from './lib/avatar';
 export * from './lib/breadcrumb';
 export * from './lib/button';
 export * from './lib/checkbox';
+export * from './lib/color-picker';
 export * from './lib/combobox';
 export * from './lib/date-picker';
 export * from './lib/dialog';

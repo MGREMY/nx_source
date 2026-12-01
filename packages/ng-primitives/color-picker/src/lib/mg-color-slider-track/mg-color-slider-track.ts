@@ -1,7 +1,6 @@
-import { MgnpColorPicker, MgnpColorPickerCva } from '../mgnp-color-picker/mgnp-color-picker';
+import { MgColorPicker } from '../mg-color-picker/mg-color-picker';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { colorSliderTrack } from '@mgremy/styles';
 import {
   injectColorSliderTrackState,
   NgpColorSliderTrack,
@@ -10,37 +9,21 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
-export type MgnpColorSliderTrackCva = MgnpColorPickerCva;
-
-export const [
-  mgnpColorSliderTrackVariants,
-  provideMgnpColorSliderTrackConfig,
-  injectMgnpColorSliderTrackConfig,
-] = createMgnpComponent<MgnpColorSliderTrackCva>('color-slider-track', {
-  variant: 'default',
-});
-
 @Directive({
-  selector: '[mgnpColorSliderTrack]',
+  selector: '[mgColorSliderTrack]',
   providers: [provideColorSliderTrackState()],
-  hostDirectives: [
-    {
-      directive: NgpColorSliderTrack,
-      inputs: [],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpColorSliderTrack',
+  host: {
+    'data-mg-slot': 'color-slider-track',
+    '[class]': 'classes()',
+  },
+  hostDirectives: [NgpColorSliderTrack],
+  exportAs: 'mgColorSliderTrack',
 })
-export class MgnpColorSliderTrack {
-  private readonly _colorPicker = inject(MgnpColorPicker, { optional: true });
-
-  readonly config = injectMgnpColorSliderTrackConfig();
+export class MgColorSliderTrack {
+  private readonly _colorPicker = inject(MgColorPicker, { optional: true });
   readonly state = injectColorSliderTrackState();
 
-  readonly variant = computed(() => this._colorPicker?.variant() ?? this.config.variant);
+  readonly variant = computed(() => this._colorPicker?.variant() ?? 'default');
 
-  constructor() {
-    classes(() => mgnpColorSliderTrackVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => colorSliderTrack({ variant: this.variant() }));
 }

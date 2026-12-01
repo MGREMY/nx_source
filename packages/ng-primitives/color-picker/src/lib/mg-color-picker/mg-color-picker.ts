@@ -1,5 +1,5 @@
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { createMgConfig } from '@mgremy/ng-primitives';
+import { colorPicker, type ColorPickerVariant } from '@mgremy/styles';
 import {
   Color,
   injectColorPickerState,
@@ -8,49 +8,51 @@ import {
 } from 'ng-primitives/color';
 import { ChangeFn, provideValueAccessor, TouchedFn } from 'ng-primitives/utils';
 
-import { Directive, input } from '@angular/core';
+import { computed, Directive, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ControlValueAccessor } from '@angular/forms';
 
-export type MgnpColorPickerCva = {
-  variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+export type MgColorPickerConfig = {
+  variant: ColorPickerVariant;
 };
 
-export const [mgnpColorPickerVariants, provideMgnpColorPiclerConfig, injectMgnpColorPickerConfig] =
-  createMgnpComponent<MgnpColorPickerCva>('color-picker', {
+export const [provideMgColorPickerConfig, injectMgColorPickerConfig] =
+  createMgConfig<MgColorPickerConfig>('color-picker', {
     variant: 'default',
   });
 
 @Directive({
-  selector: '[mgnpColorPicker]',
-  providers: [provideColorPickerState(), provideValueAccessor(MgnpColorPicker)],
+  selector: '[mgColorPicker]',
+  providers: [provideColorPickerState(), provideValueAccessor(MgColorPicker)],
   host: {
+    'data-mg-slot': 'color-picker',
+    '[class]': 'classes()',
     '(focusout)': 'onTouchedFn?.()',
   },
   hostDirectives: [
     {
       directive: NgpColorPicker,
       inputs: [
-        'ngpColorPickerValue:mgnpColorPickerValue',
-        'ngpColorPickerDefaultValue:mgnpColorPickerDefaultValue',
+        'ngpColorPickerValue:mgColorPickerValue',
+        'ngpColorPickerDefaultValue:mgColorPickerDefaultValue',
       ],
-      outputs: ['ngpColorPickerValueChange:mgnpColorPickerValueChange'],
+      outputs: ['ngpColorPickerValueChange:mgColorPickerValueChange'],
     },
   ],
-  exportAs: 'mgnpColorPicker',
+  exportAs: 'mgColorPicker',
 })
-export class MgnpColorPicker implements ControlValueAccessor {
-  readonly config = injectMgnpColorPickerConfig();
+export class MgColorPicker implements ControlValueAccessor {
+  readonly config = injectMgColorPickerConfig();
   readonly state = injectColorPickerState();
 
   protected onChangeFn?: ChangeFn<Color>;
   protected onTouchedFn?: TouchedFn;
 
-  readonly variant = input<MgnpColorPickerCva['variant']>(this.config.variant);
+  readonly variant = input<ColorPickerVariant>(this.config.variant);
+
+  protected readonly classes = computed(() => colorPicker({ variant: this.variant() }));
 
   constructor() {
-    classes(() => mgnpColorPickerVariants({ variant: this.variant() }));
-
     this.state()
       .valueChange.pipe(takeUntilDestroyed())
       .subscribe((value) => this.onChangeFn?.(value));

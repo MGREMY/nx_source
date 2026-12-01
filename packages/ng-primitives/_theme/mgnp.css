@@ -3,8 +3,6 @@
 @import './_animation.css';
 @import './_cdk.css';
 
-@import './components/color-picker.css';
-
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant light (&:where(:not(.dark, .dark *)));
 

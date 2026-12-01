@@ -1,7 +1,6 @@
-import { MgnpColorPicker, MgnpColorPickerCva } from '../mgnp-color-picker/mgnp-color-picker';
+import { MgColorPicker } from '../mg-color-picker/mg-color-picker';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { colorSlider } from '@mgremy/styles';
 import {
   injectColorSliderState,
   NgpColorSlider,
@@ -10,41 +9,34 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
-export type MgnpColorSliderCva = MgnpColorPickerCva;
-
-export const [mgnpColorSliderVariants, provideMgnpColorSliderConfig, injectMgnpColorSliderConfig] =
-  createMgnpComponent<MgnpColorSliderCva>('color-slider', {
-    variant: 'default',
-  });
-
 @Directive({
-  selector: '[mgnpColorSlider]',
+  selector: '[mgColorSlider]',
   providers: [provideColorSliderState()],
+  host: {
+    'data-mg-slot': 'color-slider',
+    '[class]': 'classes()',
+  },
   hostDirectives: [
     {
       directive: NgpColorSlider,
       inputs: [
-        'ngpColorSliderValue:mgnpColorSliderValue',
-        'ngpColorSliderDefaultValue:mgnpColorSliderDefaultValue',
-        'ngpColorSliderChannel:mgnpColorSliderChannel',
-        'ngpColorSliderColorSpace:mgnpColorSliderColorSpace',
-        'ngpColorSliderOrientation:mgnpColorSliderOrientation',
-        'ngpColorSliderDisabled:mgnpColorSliderDisabled',
+        'ngpColorSliderValue:mgColorSliderValue',
+        'ngpColorSliderDefaultValue:mgColorSliderDefaultValue',
+        'ngpColorSliderChannel:mgColorSliderChannel',
+        'ngpColorSliderColorSpace:mgColorSliderColorSpace',
+        'ngpColorSliderOrientation:mgColorSliderOrientation',
+        'ngpColorSliderDisabled:mgColorSliderDisabled',
       ],
-      outputs: ['ngpColorSliderValueChange:mgnpColorSliderValueChange'],
+      outputs: ['ngpColorSliderValueChange:mgColorSliderValueChange'],
     },
   ],
-  exportAs: 'mgnpColorSlider',
+  exportAs: 'mgColorSlider',
 })
-export class MgnpColorSlider {
-  private readonly _colorPicker = inject(MgnpColorPicker, { optional: true });
-
-  readonly config = injectMgnpColorSliderConfig();
+export class MgColorSlider {
+  private readonly _colorPicker = inject(MgColorPicker, { optional: true });
   readonly state = injectColorSliderState();
 
-  readonly variant = computed(() => this._colorPicker?.variant() ?? this.config.variant);
+  readonly variant = computed(() => this._colorPicker?.variant() ?? 'default');
 
-  constructor() {
-    classes(() => mgnpColorSliderVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => colorSlider({ variant: this.variant() }));
 }

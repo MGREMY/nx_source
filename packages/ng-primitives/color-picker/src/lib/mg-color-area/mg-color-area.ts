@@ -1,46 +1,38 @@
-import { MgnpColorPicker, MgnpColorPickerCva } from '../mgnp-color-picker/mgnp-color-picker';
+import { MgColorPicker } from '../mg-color-picker/mg-color-picker';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { colorArea } from '@mgremy/styles';
 import { injectColorAreaState, NgpColorArea, provideColorAreaState } from 'ng-primitives/color';
 
 import { computed, Directive, inject } from '@angular/core';
 
-export type MgnpColorAreaCva = MgnpColorPickerCva;
-
-export const [mgnpColorAreaVariants, provideMgnpColorAreaConfig, injectMgnpColorAreaConfig] =
-  createMgnpComponent<MgnpColorAreaCva>('color-area', {
-    variant: 'default',
-  });
-
 @Directive({
-  selector: '[mgnpColorArea]',
+  selector: '[mgColorArea]',
   providers: [provideColorAreaState()],
+  host: {
+    'data-mg-slot': 'color-area',
+    '[class]': 'classes()',
+  },
   hostDirectives: [
     {
       directive: NgpColorArea,
       inputs: [
-        'ngpColorAreaValue:mgnpColorAreaValue',
-        'ngpColorAreaDefaultValue:mgnpColorAreaDefaultValue',
-        'ngpColorAreaXChannel:mgnpColorAreaXChannel',
-        'ngpColorAreaYChannel:mgnpColorAreaYChannel',
-        'ngpColorAreaColorSpace:mgnpColorAreaColorSpace',
-        'ngpColorAreaDisabled:mgnpColorAreaDisabled',
+        'ngpColorAreaValue:mgColorAreaValue',
+        'ngpColorAreaDefaultValue:mgColorAreaDefaultValue',
+        'ngpColorAreaXChannel:mgColorAreaXChannel',
+        'ngpColorAreaYChannel:mgColorAreaYChannel',
+        'ngpColorAreaColorSpace:mgColorAreaColorSpace',
+        'ngpColorAreaDisabled:mgColorAreaDisabled',
       ],
-      outputs: ['ngpColorAreaValueChange:mgnpColorAreaValueChange'],
+      outputs: ['ngpColorAreaValueChange:mgColorAreaValueChange'],
     },
   ],
-  exportAs: 'mgnpColorArea',
+  exportAs: 'mgColorArea',
 })
-export class MgnpColorArea {
-  private readonly _colorPicker = inject(MgnpColorPicker, { optional: true });
-
-  readonly config = injectMgnpColorAreaConfig();
+export class MgColorArea {
+  private readonly _colorPicker = inject(MgColorPicker, { optional: true });
   readonly state = injectColorAreaState();
 
-  readonly variant = computed(() => this._colorPicker?.variant() ?? this.config.variant);
+  readonly variant = computed(() => this._colorPicker?.variant() ?? 'default');
 
-  constructor() {
-    classes(() => mgnpColorAreaVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => colorArea({ variant: this.variant() }));
 }

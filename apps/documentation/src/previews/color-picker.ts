@@ -1,46 +1,46 @@
 import {
   Color,
-  MgnpColorArea,
-  MgnpColorAreaThumb,
-  MgnpColorField,
-  MgnpColorPicker,
-  MgnpColorPickerCva,
-  MgnpColorSlider,
-  MgnpColorSliderThumb,
-  MgnpColorSliderTrack,
-  MgnpColorSwatch,
+  MgColorArea,
+  MgColorAreaThumb,
+  MgColorField,
+  MgColorPicker,
+  MgColorPickerConfig,
+  MgColorSlider,
+  MgColorSliderThumb,
+  MgColorSliderTrack,
+  MgColorSwatch,
 } from '@mgremy/ng-primitives/color-picker';
 
 import { Component } from '@angular/core';
 
 @Component({
   imports: [
-    MgnpColorPicker,
-    MgnpColorArea,
-    MgnpColorAreaThumb,
-    MgnpColorSlider,
-    MgnpColorSliderTrack,
-    MgnpColorSliderThumb,
-    MgnpColorField,
-    MgnpColorSwatch,
+    MgColorPicker,
+    MgColorArea,
+    MgColorAreaThumb,
+    MgColorSlider,
+    MgColorSliderTrack,
+    MgColorSliderThumb,
+    MgColorField,
+    MgColorSwatch,
   ],
   template: `
     <div class="flex flex-col gap-2 w-full items-center justify-center">
       @for (variant of _variants; track $index) {
         <span>{{ variant }}</span>
-        <div mgnpColorPicker [variant]="variant" [mgnpColorPickerDefaultValue]="c">
-          <div mgnpColorArea mgnpColorAreaXChannel="saturation" mgnpColorAreaYChannel="brightness">
-            <div mgnpColorAreaThumb></div>
+        <div mgColorPicker [variant]="variant" [mgColorPickerDefaultValue]="c">
+          <div mgColorArea mgColorAreaXChannel="saturation" mgColorAreaYChannel="brightness">
+            <div mgColorAreaThumb></div>
           </div>
 
-          <div mgnpColorSlider mgnpColorSliderChannel="hue">
-            <div mgnpColorSliderTrack></div>
-            <div mgnpColorSliderThumb></div>
+          <div mgColorSlider mgColorSliderChannel="hue">
+            <div mgColorSliderTrack></div>
+            <div mgColorSliderThumb></div>
           </div>
 
           <div class="flex flex-row gap-4 items-center">
-            <div mgnpColorSwatch></div>
-            <input mgnpColorField aria-label="Hex" />
+            <div mgColorSwatch></div>
+            <input mgColorField aria-label="Hex" />
           </div>
         </div>
       }
@@ -56,6 +56,6 @@ export default class ColorPicker {
     'success',
     'warning',
     'danger',
-  ] as MgnpColorPickerCva['variant'][];
+  ] as MgColorPickerConfig['variant'][];
   readonly c = Color.parse('#00a6f4');
 }

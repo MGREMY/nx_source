@@ -1,7 +1,6 @@
-import { MgnpColorPicker, MgnpColorPickerCva } from '../mgnp-color-picker/mgnp-color-picker';
+import { MgColorPicker } from '../mg-color-picker/mg-color-picker';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { colorSwatchPicker } from '@mgremy/styles';
 import {
   injectColorSwatchPickerState,
   NgpColorSwatchPicker,
@@ -10,46 +9,36 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
-export type MgnpColorSwatchPickerCva = MgnpColorPickerCva;
-
-export const [
-  mgnpColorSwatchPickerVariants,
-  provideMgnpColorSwatchPickerConfig,
-  injectMgnpColorSwatchPickerConfig,
-] = createMgnpComponent<MgnpColorSwatchPickerCva>('color-swatch-picker', {
-  variant: 'default',
-});
-
 @Directive({
-  selector: '[mgnpColorSwatchPicker]',
+  selector: '[mgColorSwatchPicker]',
   providers: [provideColorSwatchPickerState()],
+  host: {
+    'data-mg-slot': 'color-swatch-picker',
+    '[class]': 'classes()',
+  },
   hostDirectives: [
     {
       directive: NgpColorSwatchPicker,
       inputs: [
-        'ngpColorSwatchPickerValue:mgnpColorSwatchPickerValue',
-        'ngpColorSwatchPickerDefaultValue:mgnpColorSwatchPickerDefaultValue',
-        'ngpColorSwatchPickerOrientation:mgnpColorSwatchPickerOrientation',
-        'ngpColorSwatchPickerDisabled:mgnpColorSwatchPickerDisabled',
+        'ngpColorSwatchPickerValue:mgColorSwatchPickerValue',
+        'ngpColorSwatchPickerDefaultValue:mgColorSwatchPickerDefaultValue',
+        'ngpColorSwatchPickerOrientation:mgColorSwatchPickerOrientation',
+        'ngpColorSwatchPickerDisabled:mgColorSwatchPickerDisabled',
       ],
-      outputs: ['ngpColorSwatchPickerValueChange:mgnpColorSwatchPickerValueChange'],
+      outputs: ['ngpColorSwatchPickerValueChange:mgColorSwatchPickerValueChange'],
     },
   ],
-  exportAs: 'mgnpColorSwatchPicker',
+  exportAs: 'mgColorSwatchPicker',
 })
-export class MgnpColorSwatchPicker {
-  private readonly _colorPicker = inject(MgnpColorPicker, { optional: true });
-
-  readonly config = injectMgnpColorSwatchPickerConfig();
+export class MgColorSwatchPicker {
+  private readonly _colorPicker = inject(MgColorPicker, { optional: true });
   readonly state = injectColorSwatchPickerState();
 
-  readonly variant = computed(() => this._colorPicker?.variant() ?? this.config.variant);
+  readonly variant = computed(() => this._colorPicker?.variant() ?? 'default');
 
-  constructor() {
-    classes(() =>
-      mgnpColorSwatchPickerVariants({
-        variant: this.variant(),
-      })
-    );
-  }
+  protected readonly classes = computed(() =>
+    colorSwatchPicker({
+      variant: this.variant(),
+    })
+  );
 }

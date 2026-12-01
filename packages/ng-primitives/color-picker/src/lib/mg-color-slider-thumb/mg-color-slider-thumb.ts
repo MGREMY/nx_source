@@ -1,7 +1,6 @@
-import { MgnpColorPicker, MgnpColorPickerCva } from '../mgnp-color-picker/mgnp-color-picker';
+import { MgColorPicker } from '../mg-color-picker/mg-color-picker';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { colorSliderThumb } from '@mgremy/styles';
 import {
   injectColorSliderThumbState,
   NgpColorSliderThumb,
@@ -10,40 +9,30 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
-export type MgnpColorSliderThumbCva = MgnpColorPickerCva;
-
-export const [
-  mgnpColorSliderThumbVariants,
-  provideMgnpColorSliderThumbConfig,
-  injectMgnpColorSliderThumbConfig,
-] = createMgnpComponent<MgnpColorSliderThumbCva>('color-slider-thumb', {
-  variant: 'default',
-});
-
 @Directive({
-  selector: '[mgnpColorSliderThumb]',
+  selector: '[mgColorSliderThumb]',
   providers: [provideColorSliderThumbState()],
+  host: {
+    'data-mg-slot': 'color-slider-thumb',
+    '[class]': 'classes()',
+  },
   hostDirectives: [
     {
       directive: NgpColorSliderThumb,
       inputs: [],
       outputs: [
-        'ngpColorSliderThumbDragStart:mgnpColorSliderThumbDragStart',
-        'ngpColorSliderThumbDragEnd:mgnpColorSliderThumbDragEnd',
+        'ngpColorSliderThumbDragStart:mgColorSliderThumbDragStart',
+        'ngpColorSliderThumbDragEnd:mgColorSliderThumbDragEnd',
       ],
     },
   ],
-  exportAs: 'mgnpColorSliderThumb',
+  exportAs: 'mgColorSliderThumb',
 })
-export class MgnpColorSliderThumb {
-  private readonly _colorPicker = inject(MgnpColorPicker, { optional: true });
-
-  readonly config = injectMgnpColorSliderThumbConfig();
+export class MgColorSliderThumb {
+  private readonly _colorPicker = inject(MgColorPicker, { optional: true });
   readonly state = injectColorSliderThumbState();
 
-  readonly variant = computed(() => this._colorPicker?.variant() ?? this.config.variant);
+  readonly variant = computed(() => this._colorPicker?.variant() ?? 'default');
 
-  constructor() {
-    classes(() => mgnpColorSliderThumbVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => colorSliderThumb({ variant: this.variant() }));
 }

@@ -1,7 +1,6 @@
-import { MgnpColorPicker, MgnpColorPickerCva } from '../mgnp-color-picker/mgnp-color-picker';
+import { MgColorPicker } from '../mg-color-picker/mg-color-picker';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { colorAreaThumb } from '@mgremy/styles';
 import {
   injectColorAreaThumbState,
   NgpColorAreaThumb,
@@ -10,37 +9,21 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
-export type MgnpColorAreaThumbCva = MgnpColorPickerCva;
-
-export const [
-  mgnpColorAreaThumbVariants,
-  provideMgnpColorAreaThumbConfig,
-  injectMgnpColorAreaThumbConfig,
-] = createMgnpComponent<MgnpColorAreaThumbCva>('color-area-thumb', {
-  variant: 'default',
-});
-
 @Directive({
-  selector: '[mgnpColorAreaThumb]',
+  selector: '[mgColorAreaThumb]',
   providers: [provideColorAreaThumbState()],
-  hostDirectives: [
-    {
-      directive: NgpColorAreaThumb,
-      inputs: [],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpColorAreaThumb',
+  host: {
+    'data-mg-slot': 'color-area-thumb',
+    '[class]': 'classes()',
+  },
+  hostDirectives: [NgpColorAreaThumb],
+  exportAs: 'mgColorAreaThumb',
 })
-export class MgnpColorAreaThumb {
-  private readonly _colorPicker = inject(MgnpColorPicker, { optional: true });
-
-  readonly config = injectMgnpColorAreaThumbConfig();
+export class MgColorAreaThumb {
+  private readonly _colorPicker = inject(MgColorPicker, { optional: true });
   readonly state = injectColorAreaThumbState();
 
-  readonly variant = computed(() => this._colorPicker?.variant() ?? this.config.variant);
+  readonly variant = computed(() => this._colorPicker?.variant() ?? 'default');
 
-  constructor() {
-    classes(() => mgnpColorAreaThumbVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => colorAreaThumb({ variant: this.variant() }));
 }
