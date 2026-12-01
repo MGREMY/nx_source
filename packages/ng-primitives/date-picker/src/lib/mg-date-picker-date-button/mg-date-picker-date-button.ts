@@ -1,8 +1,7 @@
-import { MgnpDatePicker, MgnpDatePickerCva } from '../mgnp-date-picker/mgnp-date-picker';
-import { MgnpDateRangePicker } from '../mgnp-date-range-picker/mgnp-date-range-picker';
+import { MgDatePicker } from '../mg-date-picker/mg-date-picker';
+import { MgDateRangePicker } from '../mg-date-range-picker/mg-date-range-picker';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { datePickerDateButton } from '@mgremy/styles';
 import {
   injectDatePickerDateButtonState,
   NgpDatePickerDateButton,
@@ -11,42 +10,26 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
-export type MgnpDatePickerDateButtonCva = MgnpDatePickerCva;
-
-export const [
-  mgnpDatePickerDateButtonVariants,
-  provideMgnpDatePickerDateButtonConfig,
-  injectMgnpDatePickerDateButtonConfig,
-] = createMgnpComponent<MgnpDatePickerDateButtonCva>('date-picker-date-button', {
-  variant: 'default',
-});
-
 @Directive({
-  selector: '[mgnpDatePickerDateButton]',
+  selector: '[mgDatePickerDateButton]',
   providers: [provideDatePickerDateButtonState()],
-  hostDirectives: [
-    {
-      directive: NgpDatePickerDateButton,
-      inputs: [],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpDatePickerDateButton',
+  host: {
+    'data-mg-slot': 'date-picker-date-button',
+    '[class]': 'classes()',
+  },
+  hostDirectives: [NgpDatePickerDateButton],
+  exportAs: 'mgDatePickerDateButton',
 })
-export class MgnpDatePickerDateButton {
+export class MgDatePickerDateButton {
   private readonly _datePicker =
-    inject(MgnpDatePicker, { optional: true }) ?? inject(MgnpDateRangePicker, { optional: true });
-
-  readonly config = injectMgnpDatePickerDateButtonConfig();
+    inject(MgDatePicker, { optional: true }) ?? inject(MgDateRangePicker, { optional: true });
   readonly state = injectDatePickerDateButtonState();
 
-  readonly variant = computed(() => this._datePicker?.variant() ?? this.config.variant);
+  readonly variant = computed(() => this._datePicker?.variant() ?? 'default');
 
-  constructor() {
-    classes(() =>
-      mgnpDatePickerDateButtonVariants({
-        variant: this.variant(),
-      })
-    );
-  }
+  protected readonly classes = computed(() =>
+    datePickerDateButton({
+      variant: this.variant(),
+    })
+  );
 }

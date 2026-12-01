@@ -1,5 +1,5 @@
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { createMgConfig } from '@mgremy/ng-primitives';
+import { datePicker, type DatePickerVariant } from '@mgremy/styles';
 import {
   injectDatePickerState,
   NgpDatePicker,
@@ -7,59 +7,61 @@ import {
 } from 'ng-primitives/date-picker';
 import { ChangeFn, provideValueAccessor, TouchedFn } from 'ng-primitives/utils';
 
-import { Directive, input } from '@angular/core';
+import { computed, Directive, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ControlValueAccessor } from '@angular/forms';
 
-export type MgnpDatePickerCva = {
-  variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+export type MgDatePickerConfig = {
+  variant: DatePickerVariant;
 };
 
-export const [mgnpDatePickerVariants, provideMgnpDatePickerConfig, injectMgnpDatePickerConfig] =
-  createMgnpComponent<MgnpDatePickerCva>('date-picker', {
+export const [provideMgDatePickerConfig, injectMgDatePickerConfig] =
+  createMgConfig<MgDatePickerConfig>('date-picker', {
     variant: 'default',
   });
 
 @Directive({
-  selector: '[mgnpDatePicker]',
-  providers: [provideDatePickerState(), provideValueAccessor(MgnpDatePicker)],
+  selector: '[mgDatePicker]',
+  providers: [provideDatePickerState(), provideValueAccessor(MgDatePicker)],
   host: {
+    'data-mg-slot': 'date-picker',
+    '[class]': 'classes()',
     '(focusout)': 'onTouchedFn?.()',
   },
   hostDirectives: [
     {
       directive: NgpDatePicker,
       inputs: [
-        'ngpDatePickerMin:mgnpDatePickerMin',
-        'ngpDatePickerMax:mgnpDatePickerMax',
-        'ngpDatePickerDisabled:mgnpDatePickerDisabled',
-        'ngpDatePickerDateDisabled:mgnpDatePickerDateDisabled',
-        'ngpDatePickerFirstDayOfWeek:mgnpDatePickerFirstDayOfWeek',
-        'ngpDatePickerDate:mgnpDatePickerDate',
-        'ngpDatePickerDefaultDate:mgnpDatePickerDefaultDate',
-        'ngpDatePickerFocusedDate:mgnpDatePickerFocusedDate',
-        'ngpDatePickerDefaultFocusedDate:mgnpDatePickerDefaultFocusedDate',
+        'ngpDatePickerMin:mgDatePickerMin',
+        'ngpDatePickerMax:mgDatePickerMax',
+        'ngpDatePickerDisabled:mgDatePickerDisabled',
+        'ngpDatePickerDateDisabled:mgDatePickerDateDisabled',
+        'ngpDatePickerFirstDayOfWeek:mgDatePickerFirstDayOfWeek',
+        'ngpDatePickerDate:mgDatePickerDate',
+        'ngpDatePickerDefaultDate:mgDatePickerDefaultDate',
+        'ngpDatePickerFocusedDate:mgDatePickerFocusedDate',
+        'ngpDatePickerDefaultFocusedDate:mgDatePickerDefaultFocusedDate',
       ],
       outputs: [
-        'ngpDatePickerDateChange:mgnpDatePickerDateChange',
-        'ngpDatePickerFocusedDateChange:mgnpDatePickerFocusedDateChange',
+        'ngpDatePickerDateChange:mgDatePickerDateChange',
+        'ngpDatePickerFocusedDateChange:mgDatePickerFocusedDateChange',
       ],
     },
   ],
-  exportAs: 'mgnpDatePicker',
+  exportAs: 'mgDatePicker',
 })
-export class MgnpDatePicker<T = Date> implements ControlValueAccessor {
-  readonly config = injectMgnpDatePickerConfig();
+export class MgDatePicker<T = Date> implements ControlValueAccessor {
+  readonly config = injectMgDatePickerConfig();
   readonly state = injectDatePickerState<T>();
 
-  readonly variant = input<MgnpDatePickerCva['variant']>(this.config.variant);
+  readonly variant = input<DatePickerVariant>(this.config.variant);
+
+  protected readonly classes = computed(() => datePicker({ variant: this.variant() }));
 
   protected onChangedFn?: ChangeFn<T | undefined>;
   protected onTouchedFn?: TouchedFn;
 
   constructor() {
-    classes(() => mgnpDatePickerVariants({ variant: this.variant() }));
-
     this.state()
       .dateChange.pipe(takeUntilDestroyed())
       .subscribe((value) => this.onChangedFn?.(value));

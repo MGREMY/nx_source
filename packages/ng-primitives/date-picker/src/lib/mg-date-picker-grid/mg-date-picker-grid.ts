@@ -1,8 +1,7 @@
-import { MgnpDatePicker, MgnpDatePickerCva } from '../mgnp-date-picker/mgnp-date-picker';
-import { MgnpDateRangePicker } from '../mgnp-date-range-picker/mgnp-date-range-picker';
+import { MgDatePicker } from '../mg-date-picker/mg-date-picker';
+import { MgDateRangePicker } from '../mg-date-range-picker/mg-date-range-picker';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { datePickerGrid } from '@mgremy/styles';
 import {
   injectDatePickerGridState,
   NgpDatePickerGrid,
@@ -11,40 +10,26 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
-export type MgnpDatePickerGridCva = MgnpDatePickerCva;
-
-export const [
-  mgnpDatePickerGridVariants,
-  provideMgnpDatePickerGridConfig,
-  injectMgnpDatePickerGridConfig,
-] = createMgnpComponent<MgnpDatePickerGridCva>('date-picker-grid', { variant: 'default' });
-
 @Directive({
-  selector: '[mgnpDatePickerGrid]',
+  selector: '[mgDatePickerGrid]',
   providers: [provideDatePickerGridState()],
-  hostDirectives: [
-    {
-      directive: NgpDatePickerGrid,
-      inputs: [],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpDatePickerGrid',
+  host: {
+    'data-mg-slot': 'date-picker-grid',
+    '[class]': 'classes()',
+  },
+  hostDirectives: [NgpDatePickerGrid],
+  exportAs: 'mgDatePickerGrid',
 })
-export class MgnpDatePickerGrid {
+export class MgDatePickerGrid {
   private readonly _datePicker =
-    inject(MgnpDatePicker, { optional: true }) ?? inject(MgnpDateRangePicker, { optional: true });
-
-  readonly config = injectMgnpDatePickerGridConfig();
+    inject(MgDatePicker, { optional: true }) ?? inject(MgDateRangePicker, { optional: true });
   readonly state = injectDatePickerGridState();
 
-  readonly variant = computed(() => this._datePicker?.variant() ?? this.config.variant);
+  readonly variant = computed(() => this._datePicker?.variant() ?? 'default');
 
-  constructor() {
-    classes(() =>
-      mgnpDatePickerGridVariants({
-        variant: this.variant(),
-      })
-    );
-  }
+  protected readonly classes = computed(() =>
+    datePickerGrid({
+      variant: this.variant(),
+    })
+  );
 }

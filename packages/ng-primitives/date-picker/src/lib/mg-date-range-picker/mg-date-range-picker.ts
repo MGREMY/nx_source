@@ -1,8 +1,7 @@
-import { MgnpDatePickerCva } from '../mgnp-date-picker/mgnp-date-picker';
-import { MgnpDateRange } from '../mgnp-date-range';
+import { MgDateRange } from '../mg-date-range';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { createMgConfig } from '@mgremy/ng-primitives';
+import { dateRangePicker, type DateRangePickerVariant } from '@mgremy/styles';
 import {
   injectDateRangePickerState,
   NgpDateRangePicker,
@@ -10,63 +9,64 @@ import {
 } from 'ng-primitives/date-picker';
 import { ChangeFn, provideValueAccessor, TouchedFn } from 'ng-primitives/utils';
 
-import { Directive, input } from '@angular/core';
+import { computed, Directive, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ControlValueAccessor } from '@angular/forms';
 
-export type MgnpDateRangePickerCva = MgnpDatePickerCva;
+export type MgDateRangePickerConfig = {
+  variant: DateRangePickerVariant;
+};
 
-export const [
-  mgnpDateRangePickerVariants,
-  provideMgnpDateRangePickerConfig,
-  injectMgnpDateRangePickerConfig,
-] = createMgnpComponent<MgnpDateRangePickerCva>('date-range-picker', {
-  variant: 'default',
-});
+export const [provideMgDateRangePickerConfig, injectMgDateRangePickerConfig] =
+  createMgConfig<MgDateRangePickerConfig>('date-range-picker', {
+    variant: 'default',
+  });
 
 @Directive({
-  selector: '[mgnpDateRangePicker]',
-  providers: [provideDateRangePickerState(), provideValueAccessor(MgnpDateRangePicker)],
+  selector: '[mgDateRangePicker]',
+  providers: [provideDateRangePickerState(), provideValueAccessor(MgDateRangePicker)],
   host: {
+    'data-mg-slot': 'date-range-picker',
+    '[class]': 'classes()',
     '(focusout)': 'onTouchedFn?.()',
   },
   hostDirectives: [
     {
       directive: NgpDateRangePicker,
       inputs: [
-        'ngpDateRangePickerMin:mgnpDateRangePickerMin',
-        'ngpDateRangePickerMax:mgnpDateRangePickerMax',
-        'ngpDateRangePickerDisabled:mgnpDateRangePickerDisabled',
-        'ngpDateRangePickerDateDisabled:mgnpDateRangePickerDateDisabled',
-        'ngpDateRangePickerFirstDayOfWeek:mgnpDateRangePickerFirstDayOfWeek',
-        'ngpDateRangePickerStartDate:mgnpDateRangePickerStartDate',
-        'ngpDateRangePickerDefaultStartDate:mgnpDateRangePickerDefaultStartDate',
-        'ngpDateRangePickerEndDate:mgnpDateRangePickerEndDate',
-        'ngpDateRangePickerDefaultEndDate:mgnpDateRangePickerDefaultEndDate',
-        'ngpDateRangePickerFocusedDate:mgnpDateRangePickerFocusedDate',
-        'ngpDateRangePickerDefaultFocusedDate:mgnpDateRangePickerDefaultFocusedDate',
+        'ngpDateRangePickerMin:mgDateRangePickerMin',
+        'ngpDateRangePickerMax:mgDateRangePickerMax',
+        'ngpDateRangePickerDisabled:mgDateRangePickerDisabled',
+        'ngpDateRangePickerDateDisabled:mgDateRangePickerDateDisabled',
+        'ngpDateRangePickerFirstDayOfWeek:mgDateRangePickerFirstDayOfWeek',
+        'ngpDateRangePickerStartDate:mgDateRangePickerStartDate',
+        'ngpDateRangePickerDefaultStartDate:mgDateRangePickerDefaultStartDate',
+        'ngpDateRangePickerEndDate:mgDateRangePickerEndDate',
+        'ngpDateRangePickerDefaultEndDate:mgDateRangePickerDefaultEndDate',
+        'ngpDateRangePickerFocusedDate:mgDateRangePickerFocusedDate',
+        'ngpDateRangePickerDefaultFocusedDate:mgDateRangePickerDefaultFocusedDate',
       ],
       outputs: [
-        'ngpDateRangePickerStartDateChange:mgnpDateRangePickerStartDateChange',
-        'ngpDateRangePickerEndDateChange:mgnpDateRangePickerEndDateChange',
-        'ngpDateRangePickerFocusedDateChange:mgnpDateRangePickerFocusedDateChange',
+        'ngpDateRangePickerStartDateChange:mgDateRangePickerStartDateChange',
+        'ngpDateRangePickerEndDateChange:mgDateRangePickerEndDateChange',
+        'ngpDateRangePickerFocusedDateChange:mgDateRangePickerFocusedDateChange',
       ],
     },
   ],
-  exportAs: 'mgnpDateRangePicker',
+  exportAs: 'mgDateRangePicker',
 })
-export class MgnpDateRangePicker<T = Date> implements ControlValueAccessor {
-  readonly config = injectMgnpDateRangePickerConfig();
+export class MgDateRangePicker<T = Date> implements ControlValueAccessor {
+  readonly config = injectMgDateRangePickerConfig();
   readonly state = injectDateRangePickerState<T>();
 
-  readonly variant = input<MgnpDateRangePickerCva['variant']>(this.config.variant);
+  readonly variant = input<DateRangePickerVariant>(this.config.variant);
 
-  protected onChangeFn?: ChangeFn<MgnpDateRange<T>>;
+  protected readonly classes = computed(() => dateRangePicker({ variant: this.variant() }));
+
+  protected onChangeFn?: ChangeFn<MgDateRange<T>>;
   protected onTouchedFn?: TouchedFn;
 
   constructor() {
-    classes(() => mgnpDateRangePickerVariants({ variant: this.variant() }));
-
     this.state()
       .startDateChange.pipe(takeUntilDestroyed())
       .subscribe((value) => this.onChangeFn?.({ start: value, end: this.state().endDate() }));
@@ -76,12 +76,12 @@ export class MgnpDateRangePicker<T = Date> implements ControlValueAccessor {
       .subscribe((value) => this.onChangeFn?.({ start: this.state().startDate(), end: value }));
   }
 
-  writeValue(value: MgnpDateRange<T>): void {
+  writeValue(value: MgDateRange<T>): void {
     this.state().setStart(value.start);
     this.state().setEnd(value.end);
   }
 
-  registerOnChange(fn: ChangeFn<MgnpDateRange<T>>): void {
+  registerOnChange(fn: ChangeFn<MgDateRange<T>>): void {
     this.onChangeFn = fn;
   }
 

@@ -3,15 +3,9 @@ import { NgpDatePickerCellRender } from 'ng-primitives/date-picker';
 import { Directive } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpDatePickerCellRender]',
+  selector: '[mgDatePickerCellRender]',
   providers: [],
-  hostDirectives: [
-    {
-      directive: NgpDatePickerCellRender,
-      inputs: [],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpDatePickerCellRender',
+  hostDirectives: [NgpDatePickerCellRender],
+  exportAs: 'mgDatePickerCellRender',
 })
-export class MgnpDatePickerCellRender {}
+export class MgDatePickerCellRender {}

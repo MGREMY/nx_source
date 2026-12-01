@@ -1,8 +1,7 @@
-import { MgnpDateRangePicker } from '../mgnp-date-range-picker/mgnp-date-range-picker';
-import { MgnpDatePicker, MgnpDatePickerCva } from './../mgnp-date-picker/mgnp-date-picker';
+import { MgDateRangePicker } from '../mg-date-range-picker/mg-date-range-picker';
+import { MgDatePicker } from './../mg-date-picker/mg-date-picker';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { datePickerCell } from '@mgremy/styles';
 import {
   injectDatePickerCellState,
   NgpDatePickerCell,
@@ -11,40 +10,26 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
-export type MgnpDatePickerCellCva = MgnpDatePickerCva;
-
-export const [
-  mgnpDatePickerCelllVariants,
-  provideMgnpDatePickerCellConfig,
-  injectMgnpDatePickerCellConfig,
-] = createMgnpComponent<MgnpDatePickerCellCva>('date-picker-cell', { variant: 'default' });
-
 @Directive({
-  selector: '[mgnpDatePickerCell]',
+  selector: '[mgDatePickerCell]',
   providers: [provideDatePickerCellState()],
-  hostDirectives: [
-    {
-      directive: NgpDatePickerCell,
-      inputs: [],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpDatePickerCell',
+  host: {
+    'data-mg-slot': 'date-picker-cell',
+    '[class]': 'classes()',
+  },
+  hostDirectives: [NgpDatePickerCell],
+  exportAs: 'mgDatePickerCell',
 })
-export class MgnpDatePickerCell {
+export class MgDatePickerCell {
   private readonly _datePicker =
-    inject(MgnpDatePicker, { optional: true }) ?? inject(MgnpDateRangePicker, { optional: true });
-
-  readonly config = injectMgnpDatePickerCellConfig();
+    inject(MgDatePicker, { optional: true }) ?? inject(MgDateRangePicker, { optional: true });
   readonly state = injectDatePickerCellState();
 
-  readonly variant = computed(() => this._datePicker?.variant() ?? this.config.variant);
+  readonly variant = computed(() => this._datePicker?.variant() ?? 'default');
 
-  constructor() {
-    classes(() =>
-      mgnpDatePickerCelllVariants({
-        variant: this.variant(),
-      })
-    );
-  }
+  protected readonly classes = computed(() =>
+    datePickerCell({
+      variant: this.variant(),
+    })
+  );
 }

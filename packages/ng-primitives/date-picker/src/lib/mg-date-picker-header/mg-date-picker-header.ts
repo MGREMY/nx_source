@@ -1,38 +1,29 @@
-import { MgnpDatePicker, MgnpDatePickerCva } from '../mgnp-date-picker/mgnp-date-picker';
-import { MgnpDateRangePicker } from '../mgnp-date-range-picker/mgnp-date-range-picker';
+import { MgDatePicker } from '../mg-date-picker/mg-date-picker';
+import { MgDateRangePicker } from '../mg-date-range-picker/mg-date-range-picker';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { datePickerHeader } from '@mgremy/styles';
 
 import { computed, Directive, inject } from '@angular/core';
 
-export type MgnpDatePickerHeaderCva = MgnpDatePickerCva;
-
-export const [
-  mgnpDatePickerHeaderVariants,
-  provideMgnpDatePickerHeaderConfig,
-  injectMgnpDatePickerHeaderConfig,
-] = createMgnpComponent<MgnpDatePickerHeaderCva>('date-picker-header', { variant: 'default' });
-
 @Directive({
-  selector: '[mgnpDatePickerHeader]',
+  selector: '[mgDatePickerHeader]',
   providers: [],
+  host: {
+    'data-mg-slot': 'date-picker-header',
+    '[class]': 'classes()',
+  },
   hostDirectives: [],
-  exportAs: 'mgnpDatePickerHeader',
+  exportAs: 'mgDatePickerHeader',
 })
-export class MgnpDatePickerHeader {
+export class MgDatePickerHeader {
   private readonly _datePicker =
-    inject(MgnpDatePicker, { optional: true }) ?? inject(MgnpDateRangePicker, { optional: true });
+    inject(MgDatePicker, { optional: true }) ?? inject(MgDateRangePicker, { optional: true });
 
-  readonly config = injectMgnpDatePickerHeaderConfig();
+  readonly variant = computed(() => this._datePicker?.variant() ?? 'default');
 
-  readonly variant = computed(() => this._datePicker?.variant() ?? this.config.variant);
-
-  constructor() {
-    classes(() =>
-      mgnpDatePickerHeaderVariants({
-        variant: this.variant(),
-      })
-    );
-  }
+  protected readonly classes = computed(() =>
+    datePickerHeader({
+      variant: this.variant(),
+    })
+  );
 }

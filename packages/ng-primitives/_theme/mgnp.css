@@ -4,7 +4,6 @@
 @import './_cdk.css';
 
 @import './components/color-picker.css';
-@import './components/date-picker.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant light (&:where(:not(.dark, .dark *)));

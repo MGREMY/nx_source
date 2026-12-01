@@ -1,4 +1,4 @@
-export type MgnpDateRange<T> = {
+export type MgDateRange<T> = {
   start: T | undefined;
   end: T | undefined;
 };

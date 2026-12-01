@@ -1,15 +1,15 @@
 import {
-  MgnpDatePicker,
-  MgnpDatePickerCell,
-  MgnpDatePickerCellRender,
-  MgnpDatePickerCva,
-  MgnpDatePickerDateButton,
-  MgnpDatePickerGrid,
-  MgnpDatePickerHeader,
-  MgnpDatePickerLabel,
-  MgnpDatePickerNextMonth,
-  MgnpDatePickerPreviousMonth,
-  MgnpDatePickerRowRender,
+  MgDatePicker,
+  MgDatePickerCell,
+  MgDatePickerCellRender,
+  MgDatePickerConfig,
+  MgDatePickerDateButton,
+  MgDatePickerGrid,
+  MgDatePickerHeader,
+  MgDatePickerLabel,
+  MgDatePickerNextMonth,
+  MgDatePickerPreviousMonth,
+  MgDatePickerRowRender,
 } from '@mgremy/ng-primitives/date-picker';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -20,16 +20,16 @@ import { Component } from '@angular/core';
 
 @Component({
   imports: [
-    MgnpDatePicker,
-    MgnpDatePickerPreviousMonth,
-    MgnpDatePickerNextMonth,
-    MgnpDatePickerLabel,
-    MgnpDatePickerGrid,
-    MgnpDatePickerHeader,
-    MgnpDatePickerRowRender,
-    MgnpDatePickerCell,
-    MgnpDatePickerCellRender,
-    MgnpDatePickerDateButton,
+    MgDatePicker,
+    MgDatePickerPreviousMonth,
+    MgDatePickerNextMonth,
+    MgDatePickerLabel,
+    MgDatePickerGrid,
+    MgDatePickerHeader,
+    MgDatePickerRowRender,
+    MgDatePickerCell,
+    MgDatePickerCellRender,
+    MgDatePickerDateButton,
     NgIcon,
     DatePipe,
   ],
@@ -37,17 +37,17 @@ import { Component } from '@angular/core';
     <div class="flex flex-col gap-2 w-full items-center justify-center">
       @for (variant of _variants; track $index) {
         <span>{{ variant }}</span>
-        <div mgnpDatePicker [variant]="variant" #datePicker="mgnpDatePicker">
-          <div mgnpDatePickerHeader>
-            <button mgnpDatePickerPreviousMonth aria-label="previous month">
+        <div mgDatePicker [variant]="variant" #datePicker="mgDatePicker">
+          <div mgDatePickerHeader>
+            <button mgDatePickerPreviousMonth aria-label="previous month">
               <ng-icon name="heroChevronLeftMini" />
             </button>
-            <h2 mgnpDatePickerLabel>{{ datePicker.state().focusedDate() | date: 'longDate' }}</h2>
-            <button mgnpDatePickerNextMonth aria-label="next-month">
+            <h2 mgDatePickerLabel>{{ datePicker.state().focusedDate() | date: 'longDate' }}</h2>
+            <button mgDatePickerNextMonth aria-label="next-month">
               <ng-icon name="heroChevronRightMini" />
             </button>
           </div>
-          <table mgnpDatePickerGrid>
+          <table mgDatePickerGrid>
             <thead>
               <tr>
                 <th scope="col" abbr="Sunday">S</th>
@@ -60,9 +60,9 @@ import { Component } from '@angular/core';
               </tr>
             </thead>
             <tbody>
-              <tr *mgnpDatePickerRowRender>
-                <td *mgnpDatePickerCellRender="let date" mgnpDatePickerCell>
-                  <button mgnpDatePickerDateButton>{{ date.getDate() }}</button>
+              <tr *mgDatePickerRowRender>
+                <td *mgDatePickerCellRender="let date" mgDatePickerCell>
+                  <button mgDatePickerDateButton>{{ date.getDate() }}</button>
                 </td>
               </tr>
             </tbody>
@@ -82,5 +82,5 @@ export default class DatePicker {
     'success',
     'warning',
     'danger',
-  ] as MgnpDatePickerCva['variant'][];
+  ] as MgDatePickerConfig['variant'][];
 }

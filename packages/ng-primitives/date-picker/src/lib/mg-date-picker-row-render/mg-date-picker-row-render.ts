@@ -3,15 +3,9 @@ import { NgpDatePickerRowRender } from 'ng-primitives/date-picker';
 import { Directive } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpDatePickerRowRender]',
+  selector: '[mgDatePickerRowRender]',
   providers: [],
-  hostDirectives: [
-    {
-      directive: NgpDatePickerRowRender,
-      inputs: [],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpDatePickerRowRender',
+  hostDirectives: [NgpDatePickerRowRender],
+  exportAs: 'mgDatePickerRowRender',
 })
-export class MgnpDatePickerRowRender {}
+export class MgDatePickerRowRender {}

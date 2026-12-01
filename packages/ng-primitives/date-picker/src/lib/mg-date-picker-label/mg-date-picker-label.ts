@@ -1,8 +1,7 @@
-import { MgnpDatePicker, MgnpDatePickerCva } from '../mgnp-date-picker/mgnp-date-picker';
-import { MgnpDateRangePicker } from '../mgnp-date-range-picker/mgnp-date-range-picker';
+import { MgDatePicker } from '../mg-date-picker/mg-date-picker';
+import { MgDateRangePicker } from '../mg-date-range-picker/mg-date-range-picker';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { datePickerLabel } from '@mgremy/styles';
 import {
   injectDatePickerLabelState,
   NgpDatePickerLabel,
@@ -11,40 +10,31 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
-export type MgnpDatePickerLabelCva = MgnpDatePickerCva;
-
-export const [
-  mgnpDatePickerLabelVariants,
-  provideMgnpDatePickerLabelConfig,
-  injectMgnpDatePickerLabelConfig,
-] = createMgnpComponent<MgnpDatePickerLabelCva>('date-picker-label', { variant: 'default' });
-
 @Directive({
-  selector: '[mgnpDatePickerLabel]',
+  selector: '[mgDatePickerLabel]',
   providers: [provideDatePickerLabelState()],
+  host: {
+    'data-mg-slot': 'date-picker-label',
+    '[class]': 'classes()',
+  },
   hostDirectives: [
     {
       directive: NgpDatePickerLabel,
       inputs: ['aria-live:aria-live'],
-      outputs: [],
     },
   ],
-  exportAs: 'mgnpDatePickerLabel',
+  exportAs: 'mgDatePickerLabel',
 })
-export class MgnpDatePickerLabel {
+export class MgDatePickerLabel {
   private readonly _datePicker =
-    inject(MgnpDatePicker, { optional: true }) ?? inject(MgnpDateRangePicker, { optional: true });
-
-  readonly config = injectMgnpDatePickerLabelConfig();
+    inject(MgDatePicker, { optional: true }) ?? inject(MgDateRangePicker, { optional: true });
   readonly state = injectDatePickerLabelState();
 
-  readonly variant = computed(() => this._datePicker?.variant() ?? this.config.variant);
+  readonly variant = computed(() => this._datePicker?.variant() ?? 'default');
 
-  constructor() {
-    classes(() =>
-      mgnpDatePickerLabelVariants({
-        variant: this.variant(),
-      })
-    );
-  }
+  protected readonly classes = computed(() =>
+    datePickerLabel({
+      variant: this.variant(),
+    })
+  );
 }
