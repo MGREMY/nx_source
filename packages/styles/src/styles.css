@@ -17,10 +17,11 @@
 
 /*
  * Dark mode: the "dark" class on an ancestor (ThemeService of @mgremy/core, or set by the application), otherwise the
- * system preference, unless the application sets the "light" class.
+ * system preference, unless the application sets the "light" class. A "light" class inside a "dark" one switches back
+ * to the light mode for its subtree (one level of nesting, e.g. a light preview in a dark page).
  */
 @custom-variant dark {
-  &:where(.dark, .dark *) {
+  &:where(.dark, .dark *):not(:where(.dark .light, .dark .light *)) {
     @slot;
   }
 
