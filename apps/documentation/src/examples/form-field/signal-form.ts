@@ -77,7 +77,7 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
           <div mgInputGroupAddon><p mgLabel>Name</p></div>
           <input mgInput [formField]="form.name" />
         </div>
-        <p mgError mgnpErrorValidator="required">This field is required.</p>
+        <p mgError mgErrorValidator="required">This field is required.</p>
       </div>
       <div mgFormField>
         <div mgInputGroup>
@@ -85,7 +85,7 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
           <input mgInput type="email" placeholder="email@domain.com" [formField]="form.email" />
           <span mgInputGroupAddon><ng-icon name="heroAtSymbolMini" /></span>
         </div>
-        <p mgError mgnpErrorValidator="required">This field is required.</p>
+        <p mgError mgErrorValidator="required">This field is required.</p>
         <p mgError>This field must be an email.</p>
       </div>
       <div mgFormField>
@@ -96,7 +96,7 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
             <ng-icon [name]="password.state().visible() ? 'heroEyeSlashMini' : 'heroEyeMini'" />
           </button>
         </div>
-        <p mgError mgnpErrorValidator="required">This field is required.</p>
+        <p mgError mgErrorValidator="required">This field is required.</p>
       </div>
       <div mgFormField>
         <div mgInputGroup>
@@ -111,7 +111,7 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
           <input mgInput placeholder="6.12.34.56.78" [formField]="form.phoneNumber" />
           <div mgInputGroupAddon><ng-icon name="heroPhoneMini" /></div>
         </div>
-        <p mgError mgnpErrorValidator="pattern">The phone number must have the french phone number form.</p>
+        <p mgError mgErrorValidator="pattern">The phone number must have the french phone number form.</p>
       </div>
       <div mgFormField>
         <p mgLabel>What is the meaning of life ?</p>
@@ -120,8 +120,8 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
           <input mgNumberFieldInput />
           <button mgNumberFieldIncrement>+</button>
         </div>
-        <p mgError mgnpErrorValidator="required">You must say what is, for you, the meaning of life.</p>
-        <p mgError mgnpErrorValidator="min">The meaning of life must be at least 0.</p>
+        <p mgError mgErrorValidator="required">You must say what is, for you, the meaning of life.</p>
+        <p mgError mgErrorValidator="min">The meaning of life must be at least 0.</p>
       </div>
       <div mgFormField>
         <p mgDescription>Choose the corresponding item depending on the account type.</p>
@@ -138,7 +138,7 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
             </div>
           </div>
         </div>
-        <p mgError mgnpErrorValidator="required">You must select one of the provided options.</p>
+        <p mgError mgErrorValidator="required">You must select one of the provided options.</p>
       </div>
       <div mgFormField type="toggle">
         <div class="flex items-center justify-between gap-2">
@@ -149,7 +149,7 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
             }
           </span>
         </div>
-        <p mgError mgnpErrorValidator="required">You must accept the conditions.</p>
+        <p mgError mgErrorValidator="required">You must accept the conditions.</p>
       </div>
       <div mgFormField type="toggle">
         <div class="flex items-center justify-between gap-2">

@@ -76,7 +76,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
           <div mgInputGroupAddon><p mgLabel>Name</p></div>
           <input mgInput [formControl]="formGroup.controls.name" />
         </div>
-        <p mgError mgnpErrorValidator="required">This field is required.</p>
+        <p mgError mgErrorValidator="required">This field is required.</p>
       </div>
       <div mgFormField>
         <div mgInputGroup>
@@ -84,7 +84,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
           <input mgInput type="email" placeholder="email@domain.com" [formControl]="formGroup.controls.email" />
           <span mgInputGroupAddon><ng-icon name="heroAtSymbolMini" /></span>
         </div>
-        <p mgError mgnpErrorValidator="required">This field is required.</p>
+        <p mgError mgErrorValidator="required">This field is required.</p>
         <p mgError>This field must be an email.</p>
       </div>
       <div mgFormField>
@@ -95,7 +95,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
             <ng-icon [name]="password.state().visible() ? 'heroEyeSlashMini' : 'heroEyeMini'" />
           </button>
         </div>
-        <p mgError mgnpErrorValidator="required">This field is required.</p>
+        <p mgError mgErrorValidator="required">This field is required.</p>
       </div>
       <div mgFormField>
         <div mgInputGroup>
@@ -110,7 +110,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
           <input mgInput placeholder="6.12.34.56.78" [formControl]="formGroup.controls.phoneNumber" />
           <div mgInputGroupAddon><ng-icon name="heroPhoneMini" /></div>
         </div>
-        <p mgError mgnpErrorValidator="pattern">The phone number must have the french phone number form.</p>
+        <p mgError mgErrorValidator="pattern">The phone number must have the french phone number form.</p>
       </div>
       <div mgFormField>
         <p mgLabel>What is the meaning of life ?</p>
@@ -119,8 +119,8 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
           <input mgNumberFieldInput />
           <button mgNumberFieldIncrement>+</button>
         </div>
-        <p mgError mgnpErrorValidator="required">You must say what is, for you, the meaning of life.</p>
-        <p mgError mgnpErrorValidator="min">The meaning of life must be at least 0.</p>
+        <p mgError mgErrorValidator="required">You must say what is, for you, the meaning of life.</p>
+        <p mgError mgErrorValidator="min">The meaning of life must be at least 0.</p>
       </div>
       <div mgFormField>
         <p mgDescription>Choose the corresponding item depending on the account type.</p>
@@ -137,7 +137,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
             </div>
           </div>
         </div>
-        <p mgError mgnpErrorValidator="required">You must select one of the provided options.</p>
+        <p mgError mgErrorValidator="required">You must select one of the provided options.</p>
       </div>
       <div mgFormField type="toggle">
         <div class="flex items-center justify-between gap-2">
@@ -148,7 +148,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
             }
           </span>
         </div>
-        <p mgError mgnpErrorValidator="required">You must accept the conditions.</p>
+        <p mgError mgErrorValidator="required">You must accept the conditions.</p>
       </div>
       <div mgFormField type="toggle">
         <div class="flex items-center justify-between gap-2">
