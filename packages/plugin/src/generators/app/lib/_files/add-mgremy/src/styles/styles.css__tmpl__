@@ -2,7 +2,6 @@
 @import 'tailwindcss';
 @import '@mgremy/styles';
 @import '@mgremy/ng-primitives';
-@import '@mgremy/ng-primitives-extended';
 
 @font-face {
   font-family: roboto;
