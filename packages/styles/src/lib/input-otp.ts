@@ -2,10 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 /** Recipe of `mgInputOtp` */
 export const inputOtp = cva(
-  [
-    'mg:group/input-otp mg:relative mg:inline-flex mg:flex-row mg:items-center mg:justify-center',
-    'mg:gap-2 mg:w-full',
-  ],
+  'mg:group/input-otp mg:relative mg:inline-flex mg:items-center mg:gap-2',
   {
     variants: {
       variant: {
@@ -18,11 +15,9 @@ export const inputOtp = cva(
         danger: '',
       },
       size: {
-        xs: '',
         sm: '',
         md: '',
         lg: '',
-        xl: '',
       },
     },
   }
@@ -41,11 +36,9 @@ export const inputOtpInput = cva('mg:group/input-otp-input mg:sr-only mg:absolut
       danger: '',
     },
     size: {
-      xs: '',
       sm: '',
       md: '',
       lg: '',
-      xl: '',
     },
   },
 });
@@ -53,60 +46,54 @@ export const inputOtpInput = cva('mg:group/input-otp-input mg:sr-only mg:absolut
 /** Recipe of `mgInputOtpSlot` */
 export const inputOtpSlot = cva(
   [
-    'mg:group/input-otp-slot mg:-outline-offset-1 mg:outline-blue-400 mg:focus-visible:outline',
-    'mg:data-focus-visible:outline mg:data-focus:outline mg:relative mg:flex mg:items-center',
-    'mg:justify-center mg:cursor-pointer mg:rounded-lg mg:border mg:bg-stone-50 mg:dark:bg-stone-900',
-    'mg:text-black mg:dark:text-white mg:placeholder:text-gray-400',
+    'mg:group/input-otp-slot mg:relative mg:flex mg:cursor-text mg:items-center mg:justify-center mg:rounded-lg',
+    'mg:border mg:font-medium mg:transition-all mg:data-active:z-10 mg:data-active:ring-3',
+    "mg:data-caret:after:absolute mg:data-caret:after:h-4 mg:data-caret:after:w-px mg:data-caret:after:content-['']",
+    'mg:data-caret:after:animate-pulse mg:data-disabled:opacity-50',
   ],
   {
     variants: {
       variant: {
         default: [
-          "mg:border-stone-200 mg:dark:border-stone-800 mg:data-caret:after:content-['']",
-          'mg:data-caret:after:absolute mg:data-caret:after:bg-black mg:dark:data-caret:after:bg-white',
-          'mg:data-caret:after:h-6 mg:data-caret:after:w-px mg:data-caret:after:animate-pulse',
+          'mg:border-neutral-200 mg:text-neutral-900 mg:dark:border-white/15 mg:dark:bg-white/5 mg:dark:text-neutral-100',
+          'mg:data-active:border-neutral-400 mg:data-active:ring-neutral-400/50',
+          'mg:data-caret:after:bg-neutral-900 mg:dark:data-caret:after:bg-neutral-100',
         ],
         primary: [
-          "mg:border-sky-300 mg:dark:border-sky-800 mg:data-caret:after:content-['']",
-          'mg:data-caret:after:absolute mg:data-caret:after:bg-sky-300 mg:dark:data-caret:after:bg-sky-800',
-          'mg:data-caret:after:h-6 mg:data-caret:after:w-px mg:data-caret:after:animate-pulse',
+          'mg:border-sky-500/30 mg:text-sky-700 mg:dark:text-sky-300',
+          'mg:data-active:border-sky-500/60 mg:data-active:ring-sky-500/20',
+          'mg:data-caret:after:bg-sky-500',
         ],
         accent: [
-          "mg:border-emerald-300 mg:dark:border-emerald-800 mg:data-caret:after:content-['']",
-          'mg:data-caret:after:absolute mg:data-caret:after:bg-emerald-300',
-          'mg:dark:data-caret:after:bg-emerald-800 mg:data-caret:after:h-6 mg:data-caret:after:w-px',
-          'mg:data-caret:after:animate-pulse',
+          'mg:border-emerald-500/30 mg:text-emerald-700 mg:dark:text-emerald-300',
+          'mg:data-active:border-emerald-500/60 mg:data-active:ring-emerald-500/20',
+          'mg:data-caret:after:bg-emerald-500',
         ],
         info: [
-          "mg:border-blue-300 mg:dark:border-blue-800 mg:data-caret:after:content-['']",
-          'mg:data-caret:after:absolute mg:data-caret:after:bg-blue-300',
-          'mg:dark:data-caret:after:bg-blue-800 mg:data-caret:after:h-6 mg:data-caret:after:w-px',
-          'mg:data-caret:after:animate-pulse',
+          'mg:border-blue-500/30 mg:text-blue-700 mg:dark:text-blue-300',
+          'mg:data-active:border-blue-500/60 mg:data-active:ring-blue-500/20',
+          'mg:data-caret:after:bg-blue-500',
         ],
         success: [
-          "mg:border-green-300 mg:dark:border-green-800 mg:data-caret:after:content-['']",
-          'mg:data-caret:after:absolute mg:data-caret:after:bg-green-300',
-          'mg:dark:data-caret:after:bg-green-800 mg:data-caret:after:h-6 mg:data-caret:after:w-px',
-          'mg:data-caret:after:animate-pulse',
+          'mg:border-green-500/30 mg:text-green-700 mg:dark:text-green-300',
+          'mg:data-active:border-green-500/60 mg:data-active:ring-green-500/20',
+          'mg:data-caret:after:bg-green-500',
         ],
         warning: [
-          "mg:border-yellow-300 mg:dark:border-yellow-800 mg:data-caret:after:content-['']",
-          'mg:data-caret:after:absolute mg:data-caret:after:bg-yellow-300',
-          'mg:dark:data-caret:after:bg-yellow-800 mg:data-caret:after:h-6 mg:data-caret:after:w-px',
-          'mg:data-caret:after:animate-pulse',
+          'mg:border-yellow-500/30 mg:text-yellow-700 mg:dark:text-yellow-300',
+          'mg:data-active:border-yellow-500/60 mg:data-active:ring-yellow-500/20',
+          'mg:data-caret:after:bg-yellow-500',
         ],
         danger: [
-          "mg:border-red-300 mg:dark:border-red-800 mg:data-caret:after:content-['']",
-          'mg:data-caret:after:absolute mg:data-caret:after:bg-red-300 mg:dark:data-caret:after:bg-red-800',
-          'mg:data-caret:after:h-6 mg:data-caret:after:w-px mg:data-caret:after:animate-pulse',
+          'mg:border-red-500/30 mg:text-red-700 mg:dark:text-red-300',
+          'mg:data-active:border-red-500/60 mg:data-active:ring-red-500/20',
+          'mg:data-caret:after:bg-red-500',
         ],
       },
       size: {
-        xs: 'mg:size-8 mg:text-sm mg:font-medium',
-        sm: 'mg:size-10 mg:text-base mg:font-medium',
-        md: 'mg:size-12 mg:text-xl mg:font-medium',
-        lg: 'mg:size-14 mg:text-2xl mg:font-medium',
-        xl: 'mg:size-16 mg:text-3xl mg:font-medium',
+        sm: 'mg:size-7 mg:text-sm',
+        md: 'mg:size-8 mg:text-sm',
+        lg: 'mg:size-9 mg:text-base',
       },
     },
   }

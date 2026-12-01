@@ -3,48 +3,21 @@ import { cva, type VariantProps } from 'class-variance-authority';
 /** Recipe of `mgCombobox` */
 export const combobox = cva(
   [
-    'mg:group/combobox mg:-outline-offset-1 mg:outline-blue-400 mg:focus-visible:outline',
-    'mg:data-focus-visible:outline mg:data-focus:outline mg:inline-flex mg:w-full mg:items-center',
-    'mg:justify-between mg:px-2 mg:py-2 mg:rounded-lg mg:border',
+    'mg:group/combobox mg:inline-flex mg:h-8 mg:w-full mg:items-center mg:justify-between mg:gap-1.5 mg:rounded-lg',
+    'mg:border mg:bg-transparent mg:px-2.5 mg:text-sm mg:transition-colors mg:focus-within:ring-3',
+    'mg:border-neutral-200 mg:dark:border-white/15 mg:dark:bg-white/5',
+    'mg:not-data-pristine:data-invalid:border-red-500 mg:not-data-pristine:data-invalid:ring-red-500/20',
   ],
   {
     variants: {
       variant: {
-        default: [
-          'mg:bg-stone-50 mg:dark:bg-stone-900 mg:border-stone-200 mg:dark:border-stone-800',
-          'mg:not-data-pristine:data-invalid:border-red-300',
-          'mg:dark:not-data-pristine:data-invalid:border-red-800',
-        ],
-        primary: [
-          'mg:bg-stone-50 mg:dark:bg-stone-900 mg:border-stone-200 mg:dark:border-stone-800',
-          'mg:not-data-pristine:data-invalid:border-red-300',
-          'mg:dark:not-data-pristine:data-invalid:border-red-800',
-        ],
-        accent: [
-          'mg:bg-stone-50 mg:dark:bg-stone-900 mg:border-stone-200 mg:dark:border-stone-800',
-          'mg:not-data-pristine:data-invalid:border-red-300',
-          'mg:dark:not-data-pristine:data-invalid:border-red-800',
-        ],
-        info: [
-          'mg:bg-stone-50 mg:dark:bg-stone-900 mg:border-stone-200 mg:dark:border-stone-800',
-          'mg:not-data-pristine:data-invalid:border-red-300',
-          'mg:dark:not-data-pristine:data-invalid:border-red-800',
-        ],
-        success: [
-          'mg:bg-stone-50 mg:dark:bg-stone-900 mg:border-stone-200 mg:dark:border-stone-800',
-          'mg:not-data-pristine:data-invalid:border-red-300',
-          'mg:dark:not-data-pristine:data-invalid:border-red-800',
-        ],
-        warning: [
-          'mg:bg-stone-50 mg:dark:bg-stone-900 mg:border-stone-200 mg:dark:border-stone-800',
-          'mg:not-data-pristine:data-invalid:border-red-300',
-          'mg:dark:not-data-pristine:data-invalid:border-red-800',
-        ],
-        danger: [
-          'mg:bg-stone-50 mg:dark:bg-stone-900 mg:border-stone-200 mg:dark:border-stone-800',
-          'mg:not-data-pristine:data-invalid:border-red-300',
-          'mg:dark:not-data-pristine:data-invalid:border-red-800',
-        ],
+        default: ['mg:focus-within:border-neutral-400 mg:focus-within:ring-neutral-400/50'],
+        primary: ['mg:focus-within:border-sky-500/40 mg:focus-within:ring-sky-500/20'],
+        accent: ['mg:focus-within:border-emerald-500/40 mg:focus-within:ring-emerald-500/20'],
+        info: ['mg:focus-within:border-blue-500/40 mg:focus-within:ring-blue-500/20'],
+        success: ['mg:focus-within:border-green-500/40 mg:focus-within:ring-green-500/20'],
+        warning: ['mg:focus-within:border-yellow-500/40 mg:focus-within:ring-yellow-500/20'],
+        danger: ['mg:focus-within:border-red-500/40 mg:focus-within:ring-red-500/20'],
       },
     },
   }
@@ -53,19 +26,19 @@ export const combobox = cva(
 /** Recipe of `mgComboboxInput` */
 export const comboboxInput = cva(
   [
-    'mg:group/combobox-input mg:h-full mg:w-full mg:border-none mg:outline-none mg:bg-transparent',
-    'mg:[&:only-child]:pr-2',
+    'mg:group/combobox-input mg:h-full mg:w-full mg:min-w-0 mg:border-none mg:bg-transparent mg:outline-none',
+    'mg:placeholder:text-neutral-500',
   ],
   {
     variants: {
       variant: {
-        default: 'mg:text-black mg:dark:text-white',
-        primary: 'mg:text-sky-800 mg:dark:text-sky-200',
-        accent: 'mg:text-emerald-800 mg:dark:text-emerald-200',
-        info: 'mg:text-blue-800 mg:dark:text-blue-200',
-        success: 'mg:text-green-800 mg:dark:text-green-200',
-        warning: 'mg:text-yellow-800 mg:dark:text-yellow-200',
-        danger: 'mg:text-red-800 mg:dark:text-red-200',
+        default: 'mg:text-neutral-900 mg:dark:text-neutral-100',
+        primary: ['mg:text-sky-700 mg:dark:text-sky-300'],
+        accent: ['mg:text-emerald-700 mg:dark:text-emerald-300'],
+        info: ['mg:text-blue-700 mg:dark:text-blue-300'],
+        success: ['mg:text-green-700 mg:dark:text-green-300'],
+        warning: ['mg:text-yellow-700 mg:dark:text-yellow-300'],
+        danger: ['mg:text-red-700 mg:dark:text-red-300'],
       },
     },
   }
@@ -74,19 +47,19 @@ export const comboboxInput = cva(
 /** Recipe of `mgComboboxButton` */
 export const comboboxButton = cva(
   [
-    'mg:group/combobox-button mg:inline-flex mg:items-center mg:justify-between mg:h-full',
-    'mg:bg-transparent mg:border-none mg:outline-none mg:[&:only-child]:w-full mg:[&:only-child]:pl-2',
+    'mg:group/combobox-button mg:inline-flex mg:h-full mg:items-center mg:justify-between mg:gap-1.5 mg:border-none',
+    'mg:bg-transparent mg:outline-none mg:[&:only-child]:w-full mg:[&_ng-icon]:[--ng-icon__color:var(--mg-color-neutral-500)]',
   ],
   {
     variants: {
       variant: {
-        default: 'mg:text-black mg:dark:text-white',
-        primary: 'mg:text-sky-800 mg:dark:text-sky-200',
-        accent: 'mg:text-emerald-800 mg:dark:text-emerald-200',
-        info: 'mg:text-blue-800 mg:dark:text-blue-200',
-        success: 'mg:text-green-800 mg:dark:text-green-200',
-        warning: 'mg:text-yellow-800 mg:dark:text-yellow-200',
-        danger: 'mg:text-red-800 mg:dark:text-red-200',
+        default: 'mg:text-neutral-900 mg:dark:text-neutral-100',
+        primary: ['mg:text-sky-700 mg:dark:text-sky-300'],
+        accent: ['mg:text-emerald-700 mg:dark:text-emerald-300'],
+        info: ['mg:text-blue-700 mg:dark:text-blue-300'],
+        success: ['mg:text-green-700 mg:dark:text-green-300'],
+        warning: ['mg:text-yellow-700 mg:dark:text-yellow-300'],
+        danger: ['mg:text-red-700 mg:dark:text-red-300'],
       },
     },
   }
@@ -95,34 +68,22 @@ export const comboboxButton = cva(
 /** Recipe of `mgComboboxDropdown` */
 export const comboboxDropdown = cva(
   [
-    'mg:group/combobox-dropdown mg:absolute mg:overflow-y-auto mg:z-1001 mg:box-border mg:p-1 mg:mt-1',
-    'mg:w-(--ngp-combobox-width) mg:min-w-fit mg:max-h-60 mg:rounded-lg mg:border mg:shadow-lg',
-    'mg:data-enter:animate-show mg:data-enter:[--mg-show-y:--spacing(-2)]',
-    'mg:data-enter:[--mg-show-scale:0.9] mg:data-exit:animate-hide',
-    'mg:data-exit:[--mg-show-y:--spacing(-2)] mg:data-exit:[--mg-show-scale:0.9]',
+    'mg:group/combobox-dropdown mg:absolute mg:z-1001 mg:mt-1 mg:box-border mg:max-h-60 mg:w-(--ngp-combobox-width)',
+    'mg:min-w-fit mg:overflow-y-auto mg:rounded-lg mg:p-1 mg:text-sm mg:shadow-md mg:ring-1',
+    'mg:bg-white mg:text-neutral-900 mg:dark:bg-neutral-900 mg:dark:text-neutral-100',
+    'mg:data-enter:animate-show mg:data-enter:[--mg-show-y:--spacing(-2)] mg:data-enter:[--mg-show-scale:0.95]',
+    'mg:data-exit:animate-hide mg:data-exit:[--mg-show-y:--spacing(-2)] mg:data-exit:[--mg-show-scale:0.95]',
   ],
   {
     variants: {
       variant: {
-        default: [
-          'mg:bg-stone-50 mg:dark:bg-stone-900 mg:border-stone-200 mg:dark:border-stone-800',
-        ],
-        primary: [
-          'mg:bg-stone-50 mg:dark:bg-stone-900 mg:border-stone-200 mg:dark:border-stone-800',
-        ],
-        accent: [
-          'mg:bg-stone-50 mg:dark:bg-stone-900 mg:border-stone-200 mg:dark:border-stone-800',
-        ],
-        info: ['mg:bg-stone-50 mg:dark:bg-stone-900 mg:border-stone-200 mg:dark:border-stone-800'],
-        success: [
-          'mg:bg-stone-50 mg:dark:bg-stone-900 mg:border-stone-200 mg:dark:border-stone-800',
-        ],
-        warning: [
-          'mg:bg-stone-50 mg:dark:bg-stone-900 mg:border-stone-200 mg:dark:border-stone-800',
-        ],
-        danger: [
-          'mg:bg-stone-50 mg:dark:bg-stone-900 mg:border-stone-200 mg:dark:border-stone-800',
-        ],
+        default: 'mg:ring-black/10 mg:dark:ring-white/10',
+        primary: ['mg:ring-sky-500/30'],
+        accent: ['mg:ring-emerald-500/30'],
+        info: ['mg:ring-blue-500/30'],
+        success: ['mg:ring-green-500/30'],
+        warning: ['mg:ring-yellow-500/30'],
+        danger: ['mg:ring-red-500/30'],
       },
     },
   }
@@ -131,45 +92,45 @@ export const comboboxDropdown = cva(
 /** Recipe of `mgComboboxOption` */
 export const comboboxOption = cva(
   [
-    'mg:group/combobox-option mg:flex mg:items-center mg:gap-2 mg:w-full mg:h-9 mg:px-3 mg:py-1.5',
-    'mg:box-border mg:rounded-lg mg:text-sm',
+    'mg:group/combobox-option mg:flex mg:w-full mg:cursor-default mg:items-center mg:gap-1.5 mg:rounded-md mg:px-1.5',
+    'mg:py-1 mg:text-sm mg:outline-none mg:select-none mg:data-disabled:pointer-events-none mg:data-disabled:opacity-50',
   ],
   {
     variants: {
       variant: {
         default: [
-          'mg:text-black mg:dark:text-white mg:data-hover:bg-gray-400/50 mg:data-active:bg-gray-400/50',
-          'mg:data-disabled:opacity-50',
+          'mg:data-hover:bg-neutral-100 mg:data-active:bg-neutral-100 mg:data-selected:font-medium',
+          'mg:dark:data-hover:bg-neutral-800 mg:dark:data-active:bg-neutral-800',
         ],
         primary: [
-          'mg:text-sky-800 mg:dark:text-sky-200 mg:data-hover:bg-sky-300/50',
-          'mg:dark:data-hover:bg-sky-800/50 mg:data-active:bg-sky-300/50 mg:dark:data-active:bg-sky-800/50',
-          'mg:data-disabled:opacity-50',
+          'mg:data-hover:bg-sky-500/10 mg:data-active:bg-sky-500/10 mg:data-selected:font-medium',
+          'mg:data-selected:text-sky-700 mg:dark:data-hover:bg-sky-500/20 mg:dark:data-active:bg-sky-500/20',
+          'mg:dark:data-selected:text-sky-300',
         ],
         accent: [
-          'mg:text-emerald-800 mg:dark:text-emerald-200 mg:data-hover:bg-emerald-300/50',
-          'mg:dark:data-hover:bg-emerald-800/50 mg:data-active:bg-emerald-300/50',
-          'mg:dark:data-active:bg-emerald-800/50 mg:data-disabled:opacity-50',
+          'mg:data-hover:bg-emerald-500/10 mg:data-active:bg-emerald-500/10 mg:data-selected:font-medium',
+          'mg:data-selected:text-emerald-700 mg:dark:data-hover:bg-emerald-500/20 mg:dark:data-active:bg-emerald-500/20',
+          'mg:dark:data-selected:text-emerald-300',
         ],
         info: [
-          'mg:text-blue-800 mg:dark:text-blue-200 mg:data-hover:bg-blue-300/50',
-          'mg:dark:data-hover:bg-blue-800/50 mg:data-active:bg-blue-300/50',
-          'mg:dark:data-active:bg-blue-800/50 mg:data-disabled:opacity-50',
+          'mg:data-hover:bg-blue-500/10 mg:data-active:bg-blue-500/10 mg:data-selected:font-medium',
+          'mg:data-selected:text-blue-700 mg:dark:data-hover:bg-blue-500/20 mg:dark:data-active:bg-blue-500/20',
+          'mg:dark:data-selected:text-blue-300',
         ],
         success: [
-          'mg:text-green-800 mg:dark:text-green-200 mg:data-hover:bg-green-300/50',
-          'mg:dark:data-hover:bg-green-800/50 mg:data-active:bg-green-300/50',
-          'mg:dark:data-active:bg-green-800/50 mg:data-disabled:opacity-50',
+          'mg:data-hover:bg-green-500/10 mg:data-active:bg-green-500/10 mg:data-selected:font-medium',
+          'mg:data-selected:text-green-700 mg:dark:data-hover:bg-green-500/20 mg:dark:data-active:bg-green-500/20',
+          'mg:dark:data-selected:text-green-300',
         ],
         warning: [
-          'mg:text-yellow-800 mg:dark:text-yellow-200 mg:data-hover:bg-yellow-300/50',
-          'mg:dark:data-hover:bg-yellow-800/50 mg:data-active:bg-yellow-300/50',
-          'mg:dark:data-active:bg-yellow-800/50 mg:data-disabled:opacity-50',
+          'mg:data-hover:bg-yellow-500/10 mg:data-active:bg-yellow-500/10 mg:data-selected:font-medium',
+          'mg:data-selected:text-yellow-700 mg:dark:data-hover:bg-yellow-500/20 mg:dark:data-active:bg-yellow-500/20',
+          'mg:dark:data-selected:text-yellow-300',
         ],
         danger: [
-          'mg:text-red-800 mg:dark:text-red-200 mg:data-hover:bg-red-300/50',
-          'mg:dark:data-hover:bg-red-800/50 mg:data-active:bg-red-300/50 mg:dark:data-active:bg-red-800/50',
-          'mg:data-disabled:opacity-50',
+          'mg:data-hover:bg-red-500/10 mg:data-active:bg-red-500/10 mg:data-selected:font-medium',
+          'mg:data-selected:text-red-700 mg:dark:data-hover:bg-red-500/20 mg:dark:data-active:bg-red-500/20',
+          'mg:dark:data-selected:text-red-300',
         ],
       },
     },

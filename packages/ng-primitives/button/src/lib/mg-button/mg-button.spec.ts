@@ -34,14 +34,14 @@ describe('MgButton', () => {
 
     expect(button.getAttribute('data-mg-slot')).toBe('button');
     expect(button.classList).toContain('mg:group/button');
-    expect(button.classList).toContain('mg:bg-stone-50');
-    expect(button.classList).toContain('mg:text-base');
+    expect(button.classList).toContain('mg:bg-neutral-100');
+    expect(button.classList).toContain('mg:h-8');
 
     fixture.componentInstance.variant.set('primary');
     await fixture.whenStable();
 
-    expect(button.classList).toContain('mg:bg-sky-300');
-    expect(button.classList).not.toContain('mg:bg-stone-50');
+    expect(button.classList).toContain('mg:bg-sky-500/10');
+    expect(button.classList).not.toContain('mg:bg-neutral-100');
   });
 
   it('keeps the classes set by the application', async () => {
@@ -54,13 +54,13 @@ describe('MgButton', () => {
 
     expect(button.classList).toContain('app-class');
     expect(button.classList).toContain('app-bound');
-    expect(button.classList).toContain('mg:bg-sky-300');
+    expect(button.classList).toContain('mg:bg-sky-500/10');
 
     fixture.componentInstance.bound.set(false);
     await fixture.whenStable();
 
     expect(button.classList).not.toContain('app-bound');
-    expect(button.classList).toContain('mg:bg-sky-300');
+    expect(button.classList).toContain('mg:bg-sky-500/10');
   });
 
   it('uses the provided config as default', async () => {
@@ -71,8 +71,8 @@ describe('MgButton', () => {
     await fixture.whenStable();
     const button: HTMLElement = fixture.nativeElement.querySelector('button');
 
-    expect(button.classList).toContain('mg:data-hover:bg-stone-100');
-    expect(button.classList).not.toContain('mg:bg-stone-50');
-    expect(button.classList).toContain('mg:text-sm');
+    expect(button.classList).toContain('mg:data-hover:bg-neutral-100');
+    expect(button.classList).not.toContain('mg:bg-neutral-100');
+    expect(button.classList).toContain('mg:h-7');
   });
 });

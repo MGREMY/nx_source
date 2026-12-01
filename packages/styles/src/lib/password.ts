@@ -1,9 +1,11 @@
-import { cva, type VariantProps } from 'class-variance-authority';
+import { cva } from 'class-variance-authority';
 
-/** Recipe of `mgPassword` */
-export const password = cva('mg:group/password mg:relative mg:block mg:w-full');
+/** Recipe of `mgPassword`: leaves room for the toggle in the input */
+export const password = cva(
+  'mg:group/password mg:relative mg:block mg:w-full mg:*:[[data-mg-slot=input]]:pe-9'
+);
 
-/** Recipe of `mgPasswordToggle` */
-export const passwordToggle = cva([
-  'mg:group/password-toggle mg:absolute mg:top-px mg:right-px mg:h-[calc(100%-2px)]',
-]);
+/** Recipe of `mgPasswordToggle`: placed at the end of the input */
+export const passwordToggle = cva(
+  'mg:group/password-toggle mg:absolute mg:inset-y-0.5 mg:end-0.5 mg:h-auto! mg:w-7 mg:px-0! mg:rounded-md!'
+);

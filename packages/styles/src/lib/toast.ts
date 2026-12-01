@@ -8,11 +8,11 @@ import { cva, type VariantProps } from 'class-variance-authority';
 export const toast = cva(
   [
     'mg:group/toast mg:absolute mg:z-(--ngp-toast-z-index) mg:box-border mg:inline-flex mg:h-fit mg:w-87.5',
-    'mg:touch-none mg:items-center mg:justify-between mg:rounded-md mg:border mg:px-3 mg:py-4 mg:shadow-sm',
+    'mg:touch-none mg:items-center mg:justify-between mg:gap-3 mg:rounded-lg mg:p-4 mg:text-sm mg:shadow-lg mg:ring-1',
     'mg:transform-(--mg-toast-y)',
     // Entry and exit
     'mg:data-enter:animate-show mg:data-enter:opacity-100 mg:data-enter:[--mg-toast-y:translateY(0)]',
-    'mg:data-enter:[--mg-show-y:--spacing(-2)] mg:data-enter:[--mg-show-scale:0.9]',
+    'mg:data-enter:[--mg-show-y:--spacing(-2)] mg:data-enter:[--mg-show-scale:0.95]',
     'mg:data-exit:translate-y-full mg:data-exit:opacity-0',
     'mg:data-exit:[--mg-toast-y:translateY(calc(calc(var(--mg-toast-lift)*var(--ngp-toast-gap))*-1))]',
     'mg:data-[visible=false]:pointer-events-none mg:data-[visible=false]:opacity-0',
@@ -41,7 +41,8 @@ export const toast = cva(
   {
     variants: {
       variant: {
-        default: 'mg:border-stone-200 mg:bg-stone-50 mg:dark:border-stone-800 mg:dark:bg-stone-900',
+        default:
+          'mg:bg-white mg:text-neutral-900 mg:ring-black/10 mg:dark:bg-neutral-900 mg:dark:text-neutral-100 mg:dark:ring-white/10',
       },
     },
   }

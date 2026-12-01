@@ -14,5 +14,5 @@ import { Component } from '@angular/core';
   },
 })
 export default class SizeExample {
-  readonly _sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as MgButtonConfig['size'][];
+  readonly _sizes = ['sm', 'md', 'lg'] as MgButtonConfig['size'][];
 }

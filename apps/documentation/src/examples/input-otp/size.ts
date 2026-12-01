@@ -23,6 +23,6 @@ import { Component } from '@angular/core';
   },
 })
 export default class SizeExample {
-  readonly _sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as MgInputOtpConfig['size'][];
+  readonly _sizes = ['sm', 'md', 'lg'] as MgInputOtpConfig['size'][];
   readonly slots = Array.from({ length: 6 }, (_, i) => i);
 }

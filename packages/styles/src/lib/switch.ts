@@ -3,39 +3,48 @@ import { cva, type VariantProps } from 'class-variance-authority';
 /** Recipe of `mgSwitch` (states: `data-checked`, `data-disabled`... from ng-primitives) */
 export const switchRoot = cva(
   [
-    'mg:group/switch mg:relative mg:h-6 mg:w-10 mg:cursor-pointer mg:rounded-full mg:border mg:p-0',
-    'mg:-outline-offset-1 mg:outline-blue-400 mg:focus-visible:outline mg:data-focus:outline mg:data-focus-visible:outline',
-    'mg:data-disabled:opacity-50',
+    'mg:group/switch mg:relative mg:inline-flex mg:h-[18.4px] mg:w-8 mg:shrink-0 mg:cursor-pointer mg:items-center',
+    'mg:rounded-full mg:border mg:border-transparent mg:p-0 mg:transition-all mg:outline-none',
+    'mg:bg-neutral-200 mg:dark:bg-white/15',
+    'mg:focus-visible:ring-3 mg:data-focus-visible:ring-3 mg:data-disabled:opacity-50',
   ],
   {
     variants: {
       variant: {
         default: [
-          'mg:border-stone-200 mg:bg-gray-400/25 mg:data-checked:bg-gray-400 mg:dark:border-stone-800',
+          'mg:data-checked:bg-neutral-900 mg:dark:data-checked:bg-neutral-100',
+          'mg:focus-visible:border-neutral-400 mg:focus-visible:ring-neutral-400/50',
+          'mg:data-focus-visible:border-neutral-400 mg:data-focus-visible:ring-neutral-400/50',
         ],
         primary: [
-          'mg:border-sky-300 mg:bg-sky-300/25 mg:data-checked:bg-sky-300',
-          'mg:dark:border-sky-800 mg:dark:bg-sky-800/25 mg:dark:data-checked:bg-sky-800',
+          'mg:data-checked:bg-sky-500 mg:dark:data-checked:bg-sky-500',
+          'mg:focus-visible:border-sky-500/40 mg:focus-visible:ring-sky-500/20',
+          'mg:data-focus-visible:border-sky-500/40 mg:data-focus-visible:ring-sky-500/20',
         ],
         accent: [
-          'mg:border-emerald-300 mg:bg-emerald-300/25 mg:data-checked:bg-emerald-300',
-          'mg:dark:border-emerald-800 mg:dark:bg-emerald-800/25 mg:dark:data-checked:bg-emerald-800',
+          'mg:data-checked:bg-emerald-500 mg:dark:data-checked:bg-emerald-500',
+          'mg:focus-visible:border-emerald-500/40 mg:focus-visible:ring-emerald-500/20',
+          'mg:data-focus-visible:border-emerald-500/40 mg:data-focus-visible:ring-emerald-500/20',
         ],
         info: [
-          'mg:border-blue-300 mg:bg-blue-300/25 mg:data-checked:bg-blue-300',
-          'mg:dark:border-blue-800 mg:dark:bg-blue-800/25 mg:dark:data-checked:bg-blue-800',
+          'mg:data-checked:bg-blue-500 mg:dark:data-checked:bg-blue-500',
+          'mg:focus-visible:border-blue-500/40 mg:focus-visible:ring-blue-500/20',
+          'mg:data-focus-visible:border-blue-500/40 mg:data-focus-visible:ring-blue-500/20',
         ],
         success: [
-          'mg:border-green-300 mg:bg-green-300/25 mg:data-checked:bg-green-300',
-          'mg:dark:border-green-800 mg:dark:bg-green-800/25 mg:dark:data-checked:bg-green-800',
+          'mg:data-checked:bg-green-500 mg:dark:data-checked:bg-green-500',
+          'mg:focus-visible:border-green-500/40 mg:focus-visible:ring-green-500/20',
+          'mg:data-focus-visible:border-green-500/40 mg:data-focus-visible:ring-green-500/20',
         ],
         warning: [
-          'mg:border-yellow-300 mg:bg-yellow-300/25 mg:data-checked:bg-yellow-300',
-          'mg:dark:border-yellow-800 mg:dark:bg-yellow-800/25 mg:dark:data-checked:bg-yellow-800',
+          'mg:data-checked:bg-yellow-500 mg:dark:data-checked:bg-yellow-500',
+          'mg:focus-visible:border-yellow-500/40 mg:focus-visible:ring-yellow-500/20',
+          'mg:data-focus-visible:border-yellow-500/40 mg:data-focus-visible:ring-yellow-500/20',
         ],
         danger: [
-          'mg:border-red-300 mg:bg-red-300/25 mg:data-checked:bg-red-300',
-          'mg:dark:border-red-800 mg:dark:bg-red-800/25 mg:dark:data-checked:bg-red-800',
+          'mg:data-checked:bg-red-500 mg:dark:data-checked:bg-red-500',
+          'mg:focus-visible:border-red-500/40 mg:focus-visible:ring-red-500/20',
+          'mg:data-focus-visible:border-red-500/40 mg:data-focus-visible:ring-red-500/20',
         ],
       },
     },
@@ -45,14 +54,13 @@ export const switchRoot = cva(
 /** Recipe of `mgSwitchThumb`: follows the variant of its switch */
 export const switchThumb = cva(
   [
-    'mg:group/switch-thumb mg:ml-1 mg:block mg:size-4 mg:rounded-full mg:shadow-md',
-    'mg:bg-stone-50 mg:dark:bg-stone-900',
-    'mg:motion-safe:transition-transform mg:data-checked:translate-x-4',
+    'mg:group/switch-thumb mg:pointer-events-none mg:block mg:size-4 mg:rounded-full mg:bg-white',
+    'mg:transition-transform mg:data-checked:translate-x-[calc(100%-2px)]',
   ],
   {
     variants: {
       variant: {
-        default: '',
+        default: 'mg:dark:bg-neutral-100 mg:dark:data-checked:bg-neutral-900',
         primary: '',
         accent: '',
         info: '',

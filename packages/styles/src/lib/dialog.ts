@@ -2,7 +2,9 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 /** Recipe of `mgDialogOverlay` */
 export const dialogOverlay = cva(
-  ['mg:group/dialog-overlay mg:flex mg:fixed mg:z-9999 mg:backdrop-blur-sm mg:inset-0'],
+  [
+    'mg:group/dialog-overlay mg:fixed mg:inset-0 mg:z-9999 mg:flex mg:bg-black/10 mg:backdrop-blur-xs',
+  ],
   {
     variants: {
       mode: {
@@ -25,50 +27,69 @@ export const dialogOverlay = cva(
 );
 
 /** Recipe of `mgDialog` */
-export const dialog = cva('mg:group/dialog mg:p-6 mg:shadow-md', {
-  variants: {
-    variant: {
-      default: 'mg:bg-stone-50 mg:dark:bg-stone-900',
+export const dialog = cva(
+  'mg:group/dialog mg:flex mg:flex-col mg:gap-4 mg:p-4 mg:text-sm mg:shadow-lg mg:ring-1',
+  {
+    variants: {
+      variant: {
+        default:
+          'mg:bg-white mg:text-neutral-900 mg:ring-black/10 mg:dark:bg-neutral-900 mg:dark:text-neutral-100 mg:dark:ring-white/10',
+      },
+      mode: {
+        modal: [
+          'mg:max-h-[calc(100%-2rem)] mg:w-full mg:max-w-[calc(100%-2rem)] mg:rounded-xl mg:sm:max-w-sm',
+          'mg:data-enter:animate-show mg:data-enter:[--mg-show-scale:0.95] mg:data-exit:animate-hide',
+          'mg:data-exit:[--mg-show-scale:0.95]',
+        ],
+        drawer:
+          'mg:h-full mg:w-3/4 mg:sm:max-w-sm mg:data-enter:animate-show mg:data-exit:animate-hide',
+      },
+      position: {
+        start: '',
+        end: '',
+      },
     },
-    mode: {
-      modal: [
-        'mg:max-h-8/12 mg:max-w-8/12 mg:rounded-md mg:data-enter:animate-show mg:data-exit:animate-hide',
-      ],
-      drawer: [
-        'mg:h-full mg:max-w-8/12 mg:data-enter:animate-show mg:data-enter:[--mg-show-x:--spacing(-2)]',
-        'mg:data-enter:[--mg-show-scale:0.9] mg:data-exit:animate-hide',
-        'mg:data-exit:[--mg-show-x:--spacing(-2)] mg:data-exit:[--mg-show-scale:0.9]',
-      ],
-    },
-    position: {
-      start: '',
-      end: '',
-    },
-  },
-});
+    // A drawer slides in from its side
+    compoundVariants: [
+      {
+        mode: 'drawer',
+        position: 'start',
+        class: 'mg:data-enter:[--mg-show-x:--spacing(-4)] mg:data-exit:[--mg-show-x:--spacing(-4)]',
+      },
+      {
+        mode: 'drawer',
+        position: 'end',
+        class: 'mg:data-enter:[--mg-show-x:--spacing(4)] mg:data-exit:[--mg-show-x:--spacing(4)]',
+      },
+    ],
+  }
+);
 
 /** Recipe of `mgDialogTitle` */
-export const dialogTitle = cva('mg:group/dialog-title mg:my-1 mg:text-base', {
-  variants: {
-    variant: {
-      default: 'mg:text-black mg:dark:text-white',
+export const dialogTitle = cva(
+  'mg:group/dialog-title mg:m-0 mg:text-base mg:leading-none mg:font-medium',
+  {
+    variants: {
+      variant: {
+        default: 'mg:text-neutral-900 mg:dark:text-neutral-100',
+      },
+      mode: {
+        modal: '',
+        drawer: '',
+      },
+      position: {
+        start: '',
+        end: '',
+      },
     },
-    mode: {
-      modal: '',
-      drawer: '',
-    },
-    position: {
-      start: '',
-      end: '',
-    },
-  },
-});
+  }
+);
 
 /** Recipe of `mgDialogDescription` */
-export const dialogDescription = cva('mg:group/dialog-description mg:m-0 mg:text-base', {
+export const dialogDescription = cva('mg:group/dialog-description mg:m-0 mg:text-sm', {
   variants: {
     variant: {
-      default: 'mg:text-gray-400',
+      default: 'mg:text-neutral-500 mg:dark:text-neutral-400',
     },
     mode: {
       modal: '',

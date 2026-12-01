@@ -33,7 +33,7 @@ describe('MgAccordion', () => {
     const part = (slot: string) =>
       element.querySelector<HTMLElement>(`[data-mg-slot="${slot}"]`)?.classList;
 
-    expect(part('accordion')).toContain('mg:bg-stone-50');
+    expect(part('accordion')).toContain('mg:bg-white');
     expect(part('accordion')).toContain('app-class');
     expect(part('accordion-item')).toContain(accordionItem({ variant: 'default' }).split(' ')[0]);
     expect(part('accordion-trigger')).toContain(

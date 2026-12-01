@@ -5,8 +5,8 @@ describe('button recipe', () => {
     const classes = button({ variant: 'primary', size: 'sm' }).split(' ');
 
     expect(classes).toContain('mg:inline-flex');
-    expect(classes).toContain('mg:bg-sky-300');
-    expect(classes).toContain('mg:text-sm');
+    expect(classes).toContain('mg:bg-sky-500/10');
+    expect(classes).toContain('mg:h-7');
   });
 
   it('only uses prefixed classes, the only ones compiled in the library CSS', () => {

@@ -72,8 +72,8 @@
  * by --mg-show-scale when they are set (from that state to the rest position, and back).
  */
 @theme {
-  --animate-show: mg-show 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --animate-hide: mg-hide 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-show: mg-show 100ms cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-hide: mg-hide 100ms cubic-bezier(0.4, 0, 0.2, 1);
 
   @keyframes mg-show {
     from {
