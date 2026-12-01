@@ -78,7 +78,7 @@ export type SidebarTree = {
 
     @if (item().tree) {
       <div
-        class="border-l border-l-border pl-4 transition-all"
+        class="border-l border-l-black/10 pl-4 transition-all dark:border-l-white/15"
         [ngClass]="{
           hidden: !isOpen(),
         }">

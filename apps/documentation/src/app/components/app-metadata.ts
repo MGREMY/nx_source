@@ -79,7 +79,7 @@ type ComponentGroup = {
                 <div
                   class="mt-2 rounded-md border border-black/10 *:last:border-b-0 md:ml-8 dark:border-white/15">
                   <div
-                    class="grid grid-cols-[1fr] border-b border-b-border bg-black/5 px-4 py-1 sm:grid-cols-[0.5fr_1fr] md:grid-cols-[0.5fr_1fr_1fr] dark:bg-white/10">
+                    class="grid grid-cols-[1fr] border-b border-b-black/10 bg-black/5 px-4 py-1 sm:grid-cols-[0.5fr_1fr] md:grid-cols-[0.5fr_1fr_1fr] dark:border-b-white/15 dark:bg-white/10">
                     <span class="hidden sm:inline">Type</span>
                     <span>Name</span>
                     <span class="hidden md:inline">Forwarded to</span>
@@ -95,7 +95,7 @@ type ComponentGroup = {
 
                     <button
                       (click)="toggleRow(rowName)"
-                      class="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center overflow-hidden border-b border-b-border px-4 py-1 text-start sm:grid-cols-[0.5fr_1fr_auto] md:grid-cols-[0.5fr_1fr_1fr_auto]">
+                      class="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center overflow-hidden border-b border-b-black/10 px-4 py-1 text-start sm:grid-cols-[0.5fr_1fr_auto] md:grid-cols-[0.5fr_1fr_1fr_auto] dark:border-b-white/15">
                       <code class="hidden font-semibold sm:inline">Input</code>
                       <code class="text-black/75 dark:text-white/75">{{ name }}</code>
                       <code class="hidden text-black/75 md:inline dark:text-white/75">{{
@@ -134,7 +134,7 @@ type ComponentGroup = {
 
                     <button
                       (click)="toggleRow(rowName)"
-                      class="grid w-full cursor-pointer grid-cols-[1fr_auto] overflow-hidden border-b border-b-border px-4 py-1 text-start sm:grid-cols-[0.5fr_1fr_auto] md:grid-cols-[0.5fr_1fr_1fr_auto]">
+                      class="grid w-full cursor-pointer grid-cols-[1fr_auto] overflow-hidden border-b border-b-black/10 px-4 py-1 text-start sm:grid-cols-[0.5fr_1fr_auto] md:grid-cols-[0.5fr_1fr_1fr_auto] dark:border-b-white/15">
                       <code class="hidden font-semibold sm:inline">Output</code>
                       <code class="text-black/75 dark:text-white/75">{{ name }}</code>
                       <code class="hidden text-black/75 md:inline dark:text-white/75">{{
@@ -175,7 +175,7 @@ type ComponentGroup = {
             <div
               class="mt-2 rounded-md border border-black/10 *:last:border-b-0 md:ml-8 dark:border-white/15">
               <div
-                class="grid grid-cols-[1fr_auto] border-b border-b-border bg-black/5 px-4 py-1 sm:grid-cols-[0.75fr_1fr_auto] md:grid-cols-[0.75fr_1fr_2fr_1fr_auto] dark:bg-white/10">
+                class="grid grid-cols-[1fr_auto] border-b border-b-black/10 bg-black/5 px-4 py-1 sm:grid-cols-[0.75fr_1fr_auto] md:grid-cols-[0.75fr_1fr_2fr_1fr_auto] dark:border-b-white/15 dark:bg-white/10">
                 <span>Name</span>
                 <span class="hidden sm:inline">Type</span>
                 <span class="hidden md:inline">Possible values</span>
@@ -194,7 +194,7 @@ type ComponentGroup = {
 
                 <button
                   (click)="toggleRow(rowName)"
-                  class="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center overflow-hidden border-b border-b-border px-4 py-1 text-start sm:grid-cols-[0.75fr_1fr_auto] md:grid-cols-[0.75fr_1fr_2fr_1fr_auto]">
+                  class="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center overflow-hidden border-b border-b-black/10 px-4 py-1 text-start sm:grid-cols-[0.75fr_1fr_auto] md:grid-cols-[0.75fr_1fr_2fr_1fr_auto] dark:border-b-white/15">
                   <code>{{ name }}</code>
                   <code class="hidden text-black/75 sm:inline dark:text-white/75">{{ type }}</code>
                   <code class="hidden font-semibold md:inline">{{ possibleValues }}</code>
@@ -238,7 +238,7 @@ type ComponentGroup = {
             <div
               class="mt-2 rounded-md border border-black/10 *:last:border-b-0 md:ml-8 dark:border-white/15">
               <div
-                class="grid grid-cols-[1fr_auto] border-b border-b-border bg-black/5 px-2 py-1 sm:grid-cols-[1fr_1fr_auto] dark:bg-white/10">
+                class="grid grid-cols-[1fr_auto] border-b border-b-black/10 bg-black/5 px-2 py-1 sm:grid-cols-[1fr_1fr_auto] dark:border-b-white/15 dark:bg-white/10">
                 <span>Name</span>
                 <span class="hidden sm:inline">Type</span>
               </div>
@@ -253,7 +253,7 @@ type ComponentGroup = {
 
                 <button
                   (click)="toggleRow(rowName)"
-                  class="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center overflow-hidden border-b border-b-border px-4 py-1 text-start sm:grid-cols-[1fr_1fr_auto]">
+                  class="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center overflow-hidden border-b border-b-black/10 px-4 py-1 text-start sm:grid-cols-[1fr_1fr_auto] dark:border-b-white/15">
                   <code>{{ name }}</code>
                   <code class="hidden text-black/75 sm:inline dark:text-white/75">{{ type }}</code>
                   <ng-icon
@@ -281,7 +281,7 @@ type ComponentGroup = {
             <div
               class="mt-2 rounded-md border border-black/10 *:last:border-b-0 md:ml-8 dark:border-white/15">
               <div
-                class="grid grid-cols-[1fr_auto] border-b border-b-border bg-black/5 px-4 py-1 sm:grid-cols-[1fr_1fr_auto] dark:bg-white/10">
+                class="grid grid-cols-[1fr_auto] border-b border-b-black/10 bg-black/5 px-4 py-1 sm:grid-cols-[1fr_1fr_auto] dark:border-b-white/15 dark:bg-white/10">
                 <span>Class</span>
                 <span class="hidden sm:inline">Custom class</span>
               </div>
@@ -297,7 +297,7 @@ type ComponentGroup = {
 
                   <button
                     (click)="toggleRow(rowName)"
-                    class="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center overflow-hidden border-b border-b-border px-4 py-1 text-start sm:grid-cols-[1fr_1fr_auto]">
+                    class="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center overflow-hidden border-b border-b-black/10 px-4 py-1 text-start sm:grid-cols-[1fr_1fr_auto] dark:border-b-white/15">
                     <code class="text-black/75 dark:text-white/75">{{ class }}</code>
                     <code class="hidden text-black/75 sm:inline dark:text-white/75">{{
                       customClass

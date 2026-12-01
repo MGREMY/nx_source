@@ -15,7 +15,7 @@ type ComponentGroup = {
     <div class="flex grow flex-col">
       @if (selectedMetadata() && selectedMetadata()!.length > 1) {
         <div
-          class="flex flex-row justify-around overflow-x-auto border-b border-b-border transition-colors">
+          class="flex flex-row justify-around overflow-x-auto border-b border-b-black/10 transition-colors dark:border-b-white/15">
           @for (componentGroup of selectedMetadata(); track componentGroup.name) {
             <button
               class="w-full min-w-32 items-center border-b py-2 transition-colors hover:cursor-pointer hover:bg-black/5 dark:hover:bg-white/10"
