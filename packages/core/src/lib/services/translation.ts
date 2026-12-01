@@ -56,14 +56,14 @@ export class TranslationService implements ITranslationService {
 
   readonly languages = inject(TRANSLATION_LANGUAGES);
 
-  protected readonly _currentLanguage = signal(this.resolveInitialLanguage());
+  protected readonly _currentLanguage = signal(this._resolveInitialLanguage());
   readonly currentLanguage = this._currentLanguage.asReadonly();
 
   /** Last language asked for: a request completing after a newer selection must not overwrite it */
   private _requestedLanguage?: string;
 
   init(): Observable<void> {
-    return this.use(this._currentLanguage());
+    return this._use(this._currentLanguage());
   }
 
   setLanguage(code: string): void {
@@ -72,7 +72,7 @@ export class TranslationService implements ITranslationService {
       return;
     }
 
-    this.use(code).subscribe({
+    this._use(code).subscribe({
       error: (error: unknown) => console.error(`Could not load the "${code}" translations`, error),
     });
   }
@@ -84,7 +84,7 @@ export class TranslationService implements ITranslationService {
   }
 
   /** The language is only committed (signal, storage, `<html lang>`) once its translations are loaded */
-  private use(code: string): Observable<void> {
+  private _use(code: string): Observable<void> {
     this._requestedLanguage = code;
 
     return this._translateService.use(code).pipe(
@@ -100,7 +100,7 @@ export class TranslationService implements ITranslationService {
   }
 
   /** Stored language, then the configured default, then the first available language */
-  private resolveInitialLanguage(): string {
+  private _resolveInitialLanguage(): string {
     const stored = this._storageService.getItem(this._storageKeys.lang);
     if (stored !== undefined && this.languages.includes(stored)) return stored;
 

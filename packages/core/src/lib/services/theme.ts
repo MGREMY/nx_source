@@ -40,7 +40,7 @@ export class ThemeService implements IThemeService {
   readonly theme = this._theme.asReadonly();
 
   init(): void {
-    this.apply(this._theme());
+    this._apply(this._theme());
   }
 
   /** Stored theme, or the system preference when the user never chose one */
@@ -59,14 +59,14 @@ export class ThemeService implements IThemeService {
   setTheme(value: Theme): void {
     this._storageService.setItem(this._storageKeys.theme, value);
     this._theme.set(value);
-    this.apply(value);
+    this._apply(value);
   }
 
   toggle(): void {
     this.setTheme(this._theme() === 'dark' ? 'light' : 'dark');
   }
 
-  private apply(value: Theme): void {
+  private _apply(value: Theme): void {
     this._document.documentElement.classList.toggle('dark', value === 'dark');
     this._document.documentElement.classList.toggle('light', value === 'light');
   }
