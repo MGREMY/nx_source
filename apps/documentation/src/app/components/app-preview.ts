@@ -1,4 +1,4 @@
-import { MgnpLoader } from '@mgremy/ng-primitives-extended/loader';
+import { MgLoader } from '@mgremy/ng-primitives-extended/loader';
 import { MgButton } from '@mgremy/ng-primitives/button';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -20,7 +20,7 @@ import { codeToHtml } from 'shiki';
 
 @Component({
   selector: 'app-preview',
-  imports: [NgComponentOutlet, NgClass, NgIcon, FormsModule, MgnpLoader, MgButton],
+  imports: [NgComponentOutlet, NgClass, NgIcon, FormsModule, MgLoader, MgButton],
   template: `
     <div class="flex flex-col">
       <div class="flex items-center justify-between gap-x-2">
@@ -70,7 +70,7 @@ import { codeToHtml } from 'shiki';
           <div
             class="not-prose flex h-full min-h-70 w-full items-center justify-center rounded-xl border border-black/10 bg-white p-8 text-black transition-colors *:contents dark:border-white/15 dark:bg-black dark:text-white">
             @if (isLoading()) {
-              <mgnp-loader />
+              <mg-loader />
             } @else {
               <ng-container [ngComponentOutlet]="preview()" />
             }

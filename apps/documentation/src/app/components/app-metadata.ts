@@ -1,4 +1,4 @@
-import { MgnpLoader } from '@mgremy/ng-primitives-extended/loader';
+import { MgLoader } from '@mgremy/ng-primitives-extended/loader';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroChevronDownMini } from '@ng-icons/heroicons/mini';
@@ -51,10 +51,10 @@ type ComponentGroup = {
 
 @Component({
   selector: 'app-metadata',
-  imports: [MgnpLoader, NgIcon, NgClass],
+  imports: [MgLoader, NgIcon, NgClass],
   template: `
     @if (isLoading()) {
-      <mgnp-loader />
+      <mg-loader />
     } @else {
       @let metadata = selectedMetadata();
 

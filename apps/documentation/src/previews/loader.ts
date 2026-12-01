@@ -1,9 +1,9 @@
-import { MgnpLoader } from '@mgremy/ng-primitives-extended/loader';
+import { MgLoader } from '@mgremy/ng-primitives-extended/loader';
 
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [MgnpLoader],
-  template: `<mgnp-loader />`,
+  imports: [MgLoader],
+  template: `<mg-loader />`,
 })
 export default class Loader {}

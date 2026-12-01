@@ -1,4 +1,4 @@
-import { MgnpLoader } from '@mgremy/ng-primitives-extended/loader';
+import { MgLoader } from '@mgremy/ng-primitives-extended/loader';
 import { MgButton } from '@mgremy/ng-primitives/button';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -111,11 +111,11 @@ export class AppExample {
 
 @Component({
   selector: 'app-examples',
-  imports: [AppExample, MgnpLoader, TitleCasePipe],
+  imports: [AppExample, MgLoader, TitleCasePipe],
   template: `
     @if (isLoading()) {
       <div class="flex items-center justify-center">
-        <mgnp-loader />
+        <mg-loader />
       </div>
     } @else {
       @if (items().length > 0) {
