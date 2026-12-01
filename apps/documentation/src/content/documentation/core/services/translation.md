@@ -34,7 +34,7 @@ export const appConfig: ApplicationConfig = {
 
 An app initializer loads the current language before the first render: the stored choice, then
 **defaultLanguage** from **CONFIG_SERVICE**, then the first available language. The `lang` attribute
-of `<html>` follows the current language.
+of `&lt;html&gt;` follows the current language.
 
 ### Parameters
 

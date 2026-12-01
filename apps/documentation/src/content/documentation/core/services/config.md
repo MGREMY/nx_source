@@ -10,7 +10,8 @@ sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/core/src/lib/
 **apiUrl** and **defaultLanguage**. Runtime values (**RUNTIME_CONFIG**) take precedence over the
 build-time **ENVIRONMENT_VALUE**.
 
-> The base href is not part of the configuration: it comes from `<base href>`, set at build time.
+> The base href is not part of the configuration: it comes from `&lt;base href&gt;`, set at build
+> time.
 
 ## Configuration
 

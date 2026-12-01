@@ -1,9 +1,5 @@
-import { MgLoader } from '@mgremy/ng-primitives-extended/loader';
+import { ComponentGroup, loadMetadata } from '../data/metadata';
 
-import { NgIcon, provideIcons } from '@ng-icons/core';
-import { heroChevronDownMini } from '@ng-icons/heroicons/mini';
-
-import { NgClass } from '@angular/common';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -16,387 +12,156 @@ import {
   signal,
 } from '@angular/core';
 
-type ComponentGroup = {
-  name: string;
-  package: string;
-  project: string;
-  directives: {
-    name: string;
-    type: 'component' | 'directive';
-    selector: string;
-    exportAs: string;
-    host: {
-      name: string;
-      value: string;
-    }[];
-    inputs: {
-      name: string;
-      type: string;
-      defaultValue?: string;
-      possibleValues?: string[];
-      fromHostDirective?: string;
-    }[];
-    outputs: {
-      name: string;
-      type?: string;
-      fromHostDirective: string;
-    }[];
-    hostDirectives: {
-      directive: string;
-      inputs: string[];
-      outputs: string[];
-    }[];
-  }[];
-};
-
+/** API of a component group (`<app-metadata name="button">` in the markdown): its directives, inputs and outputs */
 @Component({
   selector: 'app-metadata',
-  imports: [MgLoader, NgIcon, NgClass],
   template: `
-    @if (isLoading()) {
-      <mg-loader />
-    } @else {
-      @let metadata = selectedMetadata();
+    @for (directive of metadata()?.directives; track directive.name) {
+      <h3
+        class="mt-10 mb-2 text-lg font-semibold first:mt-0"
+        [id]="'api-' + directive.name">
+        {{ directive.name }}
+      </h3>
 
-      @if (metadata) {
-        @for (directive of metadata.directives; track $index) {
-          <h3
-            [id]="'metadata-directive-' + directive.name"
-            class="mt-6 ml-2 text-xl font-bold">
-            {{ directive.name }}
-          </h3>
+      @if (directive.description) {
+        <p class="mb-3 text-sm text-black/70 dark:text-white/70">{{ directive.description }}</p>
+      }
 
-          @if (directive.hostDirectives.length > 0) {
-            @for (hostDirective of directive.hostDirectives; track $index) {
-              <h4 class="mt-4 ml-4 text-lg">
-                Host directive mapping -
-                <span class="font-normal text-black/75 dark:text-white/75">{{
-                  hostDirective.directive
-                }}</span>
-              </h4>
-
-              @if (hostDirective.inputs.length > 0 || hostDirective.outputs.length > 0) {
-                <div
-                  class="mt-2 rounded-md border border-black/10 *:last:border-b-0 md:ml-8 dark:border-white/15">
-                  <div
-                    class="grid grid-cols-[1fr] border-b border-b-black/10 bg-black/5 px-4 py-1 sm:grid-cols-[0.5fr_1fr] md:grid-cols-[0.5fr_1fr_1fr] dark:border-b-white/15 dark:bg-white/10">
-                    <span class="hidden sm:inline">Type</span>
-                    <span>Name</span>
-                    <span class="hidden md:inline">Forwarded to</span>
-                  </div>
-
-                  @for (input of hostDirective.inputs; track $index) {
-                    @let inputSplit = input.split(':');
-                    @let rowName =
-                      'metadata-directive-' + directive.name + 'inputs-' + inputSplit[1];
-
-                    @let name = inputSplit[1];
-                    @let forwardedTo = inputSplit[0];
-
-                    <button
-                      (click)="toggleRow(rowName)"
-                      class="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center overflow-hidden border-b border-b-black/10 px-4 py-1 text-start sm:grid-cols-[0.5fr_1fr_auto] md:grid-cols-[0.5fr_1fr_1fr_auto] dark:border-b-white/15">
-                      <code class="hidden font-semibold sm:inline">Input</code>
-                      <code class="text-black/75 dark:text-white/75">{{ name }}</code>
-                      <code class="hidden text-black/75 md:inline dark:text-white/75">{{
-                        forwardedTo
-                      }}</code>
-                      <ng-icon
-                        class="transition-transform"
-                        [ngClass]="{ 'rotate-180': expandedRows().includes(rowName) }"
-                        name="heroChevronDownMini" />
-                    </button>
-                    <div
-                      class="bg-black/5 px-4 py-2 dark:bg-white/10"
-                      [ngClass]="{
-                        hidden: !expandedRows().includes(rowName),
-                      }">
-                      <dl class="grid grid-cols-[1fr_3fr] gap-2.5 overflow-x-auto text-start">
-                        <dt class="font-medium">Type</dt>
-                        <dd class="text-black/75 dark:text-white/75">Input</dd>
-
-                        <dt class="font-medium">Name</dt>
-                        <dd class="text-black/75 dark:text-white/75">{{ name }}</dd>
-
-                        <dt class="font-medium">Forwarded to</dt>
-                        <dd class="text-black/75 dark:text-white/75">{{ forwardedTo }}</dd>
-                      </dl>
-                    </div>
-                  }
-
-                  @for (outputs of hostDirective.outputs; track $index) {
-                    @let outputSplit = outputs.split(':');
-                    @let rowName =
-                      'metadata-directive-' + directive.name + 'outputs-' + outputSplit[1];
-
-                    @let name = outputSplit[1];
-                    @let forwardedTo = outputSplit[0];
-
-                    <button
-                      (click)="toggleRow(rowName)"
-                      class="grid w-full cursor-pointer grid-cols-[1fr_auto] overflow-hidden border-b border-b-black/10 px-4 py-1 text-start sm:grid-cols-[0.5fr_1fr_auto] md:grid-cols-[0.5fr_1fr_1fr_auto] dark:border-b-white/15">
-                      <code class="hidden font-semibold sm:inline">Output</code>
-                      <code class="text-black/75 dark:text-white/75">{{ name }}</code>
-                      <code class="hidden text-black/75 md:inline dark:text-white/75">{{
-                        forwardedTo
-                      }}</code>
-                      <ng-icon
-                        class="transition-transform"
-                        [ngClass]="{ 'rotate-180': expandedRows().includes(rowName) }"
-                        name="heroChevronDownMini" />
-                    </button>
-                    <div
-                      class="bg-black/5 px-4 py-2 dark:bg-white/10"
-                      [ngClass]="{
-                        hidden: !expandedRows().includes(rowName),
-                      }">
-                      <dl class="grid grid-cols-[1fr_3fr] gap-2.5 overflow-x-auto text-start">
-                        <dt class="font-medium">Type</dt>
-                        <dd class="text-black/75 dark:text-white/75">Input</dd>
-
-                        <dt class="font-medium">Name</dt>
-                        <dd class="text-black/75 dark:text-white/75">{{ name }}</dd>
-
-                        <dt class="font-medium">Forwarded to</dt>
-                        <dd class="text-black/75 dark:text-white/75">{{ forwardedTo }}</dd>
-                      </dl>
-                    </div>
-                  }
-                </div>
-              }
-            }
-          }
-
-          @if (
-            directive.inputs.length !== 0 && !directive.inputs.every((x) => x.fromHostDirective)
-          ) {
-            <h4 class="mt-4 ml-4 text-lg font-semibold">Inputs</h4>
-
-            <div
-              class="mt-2 rounded-md border border-black/10 *:last:border-b-0 md:ml-8 dark:border-white/15">
-              <div
-                class="grid grid-cols-[1fr_auto] border-b border-b-black/10 bg-black/5 px-4 py-1 sm:grid-cols-[0.75fr_1fr_auto] md:grid-cols-[0.75fr_1fr_2fr_1fr_auto] dark:border-b-white/15 dark:bg-white/10">
-                <span>Name</span>
-                <span class="hidden sm:inline">Type</span>
-                <span class="hidden md:inline">Possible values</span>
-                <span class="hidden md:inline">Default value</span>
-              </div>
-
-              @let inputs = directive.inputs.filter((x) => !x.fromHostDirective);
-
-              @for (input of inputs; track $index) {
-                @let rowName = 'metadata-directive-inputs-' + input.name;
-
-                @let name = input.name;
-                @let type = input.type;
-                @let possibleValues = input.possibleValues?.join(' / ') ?? '';
-                @let defaultValue = input.defaultValue;
-
-                <button
-                  (click)="toggleRow(rowName)"
-                  class="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center overflow-hidden border-b border-b-black/10 px-4 py-1 text-start sm:grid-cols-[0.75fr_1fr_auto] md:grid-cols-[0.75fr_1fr_2fr_1fr_auto] dark:border-b-white/15">
-                  <code>{{ name }}</code>
-                  <code class="hidden text-black/75 sm:inline dark:text-white/75">{{ type }}</code>
-                  <code class="hidden font-semibold md:inline">{{ possibleValues }}</code>
-                  <code class="hidden text-black/75 md:inline dark:text-white/75">{{
-                    input.defaultValue
-                  }}</code>
-                  <ng-icon
-                    class="transition-transform"
-                    [ngClass]="{ 'rotate-180': expandedRows().includes(rowName) }"
-                    name="heroChevronDownMini" />
-                </button>
-                <div
-                  class="bg-black/5 px-4 py-2 dark:bg-white/10"
-                  [ngClass]="{
-                    hidden: !expandedRows().includes(rowName),
-                  }">
-                  <dl class="grid grid-cols-[1fr_3fr] gap-2.5 overflow-x-auto text-start">
-                    <dt class="font-medium">Type</dt>
-                    <dd class="text-black/75 dark:text-white/75">{{ type }}</dd>
-
-                    <dt class="font-medium">Posssible values</dt>
-                    <dd class="font-semibold text-black/75 dark:text-white/75">
-                      {{ possibleValues }}
-                    </dd>
-
-                    <dt class="font-medium">Default value</dt>
-                    <dd class="font-semibold text-black/75 dark:text-white/75">
-                      {{ defaultValue }}
-                    </dd>
-                  </dl>
-                </div>
-              }
-            </div>
-          }
-
-          @if (
-            directive.outputs.length !== 0 && !directive.outputs.every((x) => x.fromHostDirective)
-          ) {
-            <h4 class="mt-4 ml-4 text-lg font-semibold">Ouputs</h4>
-
-            <div
-              class="mt-2 rounded-md border border-black/10 *:last:border-b-0 md:ml-8 dark:border-white/15">
-              <div
-                class="grid grid-cols-[1fr_auto] border-b border-b-black/10 bg-black/5 px-2 py-1 sm:grid-cols-[1fr_1fr_auto] dark:border-b-white/15 dark:bg-white/10">
-                <span>Name</span>
-                <span class="hidden sm:inline">Type</span>
-              </div>
-
-              @let outputs = directive.outputs.filter((x) => !x.fromHostDirective);
-
-              @for (output of outputs; track $index) {
-                @let rowName = 'metadata-directive-outputs-' + output.name;
-
-                @let name = output.name;
-                @let type = output.type;
-
-                <button
-                  (click)="toggleRow(rowName)"
-                  class="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center overflow-hidden border-b border-b-black/10 px-4 py-1 text-start sm:grid-cols-[1fr_1fr_auto] dark:border-b-white/15">
-                  <code>{{ name }}</code>
-                  <code class="hidden text-black/75 sm:inline dark:text-white/75">{{ type }}</code>
-                  <ng-icon
-                    class="transition-transform"
-                    [ngClass]="{ 'rotate-180': expandedRows().includes(rowName) }"
-                    name="heroChevronDownMini" />
-                </button>
-                <div
-                  class="bg-black/5 px-4 py-2 dark:bg-white/10"
-                  [ngClass]="{
-                    hidden: !expandedRows().includes(rowName),
-                  }">
-                  <dl class="grid grid-cols-[1fr_3fr] gap-2.5 overflow-x-auto text-start">
-                    <dt class="font-medium">Type</dt>
-                    <dd class="text-black/75 dark:text-white/75">{{ type }}</dd>
-                  </dl>
-                </div>
-              }
-            </div>
-          }
-
-          @if (directive.host && directive.host.length > 0) {
-            <h4 class="mt-4 ml-4 text-lg font-semibold">CSS</h4>
-
-            <div
-              class="mt-2 rounded-md border border-black/10 *:last:border-b-0 md:ml-8 dark:border-white/15">
-              <div
-                class="grid grid-cols-[1fr_auto] border-b border-b-black/10 bg-black/5 px-4 py-1 sm:grid-cols-[1fr_1fr_auto] dark:border-b-white/15 dark:bg-white/10">
-                <span>Class</span>
-                <span class="hidden sm:inline">Custom class</span>
-              </div>
-
-              @for (host of directive.host; track $index) {
-                @let rowName = 'metadata-directive-css-' + directive.name;
-
-                @if (host.name === 'class') {
-                  @let value = host.value.replaceAll("'", '');
-
-                  @let class = value.split(' ').find((x) => !x.includes('-c-'));
-                  @let customClass = value.split(' ').find((x) => x.includes('-c-'));
-
-                  <button
-                    (click)="toggleRow(rowName)"
-                    class="grid w-full cursor-pointer grid-cols-[1fr_auto] items-center overflow-hidden border-b border-b-black/10 px-4 py-1 text-start sm:grid-cols-[1fr_1fr_auto] dark:border-b-white/15">
-                    <code class="text-black/75 dark:text-white/75">{{ class }}</code>
-                    <code class="hidden text-black/75 sm:inline dark:text-white/75">{{
-                      customClass
-                    }}</code>
-                    <ng-icon
-                      class="transition-transform"
-                      [ngClass]="{ 'rotate-180': expandedRows().includes(rowName) }"
-                      name="heroChevronDownMini" />
-                  </button>
-                  <div
-                    class="bg-black/5 px-4 py-2 dark:bg-white/10"
-                    [ngClass]="{
-                      hidden: !expandedRows().includes(rowName),
-                    }">
-                    <dl class="grid grid-cols-[1fr_3fr] gap-2.5 overflow-x-auto text-start">
-                      <dt class="font-medium">Class</dt>
-                      <dd class="text-black/75 dark:text-white/75">{{ class }}</dd>
-
-                      <dt class="font-medium">Custom class</dt>
-                      <dd class="text-black/75 dark:text-white/75">{{ customClass }}</dd>
-                    </dl>
-                  </div>
+      <div class="mb-4 overflow-x-auto rounded-lg ring-1 ring-black/10 dark:ring-white/15">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-black/3 text-xs text-black/60 dark:bg-white/5 dark:text-white/60">
+            <tr>
+              <th class="w-1/3 px-3 py-2 font-medium">Selector</th>
+              <th class="w-1/3 px-3 py-2 font-medium">Export as</th>
+              <th class="w-1/3 px-3 py-2 font-medium">Slot</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="align-top">
+              <td class="px-3 py-2">
+                <code>{{ directive.selector }}</code>
+              </td>
+              <td class="px-3 py-2">
+                <code>{{ directive.exportAs || '-' }}</code>
+              </td>
+              <td class="px-3 py-2">
+                @if (directive.slot) {
+                  <code>{{ directive.slot }}</code>
+                } @else {
+                  <code>-</code>
                 }
-              }
-            </div>
-          }
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-          @if ($index < metadata.directives.length - 1) {
-            <div class="my-8 h-px border-0 bg-black/10 dark:bg-white/15"></div>
-          }
-        }
+      @if (directive.inputs.length > 0) {
+        <div class="mb-4 overflow-x-auto rounded-lg ring-1 ring-black/10 dark:ring-white/15">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-black/3 text-xs text-black/60 dark:bg-white/5 dark:text-white/60">
+              <tr>
+                <th class="px-3 py-2 font-medium">Input</th>
+                <th class="px-3 py-2 font-medium">Type</th>
+                <th class="px-3 py-2 font-medium">Default</th>
+                <th class="px-3 py-2 font-medium">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black/10 dark:divide-white/15">
+              @for (item of directive.inputs; track item.name) {
+                <tr class="align-top">
+                  <td class="px-3 py-2 whitespace-nowrap">
+                    <code>{{ item.name }}</code>
+                    @if (item.required) {
+                      <span class="ml-1 text-xs text-red-600 dark:text-red-400">required</span>
+                    }
+                  </td>
+                  <td class="px-3 py-2">
+                    <code class="text-xs text-black/70 dark:text-white/70">{{
+                      item.values ? item.values.join(' | ') : item.type
+                    }}</code>
+                  </td>
+                  <td class="px-3 py-2 whitespace-nowrap">
+                    <code class="text-xs">{{ item.defaultValue ?? '-' }}</code>
+                  </td>
+                  <td class="px-3 py-2 text-black/70 dark:text-white/70">
+                    @if (item.deprecated) {
+                      <p class="text-amber-700 dark:text-amber-300">
+                        Deprecated: {{ item.deprecated }}
+                      </p>
+                    }
+                    <p class="whitespace-pre-line">{{ item.description }}</p>
+                    @if (item.forwardedFrom) {
+                      <p class="mt-1 text-xs text-black/50 dark:text-white/50">
+                        From <code>{{ item.forwardedFrom }}</code>
+                      </p>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+
+      @if (directive.outputs.length > 0) {
+        <div class="mb-4 overflow-x-auto rounded-lg ring-1 ring-black/10 dark:ring-white/15">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-black/3 text-xs text-black/60 dark:bg-white/5 dark:text-white/60">
+              <tr>
+                <th class="px-3 py-2 font-medium">Output</th>
+                <th class="px-3 py-2 font-medium">Type</th>
+                <th class="px-3 py-2 font-medium">Description</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black/10 dark:divide-white/15">
+              @for (item of directive.outputs; track item.name) {
+                <tr class="align-top">
+                  <td class="px-3 py-2 whitespace-nowrap">
+                    <code>{{ item.name }}</code>
+                  </td>
+                  <td class="px-3 py-2">
+                    <code class="text-xs text-black/70 dark:text-white/70">{{ item.type }}</code>
+                  </td>
+                  <td class="px-3 py-2 text-black/70 dark:text-white/70">
+                    <p class="whitespace-pre-line">{{ item.description }}</p>
+                    @if (item.forwardedFrom) {
+                      <p class="mt-1 text-xs text-black/50 dark:text-white/50">
+                        From <code>{{ item.forwardedFrom }}</code>
+                      </p>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
       }
     }
   `,
-  providers: [provideIcons({ heroChevronDownMini })],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'not-prose text-black dark:text-white' },
+  host: { class: 'not-prose block text-black dark:text-white' },
 })
 export class AppMetadata {
-  private readonly elementRef = inject(ElementRef<HTMLElement>);
-  private readonly injector = inject(Injector);
-
-  private readonly metadatas = import.meta.glob<string>(
-    '../../../../../tmp/packages/**/metadata/*.json',
-    {
-      import: 'default',
-      query: '?source',
-      eager: false,
-    }
-  );
+  private readonly _elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly _injector = inject(Injector);
 
   readonly name = input.required<string>();
 
-  readonly isLoading = signal(false);
-  readonly selectedMetadata = signal<ComponentGroup | undefined>(undefined);
-  readonly expandedRows = signal<string[]>([]);
+  protected readonly metadata = signal<ComponentGroup | undefined>(undefined);
 
   constructor() {
     effect(async () => {
-      const name = this.name();
+      this.metadata.set(await loadMetadata(this.name()));
 
-      if (!name) return this.selectedMetadata.set(undefined);
-
-      await this.loadMetadata(name);
+      // The headings of the directives are added to "On this page"
+      afterNextRender(
+        () =>
+          this._elementRef.nativeElement.dispatchEvent(
+            new CustomEvent('metadatasLoaded', { bubbles: true })
+          ),
+        { injector: this._injector }
+      );
     });
-
-    afterNextRender(
-      () => {
-        this.elementRef.nativeElement.dispatchEvent(
-          new CustomEvent('metadatasLoaded', { bubbles: true })
-        );
-      },
-      { injector: this.injector }
-    );
-  }
-
-  toggleRow(name: string): void {
-    const exists = this.expandedRows().includes(name);
-
-    if (exists) this.expandedRows.update((r) => r.filter((x) => x !== name));
-    else this.expandedRows.update((r) => [...r, name]);
-  }
-
-  private async loadMetadata(name: string): Promise<void> {
-    this.isLoading.set(true);
-
-    const metadatas = Object.entries(this.metadatas);
-
-    for (const metadata of metadatas) {
-      if (metadata[0].endsWith(`${name}.json`)) {
-        await metadata[1]()
-          .then((x) => JSON.parse(x) as ComponentGroup)
-          .then((x) => this.selectedMetadata.set(x))
-          .then(() => this.isLoading.set(false));
-
-        return;
-      }
-    }
-
-    this.isLoading.set(false);
   }
 }

@@ -21,7 +21,7 @@ import { RouterLink } from '@angular/router';
             </li>
             <li>
               <span class="font-semibold text-black dark:text-white">Tailwindcss 4</span>
-              - Fully themed with CSS custom properties
+              - Styled with prefixed, precompiled utilities
             </li>
             <li>
               <span class="font-semibold text-black dark:text-white">Accessible by default</span>
@@ -41,6 +41,13 @@ import { RouterLink } from '@angular/router';
             variant="ghost"
             [routerLink]="['/', 'documentation', 'core']">
             Get Started
+          </a>
+          <a
+            mgButton
+            size="lg"
+            variant="ghost"
+            [routerLink]="['/', 'browse']">
+            Browse components
           </a>
           <div class="flex flex-col gap-4 sm:flex-row">
             <a
@@ -69,8 +76,7 @@ import { RouterLink } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class HomePage {
-  protected readonly componentCount =
-    injectContentFiles((x) =>
-      x.filename.startsWith('apps/documentation/src/content/documentation/ng-primitives')
-    ).length - 1; // Remove index.md
+  protected readonly componentCount = injectContentFiles((x) =>
+    x.filename.includes('/content/browse/')
+  ).length;
 }

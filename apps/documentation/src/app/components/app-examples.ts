@@ -135,15 +135,15 @@ export class AppExample {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppExamples {
-  private readonly elementRef = inject(ElementRef<HTMLElement>);
-  private readonly injector = inject(Injector);
-  private readonly sanitizer = inject(DomSanitizer);
+  private readonly _elementRef = inject(ElementRef<HTMLElement>);
+  private readonly _injector = inject(Injector);
+  private readonly _sanitizer = inject(DomSanitizer);
 
-  private readonly previews = import.meta.glob('../../examples/**/*.ts', {
+  private readonly _previews = import.meta.glob('../../examples/**/*.ts', {
     import: 'default',
     eager: false,
   });
-  private readonly sources = import.meta.glob('../../examples/**/*.ts', {
+  private readonly _sources = import.meta.glob('../../examples/**/*.ts', {
     import: 'default',
     query: '?raw',
     eager: false,
@@ -165,16 +165,18 @@ export class AppExamples {
       const name = this.name();
       if (!name) return;
 
-      await this.load(name);
+      await this._load(name);
     });
   }
 
-  private async load(name: string): Promise<void> {
+  private async _load(name: string): Promise<void> {
     this.isLoading.set(true);
 
     const expectedFilePath = `../../examples/${name}/`;
-    const previews = Object.entries(this.previews).filter((x) => x[0].startsWith(expectedFilePath));
-    const sources = Object.entries(this.sources).filter((x) => x[0].startsWith(expectedFilePath));
+    const previews = Object.entries(this._previews).filter((x) =>
+      x[0].startsWith(expectedFilePath)
+    );
+    const sources = Object.entries(this._sources).filter((x) => x[0].startsWith(expectedFilePath));
 
     if (previews.length === 0 || previews.length != sources.length) {
       this.isLoading.set(false);
@@ -199,7 +201,7 @@ export class AppExamples {
           light: 'material-theme-lighter',
           dark: 'material-theme-darker',
         },
-      }).then(this.sanitizer.bypassSecurityTrustHtml);
+      }).then(this._sanitizer.bypassSecurityTrustHtml);
 
       const name = item.name.replace(expectedFilePath, '').replace('.ts', '').replace('-', ' ');
 
@@ -211,11 +213,11 @@ export class AppExamples {
 
     afterNextRender(
       () => {
-        this.elementRef.nativeElement.dispatchEvent(
+        this._elementRef.nativeElement.dispatchEvent(
           new CustomEvent('examplesLoaded', { bubbles: true })
         );
       },
-      { injector: this.injector }
+      { injector: this._injector }
     );
   }
 }

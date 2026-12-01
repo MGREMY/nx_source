@@ -48,7 +48,7 @@ jobs:
       - name: Check dependency rules
         run: pnpm run lint:deps
 
-      # Generates the documentation metadata (component inputs, CSS) used by the documentation build
+      # Generates the documentation metadata (component inputs and outputs) used by the documentation build
       - name: Sync
         run: pnpm exec nx sync
 

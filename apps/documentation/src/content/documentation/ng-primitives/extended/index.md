@@ -1,4 +1,0 @@
----
-attrOnly: true
-icon: heroSquaresPlus
----

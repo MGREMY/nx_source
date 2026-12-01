@@ -1,8 +1,8 @@
 import { THEME_SERVICE } from '@mgremy/core';
-import { MgNavbar, MgNavbarContent, MgNavbarItem } from '@mgremy/ng-primitives-extended/navbar';
+import { MgButton } from '@mgremy/ng-primitives/button';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { heroBars4, heroMoon, heroSun } from '@ng-icons/heroicons/outline';
+import { heroMoon, heroSun } from '@ng-icons/heroicons/outline';
 import { octMarkGithub } from '@ng-icons/octicons';
 
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
@@ -10,77 +10,70 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [
-    RouterOutlet,
-    RouterLink,
-    RouterLinkActive,
-    MgNavbar,
-    MgNavbarContent,
-    MgNavbarItem,
-    NgIcon,
-  ],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, MgButton, NgIcon],
   template: `
-    <header class="sticky top-0 z-60 h-16">
-      <nav
-        mgNavbar
-        class="border-b-2 border-b-black dark:border-b-white">
+    <header
+      class="sticky top-0 z-50 border-b border-black/10 bg-white/80 backdrop-blur-sm dark:border-white/15 dark:bg-black/80">
+      <div class="mx-auto flex h-14 max-w-screen-2xl items-center gap-4 px-6">
         <a
-          class="cursor-pointer"
-          [routerLink]="['/']">
-          <span class="sr-only">Brand</span>
-          <span class="text-xl font-semibold whitespace-nowrap">Documentation</span>
+          class="mr-2 font-semibold"
+          routerLink="/">
+          &#64;mgremy
         </a>
 
-        <div
-          mgNavbarContent
-          #navbarContent="mgNavbarContent">
-          <ul>
-            <li>
-              <a
-                mgNavbarItem
-                [routerLink]="['/', 'documentation', 'core']"
-                routerLinkActive
-                ariaCurrentWhenActive="page">
-                Documentation
-              </a>
-            </li>
-          </ul>
-        </div>
+        <nav class="flex items-center gap-1">
+          @for (link of links; track link.path) {
+            <a
+              class="aria-[current=page]:bg-black/5 aria-[current=page]:text-black dark:aria-[current=page]:bg-white/10 dark:aria-[current=page]:text-white"
+              mgButton
+              variant="ghost"
+              size="sm"
+              [routerLink]="link.path"
+              routerLinkActive
+              ariaCurrentWhenActive="page">
+              {{ link.label }}
+            </a>
+          }
+        </nav>
 
-        <div class="flex flex-1 flex-row items-center justify-end gap-4 md:flex-none">
+        <div class="ml-auto flex items-center gap-1">
           <a
-            class="inline-flex cursor-pointer items-center"
+            mgButton
+            variant="ghost"
+            size="sm"
             href="https://github.com/mgremy/nx_source"
-            target="_blank">
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub repository">
             <ng-icon name="octMarkGithub" />
           </a>
           <button
-            class="inline-flex cursor-pointer items-center"
+            mgButton
+            variant="ghost"
+            size="sm"
+            [attr.aria-label]="'Switch to ' + (theme() === 'dark' ? 'light' : 'dark') + ' mode'"
             (click)="toggleTheme()">
-            <ng-icon
-              name="heroSun"
-              class="inline-block! dark:hidden!" />
-            <ng-icon
-              name="heroMoon"
-              class="hidden! dark:inline-block!" />
-          </button>
-          <button
-            class="inline-flex cursor-pointer items-center md:hidden!"
-            (click)="navbarContent.toggle()">
-            <ng-icon name="heroBars4" />
+            <ng-icon [name]="theme() === 'dark' ? 'heroSun' : 'heroMoon'" />
           </button>
         </div>
-      </nav>
+      </div>
     </header>
 
     <router-outlet />
   `,
-  providers: [provideIcons({ heroBars4, heroSun, heroMoon, octMarkGithub })],
+  providers: [provideIcons({ heroSun, heroMoon, octMarkGithub })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block min-h-screen' },
 })
 export class AppComponent {
   private readonly _themeService = inject(THEME_SERVICE);
+
+  protected readonly theme = this._themeService.theme;
+  protected readonly links = [
+    // The documentation routes start at its folders: the first one is the overview of the core library
+    { label: 'Documentation', path: '/documentation/core' },
+    { label: 'Browse', path: '/browse' },
+  ];
 
   toggleTheme(): void {
     this._themeService.toggle();

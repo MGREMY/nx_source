@@ -23,8 +23,14 @@ export const appConfig: ApplicationConfig = {
 > **provideThemeConfig()** requires **provideStorageConfig()**: the chosen theme is stored.
 
 An app initializer applies the theme before the first render. Without a stored choice, the system
-preference (`prefers-color-scheme`) is used. The **dark** theme toggles the `dark` class on
-`<html>`.
+preference (`prefers-color-scheme`) is used. The theme sets the `dark` or the `light` class on
+`&lt;html&gt;`: the components of **@mgremy/ng-primitives** follow it (see
+[Theming](/documentation/ng-primitives/theming)), and Tailwind follows it too with this variant in
+the stylesheet of the application:
+
+```css
+@custom-variant dark (&:where(.dark, .dark *));
+```
 
 ## Usage
 
