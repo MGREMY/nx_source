@@ -27,7 +27,7 @@ export interface IThemeService {
   toggle(): void;
 }
 
-/** Stores the theme and toggles the `dark` class on `<html>` */
+/** Stores the theme and sets the `dark` or `light` class on `<html>` (the latter overrides a dark system preference) */
 @Injectable()
 export class ThemeService implements IThemeService {
   private readonly _storageService = inject(STORAGE_SERVICE);
@@ -68,6 +68,7 @@ export class ThemeService implements IThemeService {
 
   private apply(value: Theme): void {
     this._document.documentElement.classList.toggle('dark', value === 'dark');
+    this._document.documentElement.classList.toggle('light', value === 'light');
   }
 }
 

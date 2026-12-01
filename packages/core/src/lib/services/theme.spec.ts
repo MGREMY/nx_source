@@ -6,7 +6,7 @@ import { ApplicationInitStatus } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 async function setup(options: { stored?: string; prefersDark?: boolean }) {
-  window.document.documentElement.classList.remove('dark');
+  window.document.documentElement.classList.remove('dark', 'light');
 
   const storage = new Map<string, string>(
     options.stored ? [['theme.current', options.stored]] : []
@@ -66,6 +66,7 @@ describe('ThemeService', () => {
 
     expect(service.theme()).toBe('light');
     expect(root.classList.contains('dark')).toBe(false);
+    expect(root.classList.contains('light')).toBe(true);
     expect(storage.get('theme.current')).toBe('light');
   });
 });
