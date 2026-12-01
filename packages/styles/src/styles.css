@@ -15,8 +15,21 @@
 /* .cdk-visually-hidden, used by ng-primitives through @angular/cdk */
 @import '@angular/cdk/a11y-prebuilt.css';
 
-/* The dark mode follows the "dark" class set on <html> (ThemeService of @mgremy/core) */
-@custom-variant dark (&:where(.dark, .dark *));
+/*
+ * Dark mode: the "dark" class on an ancestor (ThemeService of @mgremy/core, or set by the application), otherwise the
+ * system preference, unless the application sets the "light" class.
+ */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:not(.light, .light *)) {
+      @slot;
+    }
+  }
+}
 
 /*
  * Animations that classes cannot express: the size of a collapsible content is measured by ng-primitives once it is
