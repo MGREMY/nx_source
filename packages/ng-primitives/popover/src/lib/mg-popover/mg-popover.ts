@@ -27,6 +27,10 @@ export class MgPopover {
   readonly config = injectMgPopoverConfig();
   readonly state = injectPopoverState();
 
+  /**
+   * Color variant of the component and of its parts. Defaults to the `variant` of the application config.
+   * @default 'default'
+   */
   readonly variant = input<PopoverVariant>(this.config.variant);
 
   protected readonly classes = computed(() => popover({ variant: this.variant() }));

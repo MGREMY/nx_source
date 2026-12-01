@@ -31,6 +31,10 @@ export class MgMenu {
   readonly config = injectMgMenuConfig();
   readonly state = injectMenuState();
 
+  /**
+   * Color variant of the component and of its parts. Defaults to the `variant` of the application config.
+   * @default 'default'
+   */
   readonly variant = input<MenuVariant>(this.config.variant);
 
   protected readonly classes = computed(() => menu({ variant: this.variant() }));

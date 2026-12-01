@@ -43,6 +43,10 @@ export class MgPagination implements ControlValueAccessor {
   readonly config = injectMgPaginationConfig();
   readonly state = injectPaginationState();
 
+  /**
+   * Color variant of the component and of its parts. Defaults to the `variant` of the application config.
+   * @default 'default'
+   */
   readonly variant = input<PaginationVariant>(this.config.variant);
 
   protected readonly classes = computed(() => pagination({ variant: this.variant() }));

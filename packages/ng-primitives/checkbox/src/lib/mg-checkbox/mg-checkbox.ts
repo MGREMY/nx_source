@@ -50,7 +50,15 @@ export class MgCheckbox implements ControlValueAccessor {
   protected onChangeFn?: ChangeFn<boolean>;
   protected onTouchedFn?: TouchedFn;
 
+  /**
+   * Color variant of the component and of its parts. Defaults to the `variant` of the application config.
+   * @default 'default'
+   */
   readonly variant = input<CheckboxVariant>(this.config.variant);
+  /**
+   * Size of the component and of its parts. Defaults to the `size` of the application config.
+   * @default 'md'
+   */
   readonly size = input<CheckboxSize>(this.config.size);
 
   protected readonly classes = computed(() =>

@@ -48,6 +48,10 @@ export class MgColorPicker implements ControlValueAccessor {
   protected onChangeFn?: ChangeFn<Color>;
   protected onTouchedFn?: TouchedFn;
 
+  /**
+   * Color variant of the component and of its parts. Defaults to the `variant` of the application config.
+   * @default 'default'
+   */
   readonly variant = input<ColorPickerVariant>(this.config.variant);
 
   protected readonly classes = computed(() => colorPicker({ variant: this.variant() }));

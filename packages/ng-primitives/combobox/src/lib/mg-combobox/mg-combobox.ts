@@ -53,6 +53,10 @@ export class MgCombobox<T> implements ControlValueAccessor {
   readonly config = injectMgComboboxConfig();
   readonly state = injectComboboxState();
 
+  /**
+   * Color variant of the component and of its parts. Defaults to the `variant` of the application config.
+   * @default 'default'
+   */
   readonly variant = input<ComboboxVariant>(this.config.variant);
 
   protected readonly classes = computed(() => combobox({ variant: this.variant() }));

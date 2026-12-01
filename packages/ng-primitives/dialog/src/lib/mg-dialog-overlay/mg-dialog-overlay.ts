@@ -45,8 +45,20 @@ export class MgDialogOverlay {
   readonly config = injectMgDialogOverlayConfig();
   readonly state = injectDialogOverlayState();
 
+  /**
+   * Color variant of the component and of its parts. Defaults to the `variant` of the application config.
+   * @default 'default'
+   */
   readonly variant = input<DialogOverlayVariant>(this.config.variant);
+  /**
+   * Display mode: a centered modal, or a drawer on a side of the screen.
+   * @default 'modal'
+   */
   readonly mode = input<DialogOverlayMode>(this.config.mode);
+  /**
+   * Side of the screen the drawer opens from, in `drawer` mode.
+   * @default 'end'
+   */
   readonly drawerPosition = input<DialogOverlayPosition>(this.config.position);
 
   protected readonly classes = computed(() =>

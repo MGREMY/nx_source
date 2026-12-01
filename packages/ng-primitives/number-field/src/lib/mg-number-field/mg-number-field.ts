@@ -47,6 +47,10 @@ export class MgNumberField implements ControlValueAccessor {
   readonly config = injectMgNumberFieldConfig();
   readonly state = injectNumberFieldState();
 
+  /**
+   * Color variant of the component and of its parts. Defaults to the `variant` of the application config.
+   * @default 'default'
+   */
   readonly variant = input<NumberFieldVariant>(this.config.variant);
 
   protected readonly classes = computed(() => numberField({ variant: this.variant() }));

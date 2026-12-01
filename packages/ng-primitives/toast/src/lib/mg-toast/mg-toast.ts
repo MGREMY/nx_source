@@ -24,6 +24,10 @@ export const [provideMgToastConfig, injectMgToastConfig] = createMgConfig<MgToas
 export class MgToast {
   readonly config = injectMgToastConfig();
 
+  /**
+   * Color variant of the component and of its parts. Defaults to the `variant` of the application config.
+   * @default 'default'
+   */
   readonly variant = input<ToastVariant>(this.config.variant);
 
   protected readonly classes = computed(() => toast({ variant: this.variant() }));

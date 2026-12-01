@@ -16,6 +16,10 @@ export const [provideMgSwitchConfig, injectMgSwitchConfig] = createMgConfig<MgSw
   { variant: 'default' }
 );
 
+/**
+ * A switch toggling a boolean value, usable as a form control.
+ * @playground mgSwitchDisabled
+ */
 @Directive({
   selector: '[mgSwitch]',
   providers: [provideSwitchState(), provideValueAccessor(MgSwitch)],
@@ -40,6 +44,10 @@ export class MgSwitch implements ControlValueAccessor {
   protected onChangeFn?: ChangeFn<boolean>;
   protected onTouchedFn?: TouchedFn;
 
+  /**
+   * Color variant of the component and of its parts. Defaults to the `variant` of the application config.
+   * @default 'default'
+   */
   readonly variant = input<SwitchVariant>(this.config.variant);
 
   protected readonly classes = computed(() => switchRoot({ variant: this.variant() }));

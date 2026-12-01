@@ -17,6 +17,10 @@ export const [provideMgButtonConfig, injectMgButtonConfig] = createMgConfig<MgBu
   }
 );
 
+/**
+ * A button, on a native `<button>` or `<a>`, with hover, press and focus states.
+ * @playground disabled
+ */
 @Directive({
   selector: '[mgButton]',
   providers: [provideButtonState()],
@@ -31,7 +35,15 @@ export class MgButton {
   readonly config = injectMgButtonConfig();
   readonly state = injectButtonState();
 
+  /**
+   * Color variant. Defaults to the `variant` of the application config.
+   * @default 'default'
+   */
   readonly variant = input<ButtonVariant>(this.config.variant);
+  /**
+   * Size. Defaults to the `size` of the application config.
+   * @default 'md'
+   */
   readonly size = input<ButtonSize>(this.config.size);
 
   protected readonly classes = computed(() =>

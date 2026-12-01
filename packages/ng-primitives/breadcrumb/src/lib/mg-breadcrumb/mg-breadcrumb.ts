@@ -29,6 +29,10 @@ export class MgBreadcrumb {
   readonly config = injectMgBreadcrumbConfig();
   readonly state = injectBreadcrumbsState();
 
+  /**
+   * Color variant of the component and of its parts. Defaults to the `variant` of the application config.
+   * @default 'default'
+   */
   readonly variant = input<BreadcrumbVariant>(this.config.variant);
 
   protected readonly classes = computed(() => breadcrumb({ variant: this.variant() }));

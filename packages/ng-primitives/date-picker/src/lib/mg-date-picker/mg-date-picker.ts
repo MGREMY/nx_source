@@ -54,6 +54,10 @@ export class MgDatePicker<T = Date> implements ControlValueAccessor {
   readonly config = injectMgDatePickerConfig();
   readonly state = injectDatePickerState<T>();
 
+  /**
+   * Color variant of the component and of its parts. Defaults to the `variant` of the application config.
+   * @default 'default'
+   */
   readonly variant = input<DatePickerVariant>(this.config.variant);
 
   protected readonly classes = computed(() => datePicker({ variant: this.variant() }));

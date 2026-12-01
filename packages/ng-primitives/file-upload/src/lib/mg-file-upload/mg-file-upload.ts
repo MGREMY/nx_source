@@ -46,6 +46,10 @@ export class MgFileUpload {
   readonly config = injectMgFileUploadConfig();
   readonly state = injectFileUploadState();
 
+  /**
+   * Color variant of the component and of its parts. Defaults to the `variant` of the application config.
+   * @default 'default'
+   */
   readonly variant = input<FileUploadVariant>(this.config.variant);
 
   protected readonly classes = computed(() => fileUpload({ variant: this.variant() }));

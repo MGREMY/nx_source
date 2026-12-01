@@ -12,6 +12,10 @@ export const [provideMgInputConfig, injectMgInputConfig] = createMgConfig<MgInpu
   variant: 'default',
 });
 
+/**
+ * A text field, on a native `<input>`.
+ * @playground disabled
+ */
 @Directive({
   selector: '[mgInput]',
   providers: [provideInputState()],
@@ -26,6 +30,10 @@ export class MgInput {
   readonly config = injectMgInputConfig();
   readonly state = injectInputState();
 
+  /**
+   * Color variant. Defaults to the `variant` of the application config.
+   * @default 'default'
+   */
   readonly variant = input<InputVariant>(this.config.variant);
 
   protected readonly classes = computed(() => inputRecipe({ variant: this.variant() }));

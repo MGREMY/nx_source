@@ -44,6 +44,10 @@ export class MgFileDropzone {
   readonly config = injectMgFileDropzoneConfig();
   readonly state = injectFileDropzoneState();
 
+  /**
+   * Color variant of the component and of its parts. Defaults to the `variant` of the application config.
+   * @default 'default'
+   */
   readonly variant = input<FileDropzoneVariant>(this.config.variant);
 
   protected readonly classes = computed(() => fileDropzone({ variant: this.variant() }));

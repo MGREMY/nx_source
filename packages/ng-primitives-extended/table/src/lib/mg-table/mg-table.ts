@@ -39,6 +39,10 @@ export const [provideMgTableConfig, injectMgTableConfig] = createMgConfig<MgTabl
 export class MgTable {
   readonly config = injectMgTableConfig();
 
+  /**
+   * Color variant of the component and of its parts. Defaults to the `variant` of the application config.
+   * @default 'default'
+   */
   readonly variant = input<TableVariant>(this.config.variant);
   readonly tableHeader = input<TemplateRef<unknown>>();
   readonly tableBody = input<TemplateRef<unknown>>();
