@@ -1,9 +1,5 @@
 import { THEME_SERVICE } from '@mgremy/core';
-import {
-  MgnpNavbar,
-  MgnpNavbarContent,
-  MgnpNavbarItem,
-} from '@mgremy/ng-primitives-extended/navbar';
+import { MgNavbar, MgNavbarContent, MgNavbarItem } from '@mgremy/ng-primitives-extended/navbar';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroBars4, heroMoon, heroSun } from '@ng-icons/heroicons/outline';
@@ -18,15 +14,15 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
     RouterOutlet,
     RouterLink,
     RouterLinkActive,
-    MgnpNavbar,
-    MgnpNavbarContent,
-    MgnpNavbarItem,
+    MgNavbar,
+    MgNavbarContent,
+    MgNavbarItem,
     NgIcon,
   ],
   template: `
     <header class="sticky top-0 z-60 h-16">
       <nav
-        mgnpNavbar
+        mgNavbar
         class="border-b-2 border-b-black dark:border-b-white">
         <a
           class="cursor-pointer"
@@ -36,12 +32,12 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
         </a>
 
         <div
-          mgnpNavbarContent
-          #navbarContent="mgnpNavbarContent">
+          mgNavbarContent
+          #navbarContent="mgNavbarContent">
           <ul>
             <li>
               <a
-                mgnpNavbarItem
+                mgNavbarItem
                 [routerLink]="['/', 'documentation', 'core']"
                 routerLinkActive
                 ariaCurrentWhenActive="page">

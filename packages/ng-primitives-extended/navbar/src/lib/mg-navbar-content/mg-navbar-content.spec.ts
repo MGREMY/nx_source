@@ -1,23 +1,23 @@
-import { MgnpNavbarItem } from '../mgnp-navbar-item/mgnp-navbar-item';
-import { MgnpNavbar } from '../mgnp-navbar/mgnp-navbar';
-import { MgnpNavbarContent } from './mgnp-navbar-content';
+import { MgNavbarItem } from '../mg-navbar-item/mg-navbar-item';
+import { MgNavbar } from '../mg-navbar/mg-navbar';
+import { MgNavbarContent } from './mg-navbar-content';
 
 import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 @Component({
-  imports: [MgnpNavbar, MgnpNavbarContent, MgnpNavbarItem],
+  imports: [MgNavbar, MgNavbarContent, MgNavbarItem],
   template: `
-    <nav mgnpNavbar>
-      <div mgnpNavbarContent>
-        <a mgnpNavbarItem>Item</a>
+    <nav mgNavbar>
+      <div mgNavbarContent>
+        <a mgNavbarItem>Item</a>
       </div>
     </nav>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class TestHost {
-  readonly content = viewChild.required(MgnpNavbarContent);
+  readonly content = viewChild.required(MgNavbarContent);
 }
 
 async function render() {
@@ -27,22 +27,22 @@ async function render() {
   return {
     fixture,
     content: fixture.componentInstance.content(),
-    element: fixture.nativeElement.querySelector('[mgnpNavbarContent]') as HTMLElement,
-    item: fixture.nativeElement.querySelector('[mgnpNavbarItem]') as HTMLElement,
+    element: fixture.nativeElement.querySelector('[mgNavbarContent]') as HTMLElement,
+    item: fixture.nativeElement.querySelector('[mgNavbarItem]') as HTMLElement,
   };
 }
 
-describe('MgnpNavbarContent', () => {
+describe('MgNavbarContent', () => {
   it('toggles open and closed', async () => {
     const { fixture, content, element } = await render();
 
     content.toggle();
     await fixture.whenStable();
-    expect(element.hasAttribute('data-mgnp-navbar-content-enter')).toBe(true);
+    expect(element.hasAttribute('data-mg-navbar-content-enter')).toBe(true);
 
     content.toggle();
     await fixture.whenStable();
-    expect(element.hasAttribute('data-mgnp-navbar-content-exit')).toBe(true);
+    expect(element.hasAttribute('data-mg-navbar-content-exit')).toBe(true);
   });
 
   it('closes when an item is clicked', async () => {
@@ -55,9 +55,10 @@ describe('MgnpNavbarContent', () => {
     expect(content.isOpen()).toBe(false);
   });
 
-  it('applies the variant classes from the navbar', async () => {
+  it('applies the recipe of the navbar variant', async () => {
     const { element } = await render();
 
-    expect(element.classList).toContain('mgnp-navbar-content-variant-default');
+    expect(element.getAttribute('data-mg-slot')).toBe('navbar-content');
+    expect(element.classList).toContain('mg:group/navbar-content');
   });
 });

@@ -1,5 +1,5 @@
 import { THEME_SERVICE } from '@mgremy/core';
-import { MgnpNavbar, MgnpNavbarContent, MgnpNavbarItem } from '@mgremy/ng-primitives-extended/navbar';
+import { MgNavbar, MgNavbarContent, MgNavbarItem } from '@mgremy/ng-primitives-extended/navbar';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroBars4, heroMoon, heroSun } from '@ng-icons/heroicons/outline';
@@ -8,10 +8,10 @@ import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
-  imports: [MgnpNavbar, MgnpNavbarContent, MgnpNavbarItem, NgIcon, RouterLink, RouterLinkActive],
+  imports: [MgNavbar, MgNavbarContent, MgNavbarItem, NgIcon, RouterLink, RouterLinkActive],
   template: `
     <section class="w-full">
-      <nav mgnpNavbar>
+      <nav mgNavbar>
         <button class="inline-flex items-center cursor-pointer">
           <ng-icon name="heroBars4" class="md:hidden!" (click)="navbarContent.toggle()" />
         </button>
@@ -23,11 +23,11 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
           <span class="sr-only">Brand</span>
           <span class="text-xl md:text-2xl font-semibold whitespace-nowrap">my site</span>
         </a>
-        <div mgnpNavbarContent #navbarContent="mgnpNavbarContent">
+        <div mgNavbarContent #navbarContent="mgNavbarContent">
           <ul>
             <li>
               <a
-                mgnpNavbarItem
+                mgNavbarItem
                 [routerLink]="['/', 'documentation', 'ng-primitives', 'extended', 'navbar']"
                 routerLinkActive
                 [routerLinkActiveOptions]="{ exact: true }"
@@ -37,7 +37,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
             </li>
             <li>
               <a
-                mgnpNavbarItem
+                mgNavbarItem
                 [routerLink]="['/']"
                 routerLinkActive
                 [routerLinkActiveOptions]="{ exact: true }"

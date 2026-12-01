@@ -13,6 +13,7 @@ export * from './lib/input';
 export * from './lib/input-otp';
 export * from './lib/loader';
 export * from './lib/menu';
+export * from './lib/navbar';
 export * from './lib/number-field';
 export * from './lib/pagination';
 export * from './lib/password';
