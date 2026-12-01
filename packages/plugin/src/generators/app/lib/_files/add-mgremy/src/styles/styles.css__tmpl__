@@ -1,7 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
 @import 'tailwindcss';
 @import '@mgremy/styles';
-@import '@mgremy/ng-primitives';
 
 @font-face {
   font-family: roboto;

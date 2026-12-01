@@ -11,8 +11,7 @@
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
     "@mgremy/ng-primitives": "^0.23.1",
-    "@mgremy/styles": "^0.23.1",
-    "tailwindcss": "^4.3.0"
+    "@mgremy/styles": "^0.23.1"
   },
   "publishConfig": {
     "access": "public"

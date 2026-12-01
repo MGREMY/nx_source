@@ -3,7 +3,7 @@
 `@mgremy/ng-primitives-extended` is a library built on top of
 [Angular Primitives](https://angularprimitives.com/).
 
-It provides styled wrappers and directives using Tailwind CSS 4.
+It provides styled directives: their classes come from the recipes of `@mgremy/styles`.
 
 ## Installation
 
@@ -13,14 +13,12 @@ Install the library by running this command in your project:
 npm i --save-dev ng-primitives @mgremy/ng-primitives @mgremy/ng-primitives-extended tailwindcss @tailwindcss/postcss
 ```
 
-For the configuration of TailwindCSS, check
-[this page](https://tailwindcss.com/docs/installation/framework-guides/angular).
-
-Then in your global css file (e.g `style.css`) add:
+Then import the CSS of the recipes once in your global css file (e.g `styles.css`), after Tailwind
+CSS if the application uses it (its classes then win over the library ones):
 
 ```css
 @import 'tailwindcss';
-@import '@mgremy/ng-primitives/theme/mgnp.css';
+@import '@mgremy/styles';
 ```
 
 ## Usage

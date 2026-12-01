@@ -3,9 +3,6 @@
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
-  "imports": {
-    "#mgnp.css": "./packages/ng-primitives/_theme/mgnp.css"
-  },
   "scripts": {
     "_:dependency-graph": "depcruise apps packages tools --config dependency-cruiser.mjs --output-type dot | dot -T svg > dependency-graph.svg",
     "build": "nx run-many --target build --all",

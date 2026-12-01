@@ -1,6 +1,8 @@
 /* You can add global styles to this file, and also import other style files */
 @import 'tailwindcss';
-@import '#mgnp.css';
+
+/* The dark mode follows the "dark" class set on <html> (ThemeService of @mgremy/core) */
+@custom-variant dark (&:where(.dark, .dark *));
 
 @plugin "@tailwindcss/typography";
 

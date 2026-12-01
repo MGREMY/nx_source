@@ -1,27 +1,13 @@
-import { createMgnpComponent } from './component';
+import { createMgConfig } from './component';
 
 import { TestBed } from '@angular/core/testing';
 
-type DemoCva = { variant: 'default' | 'primary'; size: 'sm' | 'md' };
-
-const [demoVariants, provideDemoConfig, injectDemoConfig] = createMgnpComponent<DemoCva>('demo', {
-  variant: 'default',
-  size: 'md',
+const [provideDemoConfig, injectDemoConfig] = createMgConfig('demo', {
+  variant: 'default' as 'default' | 'primary',
+  size: 'md' as 'sm' | 'md',
 });
 
-describe('createMgnpComponent', () => {
-  it('builds the base and variant classes', () => {
-    expect(demoVariants({ variant: 'primary', size: 'sm' })).toBe(
-      'mgnp-demo group/mgnp-demo mgnp-demo-variant-primary mgnp-demo-size-sm'
-    );
-  });
-
-  it('skips empty variants and appends extra classes', () => {
-    expect(demoVariants({ variant: undefined, class: 'extra' })).toBe(
-      'mgnp-demo group/mgnp-demo extra'
-    );
-  });
-
+describe('createMgConfig', () => {
   it('injects the default config when none is provided', () => {
     expect(TestBed.runInInjectionContext(() => injectDemoConfig())).toEqual({
       variant: 'default',
