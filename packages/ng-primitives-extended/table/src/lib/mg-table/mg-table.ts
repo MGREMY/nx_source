@@ -32,6 +32,9 @@ export const [provideMgTableConfig, injectMgTableConfig] = createMgConfig<MgTabl
   `,
   providers: [],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[class]': 'classes()',
+  },
 })
 export class MgTable {
   readonly config = injectMgTableConfig();

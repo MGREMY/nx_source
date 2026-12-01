@@ -10,6 +10,9 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
   template: '<ng-content />',
   providers: [],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[class]': 'classes()',
+  },
 })
 export class MgTableFooter {
   private readonly _table = inject(MgTable);

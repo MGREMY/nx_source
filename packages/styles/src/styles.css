@@ -9,14 +9,11 @@
 /* Same layer order as Tailwind, whatever stylesheet the browser loads first */
 @layer theme, base, components, utilities;
 
-@import 'tailwindcss/theme.css' layer(theme) prefix(mg);
+@import 'tailwindcss/theme.css' layer(theme) prefix(mg) source('./');
 @import 'tailwindcss/utilities.css' layer(components);
 
 /* .cdk-visually-hidden, used by ng-primitives through @angular/cdk */
 @import '@angular/cdk/a11y-prebuilt.css';
-
-/* Classes are only written in the recipes */
-@source './lib';
 
 /* The dark mode follows the "dark" class set on <html> (ThemeService of @mgremy/core) */
 @custom-variant dark (&:where(.dark, .dark *));
