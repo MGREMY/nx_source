@@ -1,18 +1,19 @@
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { createMgConfig } from '@mgremy/ng-primitives';
+import { table, type TableVariant } from '@mgremy/styles';
 
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input, TemplateRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, TemplateRef } from '@angular/core';
 
-export type MgnpTableCva = {
-  variant: 'default';
+export type MgTableConfig = {
+  variant: TableVariant;
 };
 
-export const [mgnpTableVariants, provideMgnpTableConfig, injectMgnpTableConfig] =
-  createMgnpComponent<MgnpTableCva>('table', { variant: 'default' });
+export const [provideMgTableConfig, injectMgTableConfig] = createMgConfig<MgTableConfig>('table', {
+  variant: 'default',
+});
 
 @Component({
-  selector: 'mgnp-table, table[mgnpTable]',
+  selector: 'mg-table, table[mgTable]',
   imports: [NgTemplateOutlet],
   template: `
     <thead>
@@ -32,17 +33,15 @@ export const [mgnpTableVariants, provideMgnpTableConfig, injectMgnpTableConfig] 
   providers: [],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MgnpTable {
-  readonly config = injectMgnpTableConfig();
+export class MgTable {
+  readonly config = injectMgTableConfig();
 
-  readonly variant = input<MgnpTableCva['variant']>(this.config.variant);
+  readonly variant = input<TableVariant>(this.config.variant);
   readonly tableHeader = input<TemplateRef<unknown>>();
   readonly tableBody = input<TemplateRef<unknown>>();
   readonly tableFooter = input<TemplateRef<unknown>>();
 
   readonly data = input<unknown[]>();
 
-  constructor() {
-    classes(() => mgnpTableVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => table({ variant: this.variant() }));
 }

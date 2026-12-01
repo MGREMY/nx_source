@@ -1,13 +1,13 @@
-import { MgnpTable, MgnpTableBody, MgnpTableFooter, MgnpTableHeader } from '@mgremy/ng-primitives-extended/table';
+import { MgTable, MgTableBody, MgTableFooter, MgTableHeader } from '@mgremy/ng-primitives-extended/table';
 
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [MgnpTable, MgnpTableHeader, MgnpTableBody, MgnpTableFooter],
+  imports: [MgTable, MgTableHeader, MgTableBody, MgTableFooter],
   template: `
-    <mgnp-table [tableHeader]="header" [tableBody]="body" [tableFooter]="footer" [data]="data">
+    <mg-table [tableHeader]="header" [tableBody]="body" [tableFooter]="footer" [data]="data">
       <ng-template #header>
-        <tr mgnpTableHeader>
+        <tr mgTableHeader>
           <th scope="col"><span>Name</span></th>
           <th scope="col"><span>Quantity</span></th>
           <th scope="col"><span>Price</span></th>
@@ -15,7 +15,7 @@ import { Component } from '@angular/core';
       </ng-template>
 
       <ng-template #body let-record>
-        <tr mgnpTableBody>
+        <tr mgTableBody>
           <td>{{ record.name }}</td>
           <td>{{ record.qty }}</td>
           <td>{{ record.price }}</td>
@@ -23,11 +23,11 @@ import { Component } from '@angular/core';
       </ng-template>
 
       <ng-template #footer>
-        <tr mgnpTableFooter>
+        <tr mgTableFooter>
           <td>This is a footer value</td>
         </tr>
       </ng-template>
-    </mgnp-table>
+    </mg-table>
   `,
 })
 export default class Table {
