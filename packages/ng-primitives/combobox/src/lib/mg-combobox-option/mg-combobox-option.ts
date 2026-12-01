@@ -1,44 +1,34 @@
-import { MgnpCombobox, MgnpComboboxCva } from '../mgnp-combobox/mgnp-combobox';
+import { MgCombobox } from '../mg-combobox/mg-combobox';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { comboboxOption } from '@mgremy/styles';
 import { NgpComboboxOption } from 'ng-primitives/combobox';
 
-import { Directive, inject } from '@angular/core';
-
-export type MgnpComboboxOptionCva = MgnpComboboxCva;
-
-export const [
-  mgnpComboboxOptionVariants,
-  provideMgnpComboboxOptionConfig,
-  injectMgnpComboboxOptionConfig,
-] = createMgnpComponent<MgnpComboboxOptionCva>('combobox-option', {
-  variant: 'default',
-});
+import { computed, Directive, inject } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpComboboxOption]',
+  selector: '[mgComboboxOption]',
+  host: {
+    'data-mg-slot': 'combobox-option',
+    '[class]': 'classes()',
+  },
   hostDirectives: [
     {
       directive: NgpComboboxOption,
       inputs: [
-        'ngpComboboxOptionValue:mgnpComboboxOptionValue',
-        'ngpComboboxOptionDisabled:mgnpComboboxOptionDisabled',
-        'ngpComboboxOptionIndex:mgnpComboboxOptionIndex',
+        'ngpComboboxOptionValue:mgComboboxOptionValue',
+        'ngpComboboxOptionDisabled:mgComboboxOptionDisabled',
+        'ngpComboboxOptionIndex:mgComboboxOptionIndex',
       ],
-      outputs: ['ngpComboboxOptionActivated:mgnpComboboxOptionActivated'],
+      outputs: ['ngpComboboxOptionActivated:mgComboboxOptionActivated'],
     },
   ],
-  exportAs: 'mgnpComboboxOption',
+  exportAs: 'mgComboboxOption',
 })
-export class MgnpComboboxOption {
-  private readonly _combobox = inject(MgnpCombobox);
+export class MgComboboxOption {
+  private readonly _combobox = inject(MgCombobox);
 
-  readonly config = injectMgnpComboboxOptionConfig();
-
+  /** Variant of the combobox: the part follows it */
   readonly variant = this._combobox.variant;
 
-  constructor() {
-    classes(() => mgnpComboboxOptionVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => comboboxOption({ variant: this.variant() }));
 }

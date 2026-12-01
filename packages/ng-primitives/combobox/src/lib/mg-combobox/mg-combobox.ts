@@ -1,62 +1,66 @@
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { createMgConfig } from '@mgremy/ng-primitives';
+import { combobox, type ComboboxVariant } from '@mgremy/styles';
 import { injectComboboxState, NgpCombobox, provideComboboxState } from 'ng-primitives/combobox';
 import { ChangeFn, provideValueAccessor, TouchedFn } from 'ng-primitives/utils';
 
-import { Directive, input } from '@angular/core';
+import { computed, Directive, input } from '@angular/core';
 import { ControlValueAccessor } from '@angular/forms';
 
-export type MgnpComboboxCva = {
-  variant: 'default' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
+export type MgComboboxConfig = {
+  variant: ComboboxVariant;
 };
 
-export const [mgnpComboboxVariants, provideMgnpComboboxConfig, injectMgnpComboboxConfig] =
-  createMgnpComponent<MgnpComboboxCva>('combobox', {
+export const [provideMgComboboxConfig, injectMgComboboxConfig] = createMgConfig<MgComboboxConfig>(
+  'combobox',
+  {
     variant: 'default',
-  });
+  }
+);
 
 @Directive({
-  selector: '[mgnpCombobox]',
-  providers: [provideComboboxState(), provideValueAccessor(MgnpCombobox)],
+  selector: '[mgCombobox]',
+  providers: [provideComboboxState(), provideValueAccessor(MgCombobox)],
   host: {
+    'data-mg-slot': 'combobox',
+    '[class]': 'classes()',
     '(focusout)': 'onTouchedFn?.()',
   },
   hostDirectives: [
     {
       directive: NgpCombobox,
       inputs: [
-        'ngpComboboxValue:mgnpComboboxValue',
-        'ngpComboboxMultiple:mgnpComboboxMultiple',
-        'ngpComboboxDisabled:mgnpComboboxDisabled',
-        'ngpComboboxAllowDeselect:mgnpComboboxAllowDeselect',
-        'ngpComboboxCompareWith:mgnpComboboxCompareWith',
-        'ngpComboboxDropdownPlacement:mgnpComboboxDropdownPlacement',
-        'ngpComboboxDropdownContainer:mgnpComboboxDropdownContainer',
-        'ngpComboboxDropdownFlip:mgnpComboboxDropdownFlip',
-        'ngpComboboxDropdownOffset:mgnpComboboxDropdownOffset',
-        'ngpComboboxScrollToOption:mgnpComboboxScrollToOption',
-        'ngpComboboxOptions:mgnpComboboxOptions',
+        'ngpComboboxValue:mgComboboxValue',
+        'ngpComboboxMultiple:mgComboboxMultiple',
+        'ngpComboboxDisabled:mgComboboxDisabled',
+        'ngpComboboxAllowDeselect:mgComboboxAllowDeselect',
+        'ngpComboboxCompareWith:mgComboboxCompareWith',
+        'ngpComboboxDropdownPlacement:mgComboboxDropdownPlacement',
+        'ngpComboboxDropdownContainer:mgComboboxDropdownContainer',
+        'ngpComboboxDropdownFlip:mgComboboxDropdownFlip',
+        'ngpComboboxDropdownOffset:mgComboboxDropdownOffset',
+        'ngpComboboxScrollToOption:mgComboboxScrollToOption',
+        'ngpComboboxOptions:mgComboboxOptions',
       ],
       outputs: [
-        'ngpComboboxValueChange:mgnpComboboxValueChange',
-        'ngpComboboxOpenChange:mgnpComboboxOpenChange',
+        'ngpComboboxValueChange:mgComboboxValueChange',
+        'ngpComboboxOpenChange:mgComboboxOpenChange',
       ],
     },
   ],
-  exportAs: 'mgnpCombobox',
+  exportAs: 'mgCombobox',
 })
-export class MgnpCombobox<T> implements ControlValueAccessor {
-  readonly config = injectMgnpComboboxConfig();
+export class MgCombobox<T> implements ControlValueAccessor {
+  readonly config = injectMgComboboxConfig();
   readonly state = injectComboboxState();
 
-  readonly variant = input<MgnpComboboxCva['variant']>(this.config.variant);
+  readonly variant = input<ComboboxVariant>(this.config.variant);
+
+  protected readonly classes = computed(() => combobox({ variant: this.variant() }));
 
   protected onChangeFn?: ChangeFn<T>;
   protected onTouchedFn?: TouchedFn;
 
   constructor() {
-    classes(() => mgnpComboboxVariants({ variant: this.variant() }));
-
     this.state()
       .valueChange // TODO : pipe(takeUntilDestroyed())
       .subscribe((value) => this.onChangeFn?.(value));

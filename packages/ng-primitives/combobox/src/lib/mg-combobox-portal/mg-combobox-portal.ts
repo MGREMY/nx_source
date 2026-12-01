@@ -3,14 +3,8 @@ import { NgpComboboxPortal } from 'ng-primitives/combobox';
 import { Directive } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpComboboxPortal]',
-  hostDirectives: [
-    {
-      directive: NgpComboboxPortal,
-      inputs: [],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpComboboxPortal',
+  selector: '[mgComboboxPortal]',
+  hostDirectives: [NgpComboboxPortal],
+  exportAs: 'mgComboboxPortal',
 })
-export class MgnpComboboxPortal {}
+export class MgComboboxPortal {}

@@ -1,11 +1,11 @@
 import { MgButton } from '@mgremy/ng-primitives/button';
 import { MgCheckbox } from '@mgremy/ng-primitives/checkbox';
 import {
-  MgnpCombobox,
-  MgnpComboboxButton,
-  MgnpComboboxDropdown,
-  MgnpComboboxOption,
-  MgnpComboboxPortal,
+  MgCombobox,
+  MgComboboxButton,
+  MgComboboxDropdown,
+  MgComboboxOption,
+  MgComboboxPortal,
 } from '@mgremy/ng-primitives/combobox';
 import {
   MgDescription,
@@ -48,11 +48,11 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
     MgError,
     MgInput,
     MgCheckbox,
-    MgnpCombobox,
-    MgnpComboboxDropdown,
-    MgnpComboboxButton,
-    MgnpComboboxOption,
-    MgnpComboboxPortal,
+    MgCombobox,
+    MgComboboxDropdown,
+    MgComboboxButton,
+    MgComboboxOption,
+    MgComboboxPortal,
     MgSwitch,
     MgSwitchThumb,
     MgButton,
@@ -127,14 +127,14 @@ import { email, form, FormField, FormRoot, min, pattern, required } from '@angul
         <p mgDescription>Choose the corresponding item depending on the account type.</p>
         <div mgInputGroup>
           <div mgInputGroupAddon><p mgLabel>Account type</p></div>
-          <div mgnpCombobox [formField]="form.accountType">
-            <button mgnpComboboxButton>
+          <div mgCombobox [formField]="form.accountType">
+            <button mgComboboxButton>
               {{ form.accountType().value() || 'Select an option' }}
               <ng-icon name="heroChevronDown" />
             </button>
-            <div *mgnpComboboxPortal mgnpComboboxDropdown>
-              <option mgnpComboboxOption mgnpComboboxOptionValue="user">user</option>
-              <option mgnpComboboxOption mgnpComboboxOptionValue="ai agent">ai agent</option>
+            <div *mgComboboxPortal mgComboboxDropdown>
+              <option mgComboboxOption mgComboboxOptionValue="user">user</option>
+              <option mgComboboxOption mgComboboxOptionValue="ai agent">ai agent</option>
             </div>
           </div>
         </div>

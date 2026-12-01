@@ -1,10 +1,10 @@
 import {
-  MgnpCombobox,
-  MgnpComboboxButton,
-  MgnpComboboxDropdown,
-  MgnpComboboxInput,
-  MgnpComboboxOption,
-  MgnpComboboxPortal,
+  MgCombobox,
+  MgComboboxButton,
+  MgComboboxDropdown,
+  MgComboboxInput,
+  MgComboboxOption,
+  MgComboboxPortal,
 } from '@mgremy/ng-primitives/combobox';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -14,23 +14,23 @@ import { Component, signal } from '@angular/core';
 
 @Component({
   imports: [
-    MgnpCombobox,
-    MgnpComboboxDropdown,
-    MgnpComboboxButton,
-    MgnpComboboxInput,
-    MgnpComboboxOption,
-    MgnpComboboxPortal,
+    MgCombobox,
+    MgComboboxDropdown,
+    MgComboboxButton,
+    MgComboboxInput,
+    MgComboboxOption,
+    MgComboboxPortal,
     NgIcon,
   ],
   template: `
-    <div mgnpCombobox [(mgnpComboboxValue)]="selectedOption">
-      <input mgnpComboboxInput [value]="selectedOption()" />
-      <button mgnpComboboxButton>
+    <div mgCombobox [(mgComboboxValue)]="selectedOption">
+      <input mgComboboxInput [value]="selectedOption()" />
+      <button mgComboboxButton>
         <ng-icon name="heroChevronDown" />
       </button>
-      <div *mgnpComboboxPortal mgnpComboboxDropdown>
+      <div *mgComboboxPortal mgComboboxDropdown>
         @for (option of _options; track option) {
-          <div mgnpComboboxOption [mgnpComboboxOptionValue]="option">
+          <div mgComboboxOption [mgComboboxOptionValue]="option">
             {{ option }}
           </div>
         }

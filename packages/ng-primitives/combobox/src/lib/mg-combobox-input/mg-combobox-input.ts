@@ -1,40 +1,24 @@
-import { MgnpCombobox, MgnpComboboxCva } from '../mgnp-combobox/mgnp-combobox';
+import { MgCombobox } from '../mg-combobox/mg-combobox';
 
-import { createMgnpComponent } from '@mgremy/ng-primitives';
-import { classes } from '@mgremy/ng-primitives/utils';
+import { comboboxInput } from '@mgremy/styles';
 import { NgpComboboxInput } from 'ng-primitives/combobox';
 
-import { Directive, inject } from '@angular/core';
-
-export type MgnpComboboxInputCva = MgnpComboboxCva;
-
-export const [
-  mgnpComboboxInputVariants,
-  provideMgnpComboboxInputConfig,
-  injectMgnpComboboxInputConfig,
-] = createMgnpComponent<MgnpComboboxInputCva>('combobox-input', {
-  variant: 'default',
-});
+import { computed, Directive, inject } from '@angular/core';
 
 @Directive({
-  selector: '[mgnpComboboxInput]',
-  hostDirectives: [
-    {
-      directive: NgpComboboxInput,
-      inputs: [],
-      outputs: [],
-    },
-  ],
-  exportAs: 'mgnpComboboxInput',
+  selector: '[mgComboboxInput]',
+  host: {
+    'data-mg-slot': 'combobox-input',
+    '[class]': 'classes()',
+  },
+  hostDirectives: [NgpComboboxInput],
+  exportAs: 'mgComboboxInput',
 })
-export class MgnpComboboxInput {
-  private readonly _combobox = inject(MgnpCombobox);
+export class MgComboboxInput {
+  private readonly _combobox = inject(MgCombobox);
 
-  readonly config = injectMgnpComboboxInputConfig();
-
+  /** Variant of the combobox: the part follows it */
   readonly variant = this._combobox.variant;
 
-  constructor() {
-    classes(() => mgnpComboboxInputVariants({ variant: this.variant() }));
-  }
+  protected readonly classes = computed(() => comboboxInput({ variant: this.variant() }));
 }

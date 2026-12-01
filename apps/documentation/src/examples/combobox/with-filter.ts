@@ -1,12 +1,12 @@
 import {
   comboboxFilter,
   comboboxValue,
-  MgnpCombobox,
-  MgnpComboboxButton,
-  MgnpComboboxDropdown,
-  MgnpComboboxInput,
-  MgnpComboboxOption,
-  MgnpComboboxPortal,
+  MgCombobox,
+  MgComboboxButton,
+  MgComboboxDropdown,
+  MgComboboxInput,
+  MgComboboxOption,
+  MgComboboxPortal,
 } from '@mgremy/ng-primitives/combobox';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -16,27 +16,27 @@ import { Component } from '@angular/core';
 
 @Component({
   imports: [
-    MgnpCombobox,
-    MgnpComboboxDropdown,
-    MgnpComboboxButton,
-    MgnpComboboxInput,
-    MgnpComboboxOption,
-    MgnpComboboxPortal,
+    MgCombobox,
+    MgComboboxDropdown,
+    MgComboboxButton,
+    MgComboboxInput,
+    MgComboboxOption,
+    MgComboboxPortal,
     NgIcon,
   ],
   template: `
     <div
-      mgnpCombobox
-      [(mgnpComboboxValue)]="comboboxValue.value"
-      (mgnpComboboxValueChange)="comboboxFilter.onValueChange($event)"
-      (mgnpComboboxOpenChange)="comboboxFilter.onOpenChange($event)">
-      <input mgnpComboboxInput [value]="comboboxValue.input()" (input)="comboboxFilter.onFilterChange($event)" />
-      <button mgnpComboboxButton>
+      mgCombobox
+      [(mgComboboxValue)]="comboboxValue.value"
+      (mgComboboxValueChange)="comboboxFilter.onValueChange($event)"
+      (mgComboboxOpenChange)="comboboxFilter.onOpenChange($event)">
+      <input mgComboboxInput [value]="comboboxValue.input()" (input)="comboboxFilter.onFilterChange($event)" />
+      <button mgComboboxButton>
         <ng-icon name="heroChevronDown" />
       </button>
-      <div *mgnpComboboxPortal mgnpComboboxDropdown>
+      <div *mgComboboxPortal mgComboboxDropdown>
         @for (option of comboboxFilter.filteredOptions(); track option) {
-          <div mgnpComboboxOption [mgnpComboboxOptionValue]="option">
+          <div mgComboboxOption [mgComboboxOptionValue]="option">
             {{ option }}
           </div>
         }
