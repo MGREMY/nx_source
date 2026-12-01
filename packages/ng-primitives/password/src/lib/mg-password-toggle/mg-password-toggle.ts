@@ -7,8 +7,6 @@ import {
 
 import { computed, Directive } from '@angular/core';
 
-export type MgPasswordToggleCva = Record<never, never>;
-
 @Directive({
   selector: '[mgPasswordToggle]',
   providers: [providePasswordToggleState()],
