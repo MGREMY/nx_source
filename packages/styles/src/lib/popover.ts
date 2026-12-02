@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 /** Recipe of `mgPopover` */
 export const popover = cva(
   [
-    'mg:group/popover mg:absolute mg:w-72 mg:max-w-[calc(100vw-2rem)] mg:rounded-lg mg:p-2.5 mg:text-sm mg:shadow-md mg:ring-1',
+    'mg:group/popover mg:absolute mg:rounded-lg mg:p-2.5 mg:text-sm mg:shadow-md mg:ring-1',
     'mg:bg-white mg:text-neutral-900 mg:dark:bg-neutral-900 mg:dark:text-neutral-100',
     'mg:origin-(--ngp-popover-transform-origin) mg:data-enter:animate-show',
     'mg:data-enter:[--mg-show-scale:0.95] mg:data-enter:[--mg-show-y:--spacing(-2)]',

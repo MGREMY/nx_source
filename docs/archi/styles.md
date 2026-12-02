@@ -48,6 +48,12 @@
   `data-focus-visible`, `data-open`, `data-selected`, `data-disabled`, `data-orientation`... A part
   ng-primitives gives no interaction to (the accordion trigger) uses the native `hover:`.
 - Combinations of variants (a drawer on the start side) use `compoundVariants`.
+- A field that frames a value (input, combobox, number field, checkbox, input group...) has an
+  opaque background (`mg:bg-white mg:dark:bg-neutral-900`), so that it stays visible on any
+  background. Its inner parts (the input of a group or of a number field) stay transparent.
+- A content component (date picker) has no border and no size of its own, and a container (popover)
+  has no fixed, minimum or maximum size: they fit wherever they are put. The application adds a
+  border when it wants one.
 - Prettier sorts the classes of every string given to `cva` against the library theme (override in
   `prettier.config.mjs`). In VS Code, the Tailwind CSS IntelliSense extension completes them
   (`.vscode/settings.json`: `cva` as a class function, `packages/styles/src/styles.css` as the

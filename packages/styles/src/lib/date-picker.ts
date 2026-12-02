@@ -2,30 +2,23 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 /** Recipe of `mgDatePicker` */
 export const datePicker = cva(
-  'mg:group/date-picker mg:inline-block mg:w-fit mg:rounded-lg mg:p-3 mg:text-sm mg:ring-1',
+  'mg:group/date-picker mg:inline-block mg:w-fit mg:rounded-lg mg:p-3 mg:text-sm',
   {
     variants: {
       variant: {
-        default:
-          'mg:bg-white mg:text-neutral-900 mg:ring-black/10 mg:dark:bg-neutral-900 mg:dark:text-neutral-100 mg:dark:ring-white/10',
+        default: 'mg:bg-white mg:text-neutral-900 mg:dark:bg-neutral-900 mg:dark:text-neutral-100',
         primary: [
-          'mg:bg-white mg:text-neutral-900 mg:ring-black/10 mg:dark:bg-neutral-900 mg:dark:text-neutral-100 mg:dark:ring-white/10',
+          'mg:bg-white mg:text-neutral-900 mg:dark:bg-neutral-900 mg:dark:text-neutral-100',
         ],
-        accent: [
-          'mg:bg-white mg:text-neutral-900 mg:ring-black/10 mg:dark:bg-neutral-900 mg:dark:text-neutral-100 mg:dark:ring-white/10',
-        ],
-        info: [
-          'mg:bg-white mg:text-neutral-900 mg:ring-black/10 mg:dark:bg-neutral-900 mg:dark:text-neutral-100 mg:dark:ring-white/10',
-        ],
+        accent: ['mg:bg-white mg:text-neutral-900 mg:dark:bg-neutral-900 mg:dark:text-neutral-100'],
+        info: ['mg:bg-white mg:text-neutral-900 mg:dark:bg-neutral-900 mg:dark:text-neutral-100'],
         success: [
-          'mg:bg-white mg:text-neutral-900 mg:ring-black/10 mg:dark:bg-neutral-900 mg:dark:text-neutral-100 mg:dark:ring-white/10',
+          'mg:bg-white mg:text-neutral-900 mg:dark:bg-neutral-900 mg:dark:text-neutral-100',
         ],
         warning: [
-          'mg:bg-white mg:text-neutral-900 mg:ring-black/10 mg:dark:bg-neutral-900 mg:dark:text-neutral-100 mg:dark:ring-white/10',
+          'mg:bg-white mg:text-neutral-900 mg:dark:bg-neutral-900 mg:dark:text-neutral-100',
         ],
-        danger: [
-          'mg:bg-white mg:text-neutral-900 mg:ring-black/10 mg:dark:bg-neutral-900 mg:dark:text-neutral-100 mg:dark:ring-white/10',
-        ],
+        danger: ['mg:bg-white mg:text-neutral-900 mg:dark:bg-neutral-900 mg:dark:text-neutral-100'],
       },
     },
   }
@@ -33,12 +26,11 @@ export const datePicker = cva(
 
 /** Recipe of `mgDateRangePicker` */
 export const dateRangePicker = cva(
-  'mg:group/date-range-picker mg:inline-block mg:w-fit mg:rounded-lg mg:p-3 mg:text-sm mg:ring-1',
+  'mg:group/date-range-picker mg:inline-block mg:w-fit mg:rounded-lg mg:p-3 mg:text-sm',
   {
     variants: {
       variant: {
-        default:
-          'mg:bg-white mg:text-neutral-900 mg:ring-black/10 mg:dark:bg-neutral-900 mg:dark:text-neutral-100 mg:dark:ring-white/10',
+        default: 'mg:bg-white mg:text-neutral-900 mg:dark:bg-neutral-900 mg:dark:text-neutral-100',
       },
     },
   }
