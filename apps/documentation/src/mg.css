@@ -1,0 +1,5 @@
+/*
+ * CSS of @mgremy/styles, from its sources. Kept in its own stylesheet: it is compiled by its own Tailwind (prefixed "mg"),
+ * separately from the documentation styles. Applications import the built package instead: @import '@mgremy/styles';
+ */
+@import '../../../packages/styles/src/styles.css';

@@ -1,3 +1,3 @@
-export * from './lib/mgnp-password/mgnp-password';
-export * from './lib/mgnp-password-input/mgnp-password-input';
-export * from './lib/mgnp-password-toggle/mgnp-password-toggle';
+export * from './lib/mg-password/mg-password';
+export * from './lib/mg-password-input/mg-password-input';
+export * from './lib/mg-password-toggle/mg-password-toggle';

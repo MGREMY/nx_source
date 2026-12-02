@@ -56,6 +56,7 @@ export async function appGenerator(tree: Tree, options: AppGeneratorSchema) {
         /* mgremy */
         'ng-primitives': '^0.131.2',
         '@mgremy/core': mgremyVersion,
+        '@mgremy/styles': mgremyVersion,
         '@mgremy/ng-primitives': mgremyVersion,
         '@mgremy/ng-primitives-extended': mgremyVersion,
 
@@ -66,8 +67,6 @@ export async function appGenerator(tree: Tree, options: AppGeneratorSchema) {
         '@ng-icons/core': '^33.1.0',
         '@ng-icons/heroicons': '^33.1.0',
         'class-variance-authority': '^0.7.1',
-        clsx: '^2.1.1',
-        'tailwind-merge': '^3.7.0',
       },
       {}
     )

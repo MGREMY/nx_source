@@ -1,6 +1,5 @@
 ---
 name: Validators
-icon: heroCheckBadge
 sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/core/validators'
 ---
 

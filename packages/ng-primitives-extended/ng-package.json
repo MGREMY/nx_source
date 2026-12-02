@@ -3,6 +3,5 @@
   "dest": "../../dist/packages/ng-primitives-extended",
   "lib": {
     "entryFile": "src/index.ts"
-  },
-  "assets": ["./_theme"]
+  }
 }

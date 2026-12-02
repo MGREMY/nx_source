@@ -22,7 +22,7 @@ export default [
         'error',
         {
           type: 'attribute',
-          prefix: 'mgnp',
+          prefix: 'mg',
           style: 'camelCase',
         },
       ],
@@ -30,7 +30,7 @@ export default [
         'error',
         {
           type: 'element',
-          prefix: 'mgnp',
+          prefix: 'mg',
           style: 'kebab-case',
         },
       ],

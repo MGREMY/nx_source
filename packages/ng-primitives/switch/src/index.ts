@@ -1,2 +1,2 @@
-export * from './lib/mgnp-switch/mgnp-switch';
-export * from './lib/mgnp-switch-thumb/mgnp-switch-thumb';
+export * from './lib/mg-switch/mg-switch';
+export * from './lib/mg-switch-thumb/mg-switch-thumb';

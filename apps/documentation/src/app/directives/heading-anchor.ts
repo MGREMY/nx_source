@@ -22,14 +22,14 @@ import { filter } from 'rxjs/operators';
   exportAs: 'appHeadingAnchor',
 })
 export class HeadingAnchor implements AfterViewInit {
-  private readonly elementRef = inject(ElementRef);
-  private readonly platformId = inject(PLATFORM_ID);
-  private readonly injector = inject(Injector);
-  private readonly renderer = inject(Renderer2);
-  private readonly router = inject(Router);
+  private readonly _elementRef = inject(ElementRef);
+  private readonly _platformId = inject(PLATFORM_ID);
+  private readonly _injector = inject(Injector);
+  private readonly _renderer = inject(Renderer2);
+  private readonly _router = inject(Router);
 
   constructor() {
-    this.router.events
+    this._router.events
       .pipe(
         takeUntilDestroyed(),
         filter((event) => event instanceof NavigationEnd)
@@ -39,29 +39,32 @@ export class HeadingAnchor implements AfterViewInit {
           () => {
             this.updateAnchors();
           },
-          { injector: this.injector }
+          { injector: this._injector }
         );
       });
   }
 
   ngAfterViewInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      this.addAnchorsToHeadings();
+    if (isPlatformBrowser(this._platformId)) {
+      this._addAnchorsToHeadings();
     }
   }
 
   updateAnchors(): void {
-    this.addAnchorsToHeadings();
+    this._addAnchorsToHeadings();
   }
 
-  private addAnchorsToHeadings(): void {
-    const element = this.elementRef.nativeElement as HTMLElement;
+  private _addAnchorsToHeadings(): void {
+    const element = this._elementRef.nativeElement as HTMLElement;
     const headings = element.querySelectorAll('h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]');
-    const currentPath = this.router.url.split('#')[0]; // Get current path without hash
+    const currentPath = this._router.url.split('#')[0]; // Get current path without hash
 
     headings.forEach((heading) => {
-      // Skip if anchor already exists
-      if (heading.querySelector('.heading-anchor')) {
+      // Skip the headings of the rendered components (date picker label...) and the ones already anchored
+      if (
+        heading.closest('app-playground, app-example') ||
+        heading.querySelector('.heading-anchor')
+      ) {
         return;
       }
 
@@ -71,10 +74,10 @@ export class HeadingAnchor implements AfterViewInit {
       }
 
       // Create anchor link
-      const anchor = this.renderer.createElement('a');
-      this.renderer.setAttribute(anchor, 'href', `${currentPath}#${id}`);
-      this.renderer.setAttribute(anchor, 'aria-label', `Link to ${heading.textContent}`);
-      this.renderer.addClass(anchor, 'heading-anchor');
+      const anchor = this._renderer.createElement('a');
+      this._renderer.setAttribute(anchor, 'href', `${currentPath}#${id}`);
+      this._renderer.setAttribute(anchor, 'aria-label', `Link to ${heading.textContent}`);
+      this._renderer.addClass(anchor, 'heading-anchor');
 
       // Add link icon (SVG)
       anchor.innerHTML = `
@@ -85,7 +88,7 @@ export class HeadingAnchor implements AfterViewInit {
       `;
 
       // Append anchor to end of heading
-      this.renderer.appendChild(heading, anchor);
+      this._renderer.appendChild(heading, anchor);
     });
   }
 }

@@ -1,3 +1,3 @@
-export * from './lib/mgnp-navbar/mgnp-navbar';
-export * from './lib/mgnp-navbar-content/mgnp-navbar-content';
-export * from './lib/mgnp-navbar-item/mgnp-navbar-item';
+export * from './lib/mg-navbar/mg-navbar';
+export * from './lib/mg-navbar-content/mg-navbar-content';
+export * from './lib/mg-navbar-item/mg-navbar-item';

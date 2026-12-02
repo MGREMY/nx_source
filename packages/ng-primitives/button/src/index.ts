@@ -1,1 +1,1 @@
-export * from './lib/mgnp-button/mgnp-button';
+export * from './lib/mg-button/mg-button';

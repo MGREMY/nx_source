@@ -1,5 +1,5 @@
-import { MgnpLoader } from '@mgremy/ng-primitives-extended/loader';
-import { MgnpButton } from '@mgremy/ng-primitives/button';
+import { MgLoader } from '@mgremy/ng-primitives-extended/loader';
+import { MgButton } from '@mgremy/ng-primitives/button';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroArrowPath } from '@ng-icons/heroicons/outline';
@@ -23,28 +23,27 @@ import { codeToHtml } from 'shiki';
 
 @Component({
   selector: 'app-example',
-  imports: [NgComponentOutlet, NgClass, NgIcon, MgnpButton],
+  imports: [NgComponentOutlet, NgClass, NgIcon, MgButton],
   template: `
     <div class="flex flex-col">
       <div class="flex items-center justify-between gap-x-2">
         <div class="flex items-center gap-x-2">
           <!-- Preview/Source Toggle -->
-          <div
-            class="rounded-lg border border-border bg-muted/10 p-0.5 leading-6 transition-colors">
+          <div class="rounded-lg border border-line bg-ink/5 p-0.5 leading-6 transition-colors">
             <button
-              class="w-16 rounded-md border-border px-2 py-1.5 text-xs font-medium outline-hidden transition-colors hover:cursor-pointer"
+              class="w-16 rounded-md border-line px-2 py-1.5 text-xs font-medium outline-hidden transition-colors hover:cursor-pointer"
               [ngClass]="{
-                'border bg-default text-default-foreground shadow-xs': mode() === 'preview',
-                'text-default-foreground/75 hover:text-default-foreground': mode() !== 'preview',
+                'border border-line bg-page text-ink shadow-xs': mode() === 'preview',
+                'text-ink/75 hover:text-ink': mode() !== 'preview',
               }"
               (click)="mode.set('preview')">
               Preview
             </button>
             <button
-              class="w-16 rounded-md border-border px-2 py-1.5 text-xs font-medium outline-hidden transition-colors hover:cursor-pointer"
+              class="w-16 rounded-md border-line px-2 py-1.5 text-xs font-medium outline-hidden transition-colors hover:cursor-pointer"
               [ngClass]="{
-                'border bg-default text-default-foreground shadow-xs': mode() === 'source',
-                'text-default-foreground/75 hover:text-default-foreground': mode() !== 'source',
+                'border border-line bg-page text-ink shadow-xs': mode() === 'source',
+                'text-ink/75 hover:text-ink': mode() !== 'source',
               }"
               (click)="mode.set('source')">
               Source
@@ -54,7 +53,7 @@ import { codeToHtml } from 'shiki';
 
         <div class="flex gap-x-2">
           <button
-            mgnpButton
+            mgButton
             size="lg"
             (click)="reload()"
             class="flex items-center">
@@ -67,7 +66,7 @@ import { codeToHtml } from 'shiki';
       <div class="mt-2 w-full flex-1">
         @if (mode() === 'preview') {
           <div
-            class="not-prose flex h-full min-h-70 w-full items-center justify-center rounded-xl border border-border bg-muted/5 p-8 transition-colors *:contents">
+            class="not-prose flex h-full min-h-70 w-full items-center justify-center rounded-xl border border-line bg-surface p-8 text-ink transition-colors *:contents">
             <ng-container [ngComponentOutlet]="preview()" />
           </div>
         }
@@ -107,11 +106,11 @@ export class AppExample {
 
 @Component({
   selector: 'app-examples',
-  imports: [AppExample, MgnpLoader, TitleCasePipe],
+  imports: [AppExample, MgLoader, TitleCasePipe],
   template: `
     @if (isLoading()) {
       <div class="flex items-center justify-center">
-        <mgnp-loader />
+        <mg-loader />
       </div>
     } @else {
       @if (items().length > 0) {
@@ -131,15 +130,15 @@ export class AppExample {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppExamples {
-  private readonly elementRef = inject(ElementRef<HTMLElement>);
-  private readonly injector = inject(Injector);
-  private readonly sanitizer = inject(DomSanitizer);
+  private readonly _elementRef = inject(ElementRef<HTMLElement>);
+  private readonly _injector = inject(Injector);
+  private readonly _sanitizer = inject(DomSanitizer);
 
-  private readonly previews = import.meta.glob('../../examples/**/*.ts', {
+  private readonly _previews = import.meta.glob('../../examples/**/*.ts', {
     import: 'default',
     eager: false,
   });
-  private readonly sources = import.meta.glob('../../examples/**/*.ts', {
+  private readonly _sources = import.meta.glob('../../examples/**/*.ts', {
     import: 'default',
     query: '?raw',
     eager: false,
@@ -161,16 +160,18 @@ export class AppExamples {
       const name = this.name();
       if (!name) return;
 
-      await this.load(name);
+      await this._load(name);
     });
   }
 
-  private async load(name: string): Promise<void> {
+  private async _load(name: string): Promise<void> {
     this.isLoading.set(true);
 
     const expectedFilePath = `../../examples/${name}/`;
-    const previews = Object.entries(this.previews).filter((x) => x[0].startsWith(expectedFilePath));
-    const sources = Object.entries(this.sources).filter((x) => x[0].startsWith(expectedFilePath));
+    const previews = Object.entries(this._previews).filter((x) =>
+      x[0].startsWith(expectedFilePath)
+    );
+    const sources = Object.entries(this._sources).filter((x) => x[0].startsWith(expectedFilePath));
 
     if (previews.length === 0 || previews.length != sources.length) {
       this.isLoading.set(false);
@@ -195,7 +196,7 @@ export class AppExamples {
           light: 'material-theme-lighter',
           dark: 'material-theme-darker',
         },
-      }).then(this.sanitizer.bypassSecurityTrustHtml);
+      }).then(this._sanitizer.bypassSecurityTrustHtml);
 
       const name = item.name.replace(expectedFilePath, '').replace('.ts', '').replace('-', ' ');
 
@@ -207,11 +208,11 @@ export class AppExamples {
 
     afterNextRender(
       () => {
-        this.elementRef.nativeElement.dispatchEvent(
+        this._elementRef.nativeElement.dispatchEvent(
           new CustomEvent('examplesLoaded', { bubbles: true })
         );
       },
-      { injector: this.injector }
+      { injector: this._injector }
     );
   }
 }

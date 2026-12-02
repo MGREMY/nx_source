@@ -1,8 +1,8 @@
 import { environment } from '../environments/environment';
-import { AppCssContent } from './components/app-css-content';
 import { AppExamples } from './components/app-examples';
 import { AppMetadata } from './components/app-metadata';
-import { AppPreview } from './components/app-preview';
+import { AppPalette } from './components/app-palette';
+import { AppPlayground } from './components/app-playground';
 
 import {
   provideConfig,
@@ -67,17 +67,17 @@ export function initializeCustomElements(
         );
       }
 
-      if (!customElements.get('app-preview')) {
+      if (!customElements.get('app-palette')) {
         customElements.define(
-          'app-preview',
-          createCustomElement(AppPreview, { injector: injector })
+          'app-palette',
+          createCustomElement(AppPalette, { injector: injector })
         );
       }
 
-      if (!customElements.get('app-css-content')) {
+      if (!customElements.get('app-playground')) {
         customElements.define(
-          'app-css-content',
-          createCustomElement(AppCssContent, { injector: injector })
+          'app-playground',
+          createCustomElement(AppPlayground, { injector: injector })
         );
       }
 

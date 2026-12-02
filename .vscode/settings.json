@@ -1,0 +1,7 @@
+{
+  "tailwindCSS.classFunctions": ["cva"],
+  "tailwindCSS.experimental.configFile": {
+    "packages/styles/src/styles.css": "packages/styles/**",
+    "apps/documentation/src/styles.css": "apps/documentation/**"
+  }
+}

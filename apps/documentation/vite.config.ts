@@ -55,6 +55,12 @@ export default defineConfig(({ mode }) => {
         prerender: {
           routes: [
             '/',
+            '/browse',
+            {
+              contentDir: 'src/content/browse',
+              transform: (file: PrerenderContentFile) => `/browse/${file.name}`,
+              staticData: true,
+            },
             {
               contentDir: 'src/content/documentation',
               recursive: true,

@@ -1,1 +1,1 @@
-export * from './lib/mgnp-checkbox/mgnp-checkbox';
+export * from './lib/mg-checkbox/mg-checkbox';

@@ -9,7 +9,7 @@ RUN corepack enable
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY . ./
-# Generates the component metadata and CSS shown by the documentation
+# Generates the component metadata shown by the documentation
 RUN pnpm exec nx sync
 RUN pnpm exec nx run documentation:build:production
 

@@ -1,0 +1,46 @@
+{
+  "name": "styles",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/styles/src",
+  "prefix": "mg",
+  "projectType": "library",
+  "release": {
+    "version": {
+      "manifestRootsToUpdate": ["dist/{projectRoot}", "{projectRoot}"],
+      "currentVersionResolver": "git-tag",
+      "fallbackCurrentVersionResolver": "disk"
+    }
+  },
+  "tags": ["ui", "tailwind", "tailwindcss"],
+  "targets": {
+    "build-css": {
+      "executor": "nx:run-commands",
+      "inputs": ["{projectRoot}/src/**/*"],
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}/styles.css"],
+      "options": {
+        "command": "rm -rf dist/packages/styles && tailwindcss --input packages/styles/src/styles.css --output dist/packages/styles/styles.css --minify"
+      }
+    },
+    "build": {
+      "executor": "@nx/angular:package",
+      "dependsOn": ["build-css"],
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "packages/styles/ng-package.json",
+        "tsConfig": "packages/styles/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "packages/styles/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    },
+    "nx-release-publish": {
+      "options": {
+        "packageRoot": "dist/{projectRoot}"
+      }
+    }
+  }
+}

@@ -3,43 +3,45 @@
 `@mgremy/ng-primitives` is a library built on top of
 [Angular Primitives](https://angularprimitives.com/).
 
-It provides styled wrappers and directives using Tailwind CSS 4.
+It provides styled directives: their classes come from the recipes of `@mgremy/styles`.
 
 ## Installation
 
 Install the library by running this command in your project:
 
 ```bash
-npm i --save-dev ng-primitives @mgremy/ng-primitives tailwindcss @tailwindcss/postcss
+npm i @mgremy/ng-primitives @mgremy/styles
 ```
 
-For the configuration of TailwindCSS, check
-[this page](https://tailwindcss.com/docs/installation/framework-guides/angular).
+The other dependencies (Angular CDK, ng-primitives, cva) are peer dependencies, installed by npm and
+pnpm. `@mgremy/styles` is listed because the application imports its CSS (pnpm only lets an
+application import its own dependencies).
 
-Then in your global css file (e.g `style.css`) add:
+Then import the library CSS once in the global stylesheet (e.g. `styles.css`):
 
 ```css
-@import 'tailwindcss';
-@import '@mgremy/ng-primitives/theme/mgnp.css';
+@import '@mgremy/styles';
 ```
+
+It is plain CSS, already compiled: Tailwind is not needed. The library does not reset the browser
+styles: use the reset of your choice, or Tailwind (`@import 'tailwindcss';` before the library).
 
 ## Usage
 
-In your template, when you are using a primitive from `ng-primitives`, add the corresponding styling
-directive:
+Import the directive of a component and put it on your own element: it brings the behavior of
+ng-primitives with it.
 
 ```typescript
-import { MgnpButton } from '@mgremy/ng-primitives/button';
-import { NgpButton } from 'ng-primitives/button';
+import { MgButton } from '@mgremy/ng-primitives/button';
 
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [NgpButton, MgnpButton],
+  imports: [MgButton],
   template: `<button
-    ngpButton
-    mgnpButton>
-    Default
+    mgButton
+    variant="primary">
+    Save
   </button>`,
 })
 export default class MyComponent {}

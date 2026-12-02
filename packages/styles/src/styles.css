@@ -1,0 +1,100 @@
+/*
+ * Source of the CSS shipped with @mgremy/styles, compiled by the "build-css" target.
+ *
+ * - Utilities prefixed with "mg" (mg:bg-sky-300): the application classes and theme are not affected, and the colors
+ *   can be changed for the library only (--mg-color-*).
+ * - Utilities in the "components" layer: the application utilities always win over the library.
+ * - No preflight: the application owns its reset.
+ */
+/* Same layer order as Tailwind, whatever stylesheet the browser loads first */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme) prefix(mg) source('./');
+@import 'tailwindcss/utilities.css' layer(components);
+
+/* .cdk-visually-hidden, used by ng-primitives through @angular/cdk */
+@import '@angular/cdk/a11y-prebuilt.css';
+
+/*
+ * Dark mode: the "dark" class on an ancestor (ThemeService of @mgremy/core, or set by the application), otherwise the
+ * system preference, unless the application sets the "light" class. A "light" class inside a "dark" one switches back
+ * to the light mode for its subtree (one level of nesting, e.g. a light preview in a dark page).
+ */
+@custom-variant dark {
+  &:where(.dark, .dark *):not(:where(.dark .light, .dark .light *)) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:not(.light, .light *)) {
+      @slot;
+    }
+  }
+}
+
+/*
+ * Animations that classes cannot express: the size of a collapsible content is measured by ng-primitives once it is
+ * open, a transition cannot reach it (it starts from an undefined value), a keyframe reads it on every frame.
+ *
+ * mg:animate-collapse-open / mg:animate-collapse-close animate max-height and max-width between the closed size
+ * (--mg-collapse-closed-height / -width) and the open size (--mg-collapse-height / -width). Only the variables of the
+ * animated axis are set: the other ones fall back to `none`, which does not change.
+ */
+@theme {
+  --animate-collapse-open: mg-collapse-open 150ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  --animate-collapse-close: mg-collapse-close 150ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+
+  @keyframes mg-collapse-open {
+    from {
+      max-height: var(--mg-collapse-closed-height, none);
+      max-width: var(--mg-collapse-closed-width, none);
+    }
+    to {
+      max-height: var(--mg-collapse-height, none);
+      max-width: var(--mg-collapse-width, none);
+    }
+  }
+
+  @keyframes mg-collapse-close {
+    from {
+      max-height: var(--mg-collapse-height, none);
+      max-width: var(--mg-collapse-width, none);
+    }
+    to {
+      max-height: var(--mg-collapse-closed-height, none);
+      max-width: var(--mg-collapse-closed-width, none);
+    }
+  }
+}
+
+/*
+ * Entry and exit of the overlays (ng-primitives sets data-enter / data-exit and waits for the animation before removing
+ * the element). mg:animate-show / mg:animate-hide fade the element, translated by --mg-show-x / --mg-show-y and scaled
+ * by --mg-show-scale when they are set (from that state to the rest position, and back).
+ */
+@theme {
+  --animate-show: mg-show 100ms cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-hide: mg-hide 100ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  @keyframes mg-show {
+    from {
+      opacity: 0;
+      transform: translate(var(--mg-show-x, 0), var(--mg-show-y, 0)) scale(var(--mg-show-scale, 1));
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes mg-hide {
+    from {
+      opacity: 1;
+      transform: none;
+    }
+    to {
+      opacity: 0;
+      transform: translate(var(--mg-show-x, 0), var(--mg-show-y, 0)) scale(var(--mg-show-scale, 1));
+    }
+  }
+}

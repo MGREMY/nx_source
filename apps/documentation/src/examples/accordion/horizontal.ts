@@ -1,9 +1,4 @@
-import {
-  MgnpAccordion,
-  MgnpAccordionContent,
-  MgnpAccordionItem,
-  MgnpAccordionTrigger,
-} from '@mgremy/ng-primitives/accordion';
+import { MgAccordion, MgAccordionContent, MgAccordionItem, MgAccordionTrigger } from '@mgremy/ng-primitives/accordion';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { heroChevronDownMini } from '@ng-icons/heroicons/mini';
@@ -11,32 +6,32 @@ import { heroChevronDownMini } from '@ng-icons/heroicons/mini';
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [MgnpAccordion, MgnpAccordionContent, MgnpAccordionItem, MgnpAccordionTrigger, NgIcon],
+  imports: [MgAccordion, MgAccordionContent, MgAccordionItem, MgAccordionTrigger, NgIcon],
   template: `
-    <div mgnpAccordion mgnpAccordionType="single" mgnpAccordionOrientation="horizontal" mgnpAccordionCollapsible="">
-      <div mgnpAccordionItem #panel1="mgnpAccordionItem" mgnpAccordionItemValue="item-1">
+    <div mgAccordion mgAccordionType="single" mgAccordionOrientation="horizontal" mgAccordionCollapsible="">
+      <div mgAccordionItem #panel1="mgAccordionItem" mgAccordionItemValue="item-1">
         <h3>
-          <button mgnpAccordionTrigger>
+          <button mgAccordionTrigger>
             Would you like to learn more?
 
             <ng-icon [attr.data-open]="panel1.state().open()" name="heroChevronDownMini" />
           </button>
         </h3>
-        <div mgnpAccordionContent>
-          <div class="px-4 py-0 text-nowrap">If you would like to learn more please reach out to us on GitHub.</div>
+        <div mgAccordionContent>
+          <div class="py-4 py-0 text-nowrap">If you would like to learn more please reach out to us on GitHub.</div>
         </div>
       </div>
 
-      <div mgnpAccordionItem #panel2="mgnpAccordionItem" mgnpAccordionItemValue="item-2">
+      <div mgAccordionItem #panel2="mgAccordionItem" mgAccordionItemValue="item-2">
         <h3>
-          <button mgnpAccordionTrigger>
+          <button mgAccordionTrigger>
             Can I use this in my project?
 
             <ng-icon [attr.data-open]="panel2.state().open()" name="heroChevronDownMini" />
           </button>
         </h3>
-        <div mgnpAccordionContent>
-          <div class="px-4 py-0 text-nowrap">Yes, this is open source and you can use it in your project.</div>
+        <div mgAccordionContent>
+          <div class="py-4 py-0 text-nowrap">Yes, this is open source and you can use it in your project.</div>
         </div>
       </div>
     </div>

@@ -3,7 +3,6 @@ import {
   afterNextRender,
   AfterViewInit,
   ChangeDetectionStrategy,
-  ChangeDetectorRef,
   Component,
   inject,
   Injector,
@@ -12,76 +11,77 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
-import { HeadingData } from 'marked-gfm-heading-id';
 import { filter } from 'rxjs/operators';
 
+interface Heading {
+  level: number;
+  id: string;
+  text: string;
+}
+
+/** "On this page": the h2 and h3 of the page content */
 @Component({
   selector: 'app-quick-links',
   template: `
-    <h2 class="mb-2 font-semibold text-primary transition-colors">On this page</h2>
-    <ul>
-      @for (link of links(); track link.id) {
-        <li>
-          <button
-            class="block h-8 cursor-pointer items-center truncate rounded-lg py-1.5 font-light text-default-foreground/75 transition-colors hover:text-accent"
-            [class.pl-4]="link.level === 3">
-            {{ link.text }}
-          </button>
-        </li>
-      }
-    </ul>
+    @if (links().length > 0) {
+      <p class="mb-2 text-sm font-medium text-ink">On this page</p>
+      <ul class="flex flex-col gap-px border-l border-line">
+        @for (link of links(); track link.id) {
+          <li>
+            <a
+              class="-ml-px block truncate border-l border-transparent py-1 text-sm text-ink/60 transition-colors hover:border-ink/40 hover:text-ink"
+              [class]="link.level === 3 ? 'pl-6' : 'pl-3'"
+              [href]="'#' + link.id"
+              (click)="scrollTo($event, link.id)">
+              {{ link.text }}
+            </a>
+          </li>
+        }
+      </ul>
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   exportAs: 'appQuickLinks',
 })
 export default class AppQuickLinks implements AfterViewInit {
-  private readonly router = inject(Router);
-  private readonly platformId = inject(PLATFORM_ID);
-  private readonly injector = inject(Injector);
-  private readonly changeDetector = inject(ChangeDetectorRef);
+  private readonly _router = inject(Router);
+  private readonly _platformId = inject(PLATFORM_ID);
+  private readonly _injector = inject(Injector);
 
-  protected readonly links = signal<HeadingData[]>([]);
+  protected readonly links = signal<Heading[]>([]);
 
   constructor() {
-    this.router.events
+    this._router.events
       .pipe(
         filter((event) => event instanceof NavigationEnd),
         takeUntilDestroyed()
       )
-      .subscribe(() => {
-        afterNextRender(
-          () => {
-            this.updateLinks();
-          },
-          { injector: this.injector }
-        );
-      });
+      .subscribe(() => afterNextRender(() => this.updateLinks(), { injector: this._injector }));
   }
 
   ngAfterViewInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      this.updateLinks();
-    }
+    if (isPlatformBrowser(this._platformId)) this.updateLinks();
   }
 
   updateLinks(): void {
-    this.links.set(getHeadingList());
-    this.changeDetector.detectChanges();
+    const headings = document
+      .querySelector('[data-page-content]')
+      ?.querySelectorAll('h2[id], h3[id]');
+
+    this.links.set(
+      Array.from(headings ?? [])
+        .filter((heading) => !heading.closest('app-example, app-playground'))
+        .map((heading) => ({
+          level: Number(heading.tagName.slice(1)),
+          id: heading.id,
+          text: heading.textContent?.trim() ?? '',
+        }))
+    );
   }
-}
 
-function getHeadingList(): HeadingData[] {
-  const content = document.querySelector('[data-page-content]');
-  const headings = content?.querySelectorAll('h2, h3');
-
-  return Array.from(headings ?? [])
-    .filter((x) => !x.closest('app-example'))
-    .filter((x) => !x.closest('app-preview'))
-    .map((heading) => {
-      return {
-        level: parseInt(heading.tagName.slice(1)),
-        id: heading.id,
-        text: heading.textContent,
-      } as HeadingData;
-    });
+  protected scrollTo(event: Event, id: string): void {
+    event.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    history.replaceState(history.state, '', `${this._router.url.split('#')[0]}#${id}`);
+  }
 }

@@ -7,17 +7,11 @@
   },
   "license": "Apache-2.0",
   "sideEffects": false,
-  "exports": {
-    ".": {
-      "style": "./_theme/style.css"
-    }
-  },
-  "style": "_theme/style.css",
   "peerDependencies": {
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
     "@mgremy/ng-primitives": "^0.23.1",
-    "tailwindcss": "^4.3.0"
+    "@mgremy/styles": "^0.23.1"
   },
   "publishConfig": {
     "access": "public"

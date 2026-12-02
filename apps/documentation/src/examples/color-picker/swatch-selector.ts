@@ -1,17 +1,17 @@
-import { Color, MgnpColorSwatchPicker, MgnpColorSwatchPickerItem } from '@mgremy/ng-primitives/color-picker';
+import { Color, MgColorSwatchPicker, MgColorSwatchPickerItem } from '@mgremy/ng-primitives/color-picker';
 
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [MgnpColorSwatchPicker, MgnpColorSwatchPickerItem],
+  imports: [MgColorSwatchPicker, MgColorSwatchPickerItem],
   template: `
     <div
       class="justify-self-center"
-      mgnpColorSwatchPicker
-      [mgnpColorSwatchPickerDefaultValue]="c"
+      mgColorSwatchPicker
+      [mgColorSwatchPickerDefaultValue]="c"
       aria-label="Color swatches">
       @for (color of _colors; track $index) {
-        <button [mgnpColorSwatchPickerItem]="color" [aria-label]="color.toHex()"></button>
+        <button [mgColorSwatchPickerItem]="color" [aria-label]="color.toHex()"></button>
       }
     </div>
   `,

@@ -1,14 +1,14 @@
 import {
-  MgnpDatePickerCell,
-  MgnpDatePickerCellRender,
-  MgnpDatePickerDateButton,
-  MgnpDatePickerGrid,
-  MgnpDatePickerHeader,
-  MgnpDatePickerLabel,
-  MgnpDatePickerNextMonth,
-  MgnpDatePickerPreviousMonth,
-  MgnpDatePickerRowRender,
-  MgnpDateRangePicker,
+  MgDatePickerCell,
+  MgDatePickerCellRender,
+  MgDatePickerDateButton,
+  MgDatePickerGrid,
+  MgDatePickerHeader,
+  MgDatePickerLabel,
+  MgDatePickerNextMonth,
+  MgDatePickerPreviousMonth,
+  MgDatePickerRowRender,
+  MgDateRangePicker,
 } from '@mgremy/ng-primitives/date-picker';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -19,31 +19,31 @@ import { Component } from '@angular/core';
 
 @Component({
   imports: [
-    MgnpDateRangePicker,
-    MgnpDatePickerPreviousMonth,
-    MgnpDatePickerNextMonth,
-    MgnpDatePickerLabel,
-    MgnpDatePickerGrid,
-    MgnpDatePickerHeader,
-    MgnpDatePickerRowRender,
-    MgnpDatePickerCell,
-    MgnpDatePickerCellRender,
-    MgnpDatePickerDateButton,
+    MgDateRangePicker,
+    MgDatePickerPreviousMonth,
+    MgDatePickerNextMonth,
+    MgDatePickerLabel,
+    MgDatePickerGrid,
+    MgDatePickerHeader,
+    MgDatePickerRowRender,
+    MgDatePickerCell,
+    MgDatePickerCellRender,
+    MgDatePickerDateButton,
     NgIcon,
     DatePipe,
   ],
   template: `
-    <div mgnpDateRangePicker #datePicker="mgnpDateRangePicker">
-      <div mgnpDatePickerHeader>
-        <button mgnpDatePickerPreviousMonth aria-label="previous month">
+    <div mgDateRangePicker #datePicker="mgDateRangePicker">
+      <div mgDatePickerHeader>
+        <button mgDatePickerPreviousMonth aria-label="previous month">
           <ng-icon name="heroChevronLeftMini" />
         </button>
-        <h2 mgnpDatePickerLabel>{{ datePicker.state().focusedDate() | date: 'longDate' }}</h2>
-        <button mgnpDatePickerNextMonth aria-label="next-month">
+        <h2 mgDatePickerLabel>{{ datePicker.state().focusedDate() | date: 'longDate' }}</h2>
+        <button mgDatePickerNextMonth aria-label="next-month">
           <ng-icon name="heroChevronRightMini" />
         </button>
       </div>
-      <table mgnpDatePickerGrid>
+      <table mgDatePickerGrid>
         <thead>
           <tr>
             <th scope="col" abbr="Sunday">S</th>
@@ -56,9 +56,9 @@ import { Component } from '@angular/core';
           </tr>
         </thead>
         <tbody>
-          <tr *mgnpDatePickerRowRender>
-            <td *mgnpDatePickerCellRender="let date" mgnpDatePickerCell>
-              <button mgnpDatePickerDateButton>{{ date.getDate() }}</button>
+          <tr *mgDatePickerRowRender>
+            <td *mgDatePickerCellRender="let date" mgDatePickerCell>
+              <button mgDatePickerDateButton>{{ date.getDate() }}</button>
             </td>
           </tr>
         </tbody>

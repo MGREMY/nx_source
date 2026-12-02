@@ -1,3 +1,3 @@
-export * from './lib/mgnp-popover/mgnp-popover';
-export * from './lib/mgnp-popover-arrow/mgnp-popover-arrow';
-export * from './lib/mgnp-popover-trigger/mgnp-popover-trigger';
+export * from './lib/mg-popover/mg-popover';
+export * from './lib/mg-popover-arrow/mg-popover-arrow';
+export * from './lib/mg-popover-trigger/mg-popover-trigger';

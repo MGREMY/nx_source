@@ -1,1 +1,1 @@
-export * from './lib/mgnp-loader/mgnp-loader';
+export * from './lib/mg-loader/mg-loader';

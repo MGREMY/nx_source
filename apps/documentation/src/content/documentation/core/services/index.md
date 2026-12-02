@@ -1,15 +1,26 @@
 ---
-name: Index
-icon: heroAdjustmentsVertical
+name: Overview
 sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/core/src/lib/services'
 ---
 
 # Services
 
-**@mgremy/core** provide a bunch of services, used across multiple elements of the library, and are
-required for some of them.
+**@mgremy/core** provides services used by the rest of the library (guards, pipes...). Each one is
+an **InjectionToken** with a default implementation, registered by its `provide*Config()` function
+in **app.config.ts**, which can also take your own implementation.
 
-Each of them must be configured in **app.config.ts**.
+```typescript
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideEnvironmentConfig({ value: environment }),
+    provideConfig(),
+    provideStorageConfig(),
+    provideThemeConfig(),
+    provideTranslationConfig(),
+    provideAuthConfig(),
+  ],
+};
+```
 
 - [ENVIRONMENT_VALUE](/documentation/core/services/environment)
 - [CONFIG_SERVICE](/documentation/core/services/config)

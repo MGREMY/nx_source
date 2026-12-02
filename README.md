@@ -1,119 +1,230 @@
-# Mgremy
+# @mgremy
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+Nx monorepo of the `@mgremy/*` Angular libraries, published on npm, and of their documentation site
+([doc.mgremy.xyz](https://doc.mgremy.xyz)).
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+The libraries give an Angular application its foundations (configuration, BFF authentication, theme,
+translation...) and a set of styled, accessible components built on the headless
+[ng-primitives](https://angularprimitives.com). The `@mgremy/plugin` Nx generators create a
+workspace and an application already wired with them, made to run behind the .NET backend template
+[my-app_back](https://github.com/MGREMY/my-app_back).
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/tutorials/angular-monorepo-tutorial?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+Architecture, conventions and step-by-step recipes (adding a component, a recipe, an entry point, a
+service...) are documented in [AGENTS.md](AGENTS.md) and, topic by topic, in
+[`docs/archi/`](docs/archi).
 
-## Run tasks
+## Packages
 
-To run the dev server for your app, use:
+| Package                          | Content                                                                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `@mgremy/core`                   | Services (config, runtime config, BFF auth, storage, theme, translation), guards, pipes, resolvers, validators, utilities |
+| `@mgremy/styles`                 | Style recipes ([cva](https://cva.style)) of the components and their precompiled CSS                                      |
+| `@mgremy/ng-primitives`          | Styled components on ng-primitives: `mg*` directives, one entry point per component                                       |
+| `@mgremy/ng-primitives-extended` | Components ng-primitives does not provide                                                                                 |
+| `@mgremy/plugin`                 | Nx preset and Angular application generator                                                                               |
 
-```sh
-npx nx serve ng-primitives-docs
+The packages are released together and always share the same version.
+
+## Tech stack
+
+- **Framework**: Angular 22 (standalone, signals, zoneless)
+- **Headless components**: ng-primitives
+- **Styles**: Tailwind CSS 4 (classes prefixed `mg`, compiled once in `@mgremy/styles`), cva recipes
+- **Monorepo**: Nx 23, pnpm
+- **Packaging**: ng-packagr, secondary entry points
+- **Documentation**: AnalogJS (static site, Markdown pages), Shiki
+- **Tests**: Vitest with `@analogjs/vitest-angular`, v8 coverage
+- **Quality**: ESLint, Prettier, dependency-cruiser, commitlint, Husky
+
+## Using the libraries
+
+The full guide is on the [documentation site](https://doc.mgremy.xyz): installation, configuration
+of every service, and a page per component with a playground and its API.
+
+### Components
+
+```bash
+pnpm add @mgremy/ng-primitives @mgremy/styles
 ```
 
-To create a production bundle:
+The other dependencies (Angular CDK, ng-primitives, cva) are peer dependencies, installed by pnpm
+and npm. `@mgremy/styles` is listed because the application imports its CSS, and pnpm only lets an
+application import its own dependencies.
 
-```sh
-npx nx build ng-primitives-docs
+Import the library CSS in the global stylesheet:
+
+```css
+@import '@mgremy/styles';
 ```
 
-To see all available targets to run for a project, run:
+It is plain CSS, already compiled: Tailwind is not needed. The library does not reset the browser
+styles: use the reset of your choice, or Tailwind (`@import 'tailwindcss';` before the library).
 
-```sh
-npx nx show project ng-primitives-docs
+Then use the directives on your own elements:
+
+```typescript
+import { MgButton } from '@mgremy/ng-primitives/button';
+
+@Component({
+  imports: [MgButton],
+  template: `<button
+    mgButton
+    variant="primary"
+    size="sm">
+    Save
+  </button>`,
+})
+export class SaveButton {}
 ```
 
-These targets are either
-[inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-or defined in the `project.json` or `package.json` files.
+The library classes are in the `components` layer: the styles of the application, and the Tailwind
+utilities, always win over them. The dark mode follows the `dark` class (set by the theme service of
+`@mgremy/core`), or the system preference.
 
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+### Core
 
-## Add new projects
-
-While you could add new projects to your workspace manually, you might want to leverage
-[Nx plugins](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-and their
-[code generation](https://nx.dev/features/generate-code?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-feature.
-
-Use the plugin's generator to create new projects.
-
-To generate a new application, use:
-
-```sh
-npx nx g @nx/angular:app demo
+```bash
+pnpm add @mgremy/core
 ```
 
-To generate a new library, use:
+Each service is registered in `app.config.ts` by its `provide*Config()` function and injected
+through its token (`THEME_SERVICE`, `AUTH_SERVICE`...).
 
-```sh
-npx nx g @nx/angular:lib mylib
+### A new application
+
+```bash
+npx create-nx-workspace --preset=@mgremy/plugin
+nx g @mgremy/plugin:app
 ```
 
-You can use `npx nx list` to get a list of installed plugins. Then, run `npx nx list <plugin-name>`
-to learn about more specific capabilities of a particular plugin. Alternatively,
-[install Nx Console](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-to browse plugins and generators in your IDE.
+The generated application uses every library, a runtime configuration, translations, a Docker image
+and the GitHub workflows. The templates are opinionated: they expect the BFF gateway of
+[my-app_back](https://github.com/MGREMY/my-app_back) in front of the application (served under
+`/app/`).
 
-[Learn more about Nx plugins &raquo;](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-|
-[Browse the plugin registry &raquo;](https://nx.dev/plugin-registry?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## Prerequisites
 
-## Set up CI!
+- Node 22 (see `.nvmrc`)
+- pnpm, at the version of `packageManager` in `package.json` (`corepack enable`)
+- Docker, only to build the image of the documentation site
 
-### Step 1
+## Getting started
 
-To connect to Nx Cloud, run the following command:
-
-```sh
-npx nx connect
+```bash
+pnpm install
+pnpm exec nx sync
 ```
 
-Connecting to Nx Cloud ensures a
-[fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-pipeline. It includes features such as:
+`nx sync` generates the metadata of the components (inputs, outputs, documentation) read by the
+documentation site, in `tmp/`. The build of the site runs it too.
 
-- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+### Run the documentation site
 
-### Step 2
-
-Use the following command to configure a CI workflow for your workspace:
-
-```sh
-npx nx g ci-workflow
+```bash
+pnpm exec nx serve documentation
 ```
 
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+The site listens on [http://localhost:4200](http://localhost:4200). It imports the libraries from
+their sources: a change in a component or a recipe shows up without building the packages.
 
-## Install Nx Console
+After adding, moving or deleting a Markdown page, stop the server, delete `node_modules/.vite` and
+`apps/documentation/node_modules/.vite`, and start it again: Vite caches the list of the pages.
 
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks,
-generate code, and improves code autocompletion in your IDE. It is available for VSCode and
-IntelliJ.
+### Lint, test and build
 
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+```bash
+pnpm exec nx run-many -t lint test build --all   # every project
+pnpm exec nx affected -t lint test build         # the projects changed since main
+pnpm exec nx test ng-primitives                  # one project
+pnpm run format                                  # Prettier
+pnpm run lint:deps                               # dependency rules
+```
 
-## Useful links
+The packages are built in `dist/packages/<name>`.
 
-Learn more:
+## Tests
 
-- [Learn more about this workspace setup](https://nx.dev/getting-started/tutorials/angular-monorepo-tutorial?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+Each package has its Vitest tests next to the files they test (`*.spec.ts`). The Angular libraries
+run with `@analogjs/vitest-angular` on jsdom.
 
-And join the Nx community:
+```bash
+pnpm exec nx run-many -t test --all --coverage
+```
 
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or
-  [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+Coverage reports (text summary, HTML and Cobertura) are written in `coverage/<project path>/`.
+Conventions and recipes for writing tests are in [docs/archi/tests.md](docs/archi/tests.md).
+
+### Continuous integration
+
+`.github/workflows/pull_request.yml` runs on every pull request and every push to `main`: it checks
+the formatting and the dependency rules, then lints, builds and tests the affected projects with
+coverage, and uploads the `coverage` artifact.
+
+### Codecov (optional)
+
+Coverage can be sent to [Codecov](https://codecov.io), which then comments pull requests and adds
+status checks:
+
+1. Sign in to Codecov with GitHub and activate the repository (Codecov GitHub app).
+2. In the repository, set the variable `CODECOV_ENABLED` to `true` (Settings > Secrets and
+   variables > Actions > Variables).
+
+No token is needed: the upload authenticates with OIDC. Each project is uploaded with its own flag,
+and the projects a pull request does not test keep their last coverage.
+
+## Release
+
+The commits follow the [Conventional Commits](https://www.conventionalcommits.org): they decide the
+next version and fill the changelog.
+
+```bash
+pnpm run release
+git push --follow-tags
+```
+
+`pnpm run release` builds every project, bumps the version of every package, writes `CHANGELOG.md`,
+commits and tags `v<version>`. Pushing the tag starts `.github/workflows/publish.yml`, which checks
+everything again and publishes the packages to npm with provenance. A prerelease (`v1.2.3-beta.1`)
+is published under the `next` dist-tag.
+
+To try the packages before a release, a local npm registry (Verdaccio) is available on port `4873`:
+
+```bash
+pnpm exec nx run @mgremy/nx_source:local-registry
+```
+
+See [docs/archi/ci-and-release.md](docs/archi/ci-and-release.md#trying-the-packages-locally).
+
+## Project structure
+
+```
+packages/
+├── core/                    @mgremy/core
+├── styles/                  @mgremy/styles: recipes (src/lib) and library CSS (src/styles.css)
+├── ng-primitives/           @mgremy/ng-primitives: one folder per entry point (button, dialog...)
+├── ng-primitives-extended/  @mgremy/ng-primitives-extended
+└── plugin/                  @mgremy/plugin: preset and app generators, with their templates
+apps/
+└── documentation/           Documentation site
+    ├── src/content/         Markdown pages: documentation/ (guides), browse/ (components)
+    ├── src/playgrounds/     One playground per component
+    └── src/examples/        Additional examples
+tools/
+├── eslint/                  Shared ESLint config of the Angular projects
+└── nx-source-plugin/        Sync generator of the component metadata
+docker/documentation/        Image of the documentation site
+docs/archi/                  Architecture guides
+```
+
+## Docker
+
+The image of the documentation site listens on port `8080` (unprivileged nginx):
+
+```bash
+docker build -f docker/documentation/Dockerfile -t mgremy-documentation .
+docker run -p 8080:8080 mgremy-documentation
+```
+
+The site is then on [http://localhost:8080](http://localhost:8080). At startup, `runtime-config.sh`
+fills `assets/config.json` with the environment variables of the container (`APP_API_URL`,
+`APP_DEFAULT_LANGUAGE`); an unset variable falls back to the build-time value.
