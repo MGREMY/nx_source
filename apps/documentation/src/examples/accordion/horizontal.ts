@@ -18,7 +18,7 @@ import { Component } from '@angular/core';
           </button>
         </h3>
         <div mgAccordionContent>
-          <div class="px-4 py-0 text-nowrap">If you would like to learn more please reach out to us on GitHub.</div>
+          <div class="py-4 py-0 text-nowrap">If you would like to learn more please reach out to us on GitHub.</div>
         </div>
       </div>
 
@@ -31,7 +31,7 @@ import { Component } from '@angular/core';
           </button>
         </h3>
         <div mgAccordionContent>
-          <div class="px-4 py-0 text-nowrap">Yes, this is open source and you can use it in your project.</div>
+          <div class="py-4 py-0 text-nowrap">Yes, this is open source and you can use it in your project.</div>
         </div>
       </div>
     </div>
