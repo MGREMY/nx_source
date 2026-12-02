@@ -4,7 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 export const numberField = cva(
   [
     'mg:group/number-field mg:flex mg:h-8 mg:w-full mg:items-stretch mg:overflow-hidden mg:rounded-lg mg:border',
-    'mg:text-sm mg:transition-colors mg:focus-within:ring-3 mg:border-neutral-200 mg:dark:border-white/15',
+    'mg:border-neutral-200 mg:text-sm mg:transition-colors mg:focus-within:ring-3 mg:dark:border-white/15',
     'mg:dark:bg-white/5',
   ],
   {

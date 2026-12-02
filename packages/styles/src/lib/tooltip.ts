@@ -11,7 +11,7 @@ export const tooltip = cva([
 
 /** Recipe of `mgTooltipArrow` */
 export const tooltipArrow = cva([
-  'mg:group/tooltip-arrow mg:absolute mg:rotate-45 mg:pointer-events-none mg:h-2 mg:w-2',
-  'mg:rounded-[2px] mg:bg-neutral-900 mg:dark:bg-neutral-100 mg:data-[placement=top]:top-[calc(100%-5px)]',
+  'mg:group/tooltip-arrow mg:pointer-events-none mg:absolute mg:h-2 mg:w-2 mg:rotate-45',
+  'mg:rounded-[2px] mg:bg-neutral-900 mg:data-[placement=top]:top-[calc(100%-5px)] mg:dark:bg-neutral-100',
   'mg:data-[placement=bottom]:bottom-[calc(100%-5px)]',
 ]);

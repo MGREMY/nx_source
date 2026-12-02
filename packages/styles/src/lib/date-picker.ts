@@ -81,7 +81,7 @@ export const datePickerLabel = cva('mg:group/date-picker-label mg:text-sm mg:fon
 export const datePickerPreviousMonth = cva(
   [
     'mg:group/date-picker-previous-month mg:inline-flex mg:size-7 mg:items-center mg:justify-center mg:rounded-md mg:transition-colors',
-    'mg:outline-none mg:focus-visible:ring-3 mg:data-focus-visible:ring-3 mg:data-disabled:pointer-events-none',
+    'mg:outline-none mg:focus-visible:ring-3 mg:data-disabled:pointer-events-none mg:data-focus-visible:ring-3',
     'mg:data-disabled:opacity-50',
   ],
   {
@@ -124,7 +124,7 @@ export const datePickerPreviousMonth = cva(
 export const datePickerNextMonth = cva(
   [
     'mg:group/date-picker-next-month mg:inline-flex mg:size-7 mg:items-center mg:justify-center mg:rounded-md mg:transition-colors',
-    'mg:outline-none mg:focus-visible:ring-3 mg:data-focus-visible:ring-3 mg:data-disabled:pointer-events-none',
+    'mg:outline-none mg:focus-visible:ring-3 mg:data-disabled:pointer-events-none mg:data-focus-visible:ring-3',
     'mg:data-disabled:opacity-50',
   ],
   {
@@ -201,8 +201,8 @@ export const datePickerDateButton = cva(
   [
     'mg:group/date-picker-date-button mg:flex mg:size-8 mg:items-center mg:justify-center mg:rounded-md mg:text-sm',
     'mg:transition-colors mg:outline-none mg:focus-visible:ring-3 mg:data-focus-visible:ring-3',
-    'mg:data-outside-month:text-neutral-400 mg:data-disabled:pointer-events-none mg:data-disabled:opacity-50',
-    'mg:data-range-start:rounded-r-none mg:data-range-end:rounded-l-none mg:data-range-between:rounded-none',
+    'mg:data-disabled:pointer-events-none mg:data-disabled:opacity-50 mg:data-outside-month:text-neutral-400',
+    'mg:data-range-between:rounded-none mg:data-range-end:rounded-l-none mg:data-range-start:rounded-r-none',
   ],
   {
     variants: {
@@ -218,39 +218,39 @@ export const datePickerDateButton = cva(
         ],
         primary: [
           'mg:not-data-selected:data-hover:bg-sky-500/10 mg:not-data-selected:data-today:font-medium mg:not-data-selected:data-today:text-sky-700 mg:dark:not-data-selected:data-hover:bg-sky-500/20',
-          'mg:dark:not-data-selected:data-today:text-sky-300 mg:data-selected:bg-sky-500 mg:data-selected:text-white',
+          'mg:data-selected:bg-sky-500 mg:data-selected:text-white mg:dark:not-data-selected:data-today:text-sky-300',
           'mg:data-range-between:bg-sky-500/10 mg:data-range-between:text-sky-700 mg:dark:data-range-between:bg-sky-500/20',
-          'mg:dark:data-range-between:text-sky-300 mg:focus-visible:ring-sky-500/20 mg:data-focus-visible:ring-sky-500/20',
+          'mg:focus-visible:ring-sky-500/20 mg:data-focus-visible:ring-sky-500/20 mg:dark:data-range-between:text-sky-300',
         ],
         accent: [
           'mg:not-data-selected:data-hover:bg-emerald-500/10 mg:not-data-selected:data-today:font-medium mg:not-data-selected:data-today:text-emerald-700 mg:dark:not-data-selected:data-hover:bg-emerald-500/20',
-          'mg:dark:not-data-selected:data-today:text-emerald-300 mg:data-selected:bg-emerald-500 mg:data-selected:text-white',
+          'mg:data-selected:bg-emerald-500 mg:data-selected:text-white mg:dark:not-data-selected:data-today:text-emerald-300',
           'mg:data-range-between:bg-emerald-500/10 mg:data-range-between:text-emerald-700 mg:dark:data-range-between:bg-emerald-500/20',
-          'mg:dark:data-range-between:text-emerald-300 mg:focus-visible:ring-emerald-500/20 mg:data-focus-visible:ring-emerald-500/20',
+          'mg:focus-visible:ring-emerald-500/20 mg:data-focus-visible:ring-emerald-500/20 mg:dark:data-range-between:text-emerald-300',
         ],
         info: [
           'mg:not-data-selected:data-hover:bg-blue-500/10 mg:not-data-selected:data-today:font-medium mg:not-data-selected:data-today:text-blue-700 mg:dark:not-data-selected:data-hover:bg-blue-500/20',
-          'mg:dark:not-data-selected:data-today:text-blue-300 mg:data-selected:bg-blue-500 mg:data-selected:text-white',
+          'mg:data-selected:bg-blue-500 mg:data-selected:text-white mg:dark:not-data-selected:data-today:text-blue-300',
           'mg:data-range-between:bg-blue-500/10 mg:data-range-between:text-blue-700 mg:dark:data-range-between:bg-blue-500/20',
-          'mg:dark:data-range-between:text-blue-300 mg:focus-visible:ring-blue-500/20 mg:data-focus-visible:ring-blue-500/20',
+          'mg:focus-visible:ring-blue-500/20 mg:data-focus-visible:ring-blue-500/20 mg:dark:data-range-between:text-blue-300',
         ],
         success: [
           'mg:not-data-selected:data-hover:bg-green-500/10 mg:not-data-selected:data-today:font-medium mg:not-data-selected:data-today:text-green-700 mg:dark:not-data-selected:data-hover:bg-green-500/20',
-          'mg:dark:not-data-selected:data-today:text-green-300 mg:data-selected:bg-green-500 mg:data-selected:text-white',
+          'mg:data-selected:bg-green-500 mg:data-selected:text-white mg:dark:not-data-selected:data-today:text-green-300',
           'mg:data-range-between:bg-green-500/10 mg:data-range-between:text-green-700 mg:dark:data-range-between:bg-green-500/20',
-          'mg:dark:data-range-between:text-green-300 mg:focus-visible:ring-green-500/20 mg:data-focus-visible:ring-green-500/20',
+          'mg:focus-visible:ring-green-500/20 mg:data-focus-visible:ring-green-500/20 mg:dark:data-range-between:text-green-300',
         ],
         warning: [
           'mg:not-data-selected:data-hover:bg-yellow-500/10 mg:not-data-selected:data-today:font-medium mg:not-data-selected:data-today:text-yellow-700 mg:dark:not-data-selected:data-hover:bg-yellow-500/20',
-          'mg:dark:not-data-selected:data-today:text-yellow-300 mg:data-selected:bg-yellow-500 mg:data-selected:text-white',
+          'mg:data-selected:bg-yellow-500 mg:data-selected:text-white mg:dark:not-data-selected:data-today:text-yellow-300',
           'mg:data-range-between:bg-yellow-500/10 mg:data-range-between:text-yellow-700 mg:dark:data-range-between:bg-yellow-500/20',
-          'mg:dark:data-range-between:text-yellow-300 mg:focus-visible:ring-yellow-500/20 mg:data-focus-visible:ring-yellow-500/20',
+          'mg:focus-visible:ring-yellow-500/20 mg:data-focus-visible:ring-yellow-500/20 mg:dark:data-range-between:text-yellow-300',
         ],
         danger: [
           'mg:not-data-selected:data-hover:bg-red-500/10 mg:not-data-selected:data-today:font-medium mg:not-data-selected:data-today:text-red-700 mg:dark:not-data-selected:data-hover:bg-red-500/20',
-          'mg:dark:not-data-selected:data-today:text-red-300 mg:data-selected:bg-red-500 mg:data-selected:text-white',
+          'mg:data-selected:bg-red-500 mg:data-selected:text-white mg:dark:not-data-selected:data-today:text-red-300',
           'mg:data-range-between:bg-red-500/10 mg:data-range-between:text-red-700 mg:dark:data-range-between:bg-red-500/20',
-          'mg:dark:data-range-between:text-red-300 mg:focus-visible:ring-red-500/20 mg:data-focus-visible:ring-red-500/20',
+          'mg:focus-visible:ring-red-500/20 mg:data-focus-visible:ring-red-500/20 mg:dark:data-range-between:text-red-300',
         ],
       },
     },

@@ -8,7 +8,7 @@ export const dialogOverlay = cva(
   {
     variants: {
       mode: {
-        modal: 'mg:animate-show mg:data-exit:animate-hide mg:items-center mg:justify-center',
+        modal: 'mg:animate-show mg:items-center mg:justify-center mg:data-exit:animate-hide',
         drawer: 'mg:animate-show mg:data-exit:animate-hide',
       },
       variant: {
@@ -42,7 +42,7 @@ export const dialog = cva(
           'mg:data-exit:[--mg-show-scale:0.95]',
         ],
         drawer:
-          'mg:h-full mg:w-3/4 mg:sm:max-w-sm mg:data-enter:animate-show mg:data-exit:animate-hide',
+          'mg:h-full mg:w-3/4 mg:data-enter:animate-show mg:data-exit:animate-hide mg:sm:max-w-sm',
       },
       position: {
         start: '',

@@ -5,7 +5,7 @@ export const input = cva(
   [
     'mg:group/input mg:block mg:h-8 mg:w-full mg:min-w-0 mg:rounded-lg mg:border mg:bg-transparent mg:px-2.5',
     'mg:py-1 mg:text-sm mg:transition-colors mg:outline-none mg:placeholder:text-neutral-500',
-    'mg:focus-visible:ring-3 mg:data-focus:ring-3 mg:data-disabled:pointer-events-none mg:data-disabled:opacity-50',
+    'mg:focus-visible:ring-3 mg:data-disabled:pointer-events-none mg:data-disabled:opacity-50 mg:data-focus:ring-3',
   ],
   {
     variants: {

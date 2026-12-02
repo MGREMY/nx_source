@@ -12,12 +12,12 @@ export const toast = cva(
     'mg:transform-(--mg-toast-y)',
     // Entry and exit
     'mg:data-enter:animate-show mg:data-enter:opacity-100 mg:data-enter:[--mg-toast-y:translateY(0)]',
-    'mg:data-enter:[--mg-show-y:--spacing(-2)] mg:data-enter:[--mg-show-scale:0.95]',
+    'mg:data-enter:[--mg-show-scale:0.95] mg:data-enter:[--mg-show-y:--spacing(-2)]',
     'mg:data-exit:translate-y-full mg:data-exit:opacity-0',
     'mg:data-exit:[--mg-toast-y:translateY(calc(calc(var(--mg-toast-lift)*var(--ngp-toast-gap))*-1))]',
     'mg:data-[visible=false]:pointer-events-none mg:data-[visible=false]:opacity-0',
     // Position
-    'mg:data-[position-x=start]:left-0 mg:data-[position-x=end]:right-0',
+    'mg:data-[position-x=end]:right-0 mg:data-[position-x=start]:left-0',
     'mg:data-[position-y=top]:top-0 mg:data-[position-y=top]:[--mg-toast-lift:1]',
     'mg:data-[position-y=bottom]:bottom-0 mg:data-[position-y=bottom]:[--mg-toast-lift:-1]',
     'mg:[--mg-toast-lift-amount:calc(var(--mg-toast-lift)*var(--ngp-toast-gap))]',

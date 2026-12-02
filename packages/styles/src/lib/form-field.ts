@@ -47,7 +47,7 @@ export const formControl = cva(
   [
     'mg:group/form-control mg:block mg:h-8 mg:w-full mg:min-w-0 mg:rounded-lg mg:border mg:bg-transparent mg:px-2.5',
     'mg:py-1 mg:text-sm mg:transition-colors mg:outline-none mg:placeholder:text-neutral-500',
-    'mg:focus-visible:ring-3 mg:data-focus:ring-3 mg:data-disabled:pointer-events-none mg:data-disabled:opacity-50',
+    'mg:focus-visible:ring-3 mg:data-disabled:pointer-events-none mg:data-disabled:opacity-50 mg:data-focus:ring-3',
   ],
   {
     variants: {
@@ -71,9 +71,9 @@ export const inputGroup = cva(
     'mg:group/input-group mg:relative mg:flex mg:h-8 mg:w-full mg:min-w-0 mg:items-center mg:rounded-lg mg:border',
     'mg:text-sm mg:transition-colors mg:focus-within:ring-3',
     'mg:*:[[data-mg-slot=input]]:h-full mg:*:[[data-mg-slot=input]]:border-0! mg:*:[[data-mg-slot=input]]:bg-transparent!',
-    'mg:*:[[data-mg-slot=input]]:ring-0! mg:*:[[data-mg-slot=form-control]]:h-full',
+    'mg:*:[[data-mg-slot=form-control]]:h-full mg:*:[[data-mg-slot=input]]:ring-0!',
     'mg:*:[[data-mg-slot=form-control]]:border-0! mg:*:[[data-mg-slot=form-control]]:bg-transparent!',
-    'mg:*:[[data-mg-slot=form-control]]:ring-0! mg:*:[[data-mg-slot=combobox]]:h-full',
+    'mg:*:[[data-mg-slot=combobox]]:h-full mg:*:[[data-mg-slot=form-control]]:ring-0!',
     'mg:*:[[data-mg-slot=combobox]]:border-0! mg:*:[[data-mg-slot=combobox]]:bg-transparent!',
     'mg:*:[[data-mg-slot=combobox]]:ring-0!',
   ],

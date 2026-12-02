@@ -6,7 +6,7 @@ export const switchRoot = cva(
     'mg:group/switch mg:relative mg:inline-flex mg:h-[18.4px] mg:w-8 mg:shrink-0 mg:cursor-pointer mg:items-center',
     'mg:rounded-full mg:border mg:border-transparent mg:p-0 mg:transition-all mg:outline-none',
     'mg:bg-neutral-200 mg:dark:bg-white/15',
-    'mg:focus-visible:ring-3 mg:data-focus-visible:ring-3 mg:data-disabled:opacity-50',
+    'mg:focus-visible:ring-3 mg:data-disabled:opacity-50 mg:data-focus-visible:ring-3',
   ],
   {
     variants: {

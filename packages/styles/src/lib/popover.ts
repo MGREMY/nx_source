@@ -6,7 +6,7 @@ export const popover = cva(
     'mg:group/popover mg:absolute mg:w-72 mg:max-w-[calc(100vw-2rem)] mg:rounded-lg mg:p-2.5 mg:text-sm mg:shadow-md mg:ring-1',
     'mg:bg-white mg:text-neutral-900 mg:dark:bg-neutral-900 mg:dark:text-neutral-100',
     'mg:origin-(--ngp-popover-transform-origin) mg:data-enter:animate-show',
-    'mg:data-enter:[--mg-show-y:--spacing(-2)] mg:data-enter:[--mg-show-scale:0.95]',
+    'mg:data-enter:[--mg-show-scale:0.95] mg:data-enter:[--mg-show-y:--spacing(-2)]',
     'mg:data-exit:animate-hide mg:data-exit:[--mg-show-y:--spacing(-2)]',
     'mg:data-exit:[--mg-show-scale:0.95]',
   ],
@@ -28,8 +28,8 @@ export const popover = cva(
 /** Recipe of `mgPopoverArrow` */
 export const popoverArrow = cva(
   [
-    'mg:group/popover-arrow mg:absolute mg:rotate-45 mg:pointer-events-none mg:h-2 mg:w-2',
-    'mg:rounded-[2px] mg:bg-white mg:dark:bg-neutral-900 mg:data-[placement=top]:top-[calc(100%-5px)]',
+    'mg:group/popover-arrow mg:pointer-events-none mg:absolute mg:h-2 mg:w-2 mg:rotate-45',
+    'mg:rounded-[2px] mg:bg-white mg:data-[placement=top]:top-[calc(100%-5px)] mg:dark:bg-neutral-900',
     'mg:data-[placement=bottom]:bottom-[calc(100%-5px)]',
   ],
   {

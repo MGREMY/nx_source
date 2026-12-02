@@ -3,8 +3,8 @@ import { cva, type VariantProps } from 'class-variance-authority';
 /** Recipe of `mgColorPicker` */
 export const colorPicker = cva(
   [
-    'mg:group/color-picker mg:inline-flex mg:flex-col mg:items-center mg:gap-3 mg:w-full mg:max-w-60',
-    'mg:p-3 mg:rounded-lg mg:ring-1 mg:ring-black/10 mg:dark:ring-white/10',
+    'mg:group/color-picker mg:inline-flex mg:w-full mg:max-w-60 mg:flex-col mg:items-center mg:gap-3',
+    'mg:rounded-lg mg:p-3 mg:ring-1 mg:ring-black/10 mg:dark:ring-white/10',
   ],
   {
     variants: {
@@ -24,19 +24,19 @@ export const colorPicker = cva(
 /** Recipe of `mgColorField` */
 export const colorField = cva(
   [
-    'mg:group/color-field mg:outline-none mg:focus-visible:ring-3 mg:data-focus-visible:ring-3 mg:focus-visible:ring-neutral-400/50',
-    'mg:data-focus-visible:ring-neutral-400/50 mg:block mg:h-8 mg:w-full mg:px-2.5 mg:text-sm',
+    'mg:group/color-field mg:outline-none mg:focus-visible:ring-3 mg:focus-visible:ring-neutral-400/50 mg:data-focus-visible:ring-3',
+    'mg:block mg:h-8 mg:w-full mg:px-2.5 mg:text-sm mg:data-focus-visible:ring-neutral-400/50',
     'mg:rounded-lg mg:border mg:bg-transparent mg:transition-colors',
   ],
   {
     variants: {
       variant: {
         default: [
-          'mg:border-neutral-200 mg:dark:border-white/15 mg:dark:bg-white/5 mg:text-neutral-900',
+          'mg:border-neutral-200 mg:text-neutral-900 mg:dark:border-white/15 mg:dark:bg-white/5',
           'mg:dark:text-neutral-100',
         ],
         primary: [
-          'mg:border-sky-500/40 mg:dark:bg-white/5 mg:text-sky-700',
+          'mg:border-sky-500/40 mg:text-sky-700 mg:dark:bg-white/5',
           'mg:dark:text-sky-300',
         ],
         accent: [
@@ -44,7 +44,7 @@ export const colorField = cva(
           'mg:text-emerald-700 mg:dark:text-emerald-300',
         ],
         info: [
-          'mg:border-blue-500/40 mg:dark:bg-white/5 mg:text-blue-700',
+          'mg:border-blue-500/40 mg:text-blue-700 mg:dark:bg-white/5',
           'mg:dark:text-blue-300',
         ],
         success: [
@@ -55,7 +55,7 @@ export const colorField = cva(
           'mg:border-yellow-500/40 mg:dark:bg-white/5',
           'mg:text-yellow-700 mg:dark:text-yellow-300',
         ],
-        danger: ['mg:border-red-500/40 mg:dark:bg-white/5 mg:text-red-700', 'mg:dark:text-red-300'],
+        danger: ['mg:border-red-500/40 mg:text-red-700 mg:dark:bg-white/5', 'mg:dark:text-red-300'],
       },
     },
   }
@@ -64,7 +64,7 @@ export const colorField = cva(
 /** Recipe of `mgColorArea` */
 export const colorArea = cva(
   [
-    'mg:group/color-area mg:relative mg:h-40 mg:w-full mg:rounded-lg mg:ring-1 mg:ring-black/10 mg:dark:ring-white/10 mg:touch-none',
+    'mg:group/color-area mg:relative mg:h-40 mg:w-full mg:touch-none mg:rounded-lg mg:ring-1 mg:ring-black/10 mg:dark:ring-white/10',
     'mg:select-none mg:[background:var(--ngp-color-area-background)]',
   ],
   {
@@ -85,10 +85,10 @@ export const colorArea = cva(
 /** Recipe of `mgColorAreaThumb` */
 export const colorAreaThumb = cva(
   [
-    'mg:group/color-area-thumb mg:outline-none mg:focus-visible:ring-3 mg:data-focus-visible:ring-3 mg:focus-visible:ring-neutral-400/50',
-    'mg:data-focus-visible:ring-neutral-400/50 mg:absolute mg:bg-transparent mg:size-4',
-    'mg:rounded-full mg:border-2 mg:shadow-md mg:transform-[translate(-50%,-50%)]',
-    'mg:before:content-none mg:before:absolute mg:before:top-1/2 mg:before:left-1/2 mg:before:size-11',
+    'mg:group/color-area-thumb mg:outline-none mg:focus-visible:ring-3 mg:focus-visible:ring-neutral-400/50 mg:data-focus-visible:ring-3',
+    'mg:absolute mg:size-4 mg:bg-transparent mg:data-focus-visible:ring-neutral-400/50',
+    'mg:transform-[translate(-50%,-50%)] mg:rounded-full mg:border-2 mg:shadow-md',
+    'mg:before:absolute mg:before:top-1/2 mg:before:left-1/2 mg:before:size-11 mg:before:content-none',
   ],
   {
     variants: {
@@ -108,7 +108,7 @@ export const colorAreaThumb = cva(
 /** Recipe of `mgColorSlider` */
 export const colorSlider = cva(
   [
-    'mg:group/color-slider mg:motion-safe:transition mg:relative mg:h-4 mg:w-full mg:touch-none',
+    'mg:group/color-slider mg:relative mg:h-4 mg:w-full mg:touch-none mg:motion-safe:transition',
     'mg:select-none',
   ],
   {
@@ -150,10 +150,10 @@ export const colorSliderTrack = cva(
 /** Recipe of `mgColorSliderThumb` */
 export const colorSliderThumb = cva(
   [
-    'mg:group/color-slider-thumb mg:outline-none mg:focus-visible:ring-3 mg:data-focus-visible:ring-3 mg:focus-visible:ring-neutral-400/50',
-    'mg:data-focus-visible:ring-neutral-400/50 mg:absolute mg:top-1/2 mg:bg-transparent',
-    'mg:size-4 mg:rounded-full mg:border-2 mg:shadow-md mg:transform-[translate(-50%,-50%)]',
-    'mg:before:content-none mg:before:absolute mg:before:top-1/2 mg:before:left-1/2 mg:before:size-11',
+    'mg:group/color-slider-thumb mg:outline-none mg:focus-visible:ring-3 mg:focus-visible:ring-neutral-400/50 mg:data-focus-visible:ring-3',
+    'mg:absolute mg:top-1/2 mg:bg-transparent mg:data-focus-visible:ring-neutral-400/50',
+    'mg:size-4 mg:transform-[translate(-50%,-50%)] mg:rounded-full mg:border-2 mg:shadow-md',
+    'mg:before:absolute mg:before:top-1/2 mg:before:left-1/2 mg:before:size-11 mg:before:content-none',
   ],
   {
     variants: {
@@ -195,11 +195,11 @@ export const colorWheel = cva(
 /** Recipe of `mgColorWheelThumb` */
 export const colorWheelThumb = cva(
   [
-    'mg:group/color-wheel-thumb mg:outline-none mg:focus-visible:ring-3 mg:data-focus-visible:ring-3 mg:focus-visible:ring-neutral-400/50',
-    'mg:data-focus-visible:ring-neutral-400/50 mg:absolute mg:top-1/2 mg:left-1/2',
-    'mg:bg-transparent mg:-m-2.25 mg:size-4.5 mg:rounded-full mg:border-2 mg:shadow-md',
+    'mg:group/color-wheel-thumb mg:outline-none mg:focus-visible:ring-3 mg:focus-visible:ring-neutral-400/50 mg:data-focus-visible:ring-3',
+    'mg:absolute mg:top-1/2 mg:left-1/2 mg:data-focus-visible:ring-neutral-400/50',
+    'mg:-m-2.25 mg:size-4.5 mg:rounded-full mg:border-2 mg:bg-transparent mg:shadow-md',
     'mg:transform-[rotate(var(--ngp-color-wheel-hue))_translateY(--spacing(-19.25))]',
-    'mg:before:content-none mg:before:absolute mg:before:top-1/2 mg:before:left-1/2 mg:before:size-11',
+    'mg:before:absolute mg:before:top-1/2 mg:before:left-1/2 mg:before:size-11 mg:before:content-none',
     'mg:before:transform-[translate(-50%,-50%)]',
   ],
   {
@@ -242,7 +242,7 @@ export const colorSwatch = cva(
 export const colorSwatchPicker = cva(
   [
     'mg:group/color-swatch-picker mg:flex mg:flex-wrap mg:items-center mg:justify-center mg:gap-3',
-    'mg:w-full mg:max-w-60 mg:p-3 mg:rounded-lg mg:data-[orientation=horizontal]:flex-row',
+    'mg:w-full mg:max-w-60 mg:rounded-lg mg:p-3 mg:data-[orientation=horizontal]:flex-row',
     'mg:data-[orientation=vertical]:flex-col',
   ],
   {

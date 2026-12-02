@@ -48,7 +48,7 @@ export const comboboxInput = cva(
 export const comboboxButton = cva(
   [
     'mg:group/combobox-button mg:inline-flex mg:h-full mg:items-center mg:justify-between mg:gap-1.5 mg:border-none',
-    'mg:bg-transparent mg:outline-none mg:[&:only-child]:w-full mg:[&_ng-icon]:[--ng-icon__color:var(--mg-color-neutral-500)]',
+    'mg:bg-transparent mg:outline-none mg:[&_ng-icon]:[--ng-icon__color:var(--mg-color-neutral-500)] mg:[&:only-child]:w-full',
   ],
   {
     variants: {
@@ -71,8 +71,8 @@ export const comboboxDropdown = cva(
     'mg:group/combobox-dropdown mg:absolute mg:z-1001 mg:mt-1 mg:box-border mg:max-h-60 mg:w-(--ngp-combobox-width)',
     'mg:min-w-fit mg:overflow-y-auto mg:rounded-lg mg:p-1 mg:text-sm mg:shadow-md mg:ring-1',
     'mg:bg-white mg:text-neutral-900 mg:dark:bg-neutral-900 mg:dark:text-neutral-100',
-    'mg:data-enter:animate-show mg:data-enter:[--mg-show-y:--spacing(-2)] mg:data-enter:[--mg-show-scale:0.95]',
-    'mg:data-exit:animate-hide mg:data-exit:[--mg-show-y:--spacing(-2)] mg:data-exit:[--mg-show-scale:0.95]',
+    'mg:data-enter:animate-show mg:data-enter:[--mg-show-scale:0.95] mg:data-enter:[--mg-show-y:--spacing(-2)]',
+    'mg:data-exit:animate-hide mg:data-exit:[--mg-show-scale:0.95] mg:data-exit:[--mg-show-y:--spacing(-2)]',
   ],
   {
     variants: {
@@ -99,37 +99,37 @@ export const comboboxOption = cva(
     variants: {
       variant: {
         default: [
-          'mg:data-hover:bg-neutral-100 mg:data-active:bg-neutral-100 mg:data-selected:font-medium',
-          'mg:dark:data-hover:bg-neutral-800 mg:dark:data-active:bg-neutral-800',
+          'mg:data-active:bg-neutral-100 mg:data-hover:bg-neutral-100 mg:data-selected:font-medium',
+          'mg:dark:data-active:bg-neutral-800 mg:dark:data-hover:bg-neutral-800',
         ],
         primary: [
-          'mg:data-hover:bg-sky-500/10 mg:data-active:bg-sky-500/10 mg:data-selected:font-medium',
-          'mg:data-selected:text-sky-700 mg:dark:data-hover:bg-sky-500/20 mg:dark:data-active:bg-sky-500/20',
+          'mg:data-active:bg-sky-500/10 mg:data-hover:bg-sky-500/10 mg:data-selected:font-medium',
+          'mg:data-selected:text-sky-700 mg:dark:data-active:bg-sky-500/20 mg:dark:data-hover:bg-sky-500/20',
           'mg:dark:data-selected:text-sky-300',
         ],
         accent: [
-          'mg:data-hover:bg-emerald-500/10 mg:data-active:bg-emerald-500/10 mg:data-selected:font-medium',
-          'mg:data-selected:text-emerald-700 mg:dark:data-hover:bg-emerald-500/20 mg:dark:data-active:bg-emerald-500/20',
+          'mg:data-active:bg-emerald-500/10 mg:data-hover:bg-emerald-500/10 mg:data-selected:font-medium',
+          'mg:data-selected:text-emerald-700 mg:dark:data-active:bg-emerald-500/20 mg:dark:data-hover:bg-emerald-500/20',
           'mg:dark:data-selected:text-emerald-300',
         ],
         info: [
-          'mg:data-hover:bg-blue-500/10 mg:data-active:bg-blue-500/10 mg:data-selected:font-medium',
-          'mg:data-selected:text-blue-700 mg:dark:data-hover:bg-blue-500/20 mg:dark:data-active:bg-blue-500/20',
+          'mg:data-active:bg-blue-500/10 mg:data-hover:bg-blue-500/10 mg:data-selected:font-medium',
+          'mg:data-selected:text-blue-700 mg:dark:data-active:bg-blue-500/20 mg:dark:data-hover:bg-blue-500/20',
           'mg:dark:data-selected:text-blue-300',
         ],
         success: [
-          'mg:data-hover:bg-green-500/10 mg:data-active:bg-green-500/10 mg:data-selected:font-medium',
-          'mg:data-selected:text-green-700 mg:dark:data-hover:bg-green-500/20 mg:dark:data-active:bg-green-500/20',
+          'mg:data-active:bg-green-500/10 mg:data-hover:bg-green-500/10 mg:data-selected:font-medium',
+          'mg:data-selected:text-green-700 mg:dark:data-active:bg-green-500/20 mg:dark:data-hover:bg-green-500/20',
           'mg:dark:data-selected:text-green-300',
         ],
         warning: [
-          'mg:data-hover:bg-yellow-500/10 mg:data-active:bg-yellow-500/10 mg:data-selected:font-medium',
-          'mg:data-selected:text-yellow-700 mg:dark:data-hover:bg-yellow-500/20 mg:dark:data-active:bg-yellow-500/20',
+          'mg:data-active:bg-yellow-500/10 mg:data-hover:bg-yellow-500/10 mg:data-selected:font-medium',
+          'mg:data-selected:text-yellow-700 mg:dark:data-active:bg-yellow-500/20 mg:dark:data-hover:bg-yellow-500/20',
           'mg:dark:data-selected:text-yellow-300',
         ],
         danger: [
-          'mg:data-hover:bg-red-500/10 mg:data-active:bg-red-500/10 mg:data-selected:font-medium',
-          'mg:data-selected:text-red-700 mg:dark:data-hover:bg-red-500/20 mg:dark:data-active:bg-red-500/20',
+          'mg:data-active:bg-red-500/10 mg:data-hover:bg-red-500/10 mg:data-selected:font-medium',
+          'mg:data-selected:text-red-700 mg:dark:data-active:bg-red-500/20 mg:dark:data-hover:bg-red-500/20',
           'mg:dark:data-selected:text-red-300',
         ],
       },

@@ -7,5 +7,5 @@ export const password = cva(
 
 /** Recipe of `mgPasswordToggle`: placed at the end of the input */
 export const passwordToggle = cva(
-  'mg:group/password-toggle mg:absolute mg:inset-y-0.5 mg:end-0.5 mg:h-auto! mg:w-7 mg:px-0! mg:rounded-md!'
+  'mg:group/password-toggle mg:absolute mg:inset-y-0.5 mg:end-0.5 mg:h-auto! mg:w-7 mg:rounded-md! mg:px-0!'
 );
