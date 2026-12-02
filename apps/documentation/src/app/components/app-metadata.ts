@@ -24,12 +24,12 @@ import {
       </h3>
 
       @if (directive.description) {
-        <p class="mb-3 text-sm text-black/70 dark:text-white/70">{{ directive.description }}</p>
+        <p class="mb-3 text-sm text-ink/70">{{ directive.description }}</p>
       }
 
-      <div class="mb-4 overflow-x-auto rounded-lg ring-1 ring-black/10 dark:ring-white/15">
+      <div class="mb-4 overflow-x-auto rounded-lg ring-1 ring-line">
         <table class="w-full text-left text-sm">
-          <thead class="bg-black/3 text-xs text-black/60 dark:bg-white/5 dark:text-white/60">
+          <thead class="bg-ink/3 text-xs text-ink/60">
             <tr>
               <th class="w-1/3 px-3 py-2 font-medium">Selector</th>
               <th class="w-1/3 px-3 py-2 font-medium">Export as</th>
@@ -57,9 +57,9 @@ import {
       </div>
 
       @if (directive.inputs.length > 0) {
-        <div class="mb-4 overflow-x-auto rounded-lg ring-1 ring-black/10 dark:ring-white/15">
+        <div class="mb-4 overflow-x-auto rounded-lg ring-1 ring-line">
           <table class="w-full text-left text-sm">
-            <thead class="bg-black/3 text-xs text-black/60 dark:bg-white/5 dark:text-white/60">
+            <thead class="bg-ink/3 text-xs text-ink/60">
               <tr>
                 <th class="px-3 py-2 font-medium">Input</th>
                 <th class="px-3 py-2 font-medium">Type</th>
@@ -67,7 +67,7 @@ import {
                 <th class="px-3 py-2 font-medium">Description</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-black/10 dark:divide-white/15">
+            <tbody class="divide-y divide-line">
               @for (item of directive.inputs; track item.name) {
                 <tr class="align-top">
                   <td class="px-3 py-2 whitespace-nowrap">
@@ -77,14 +77,14 @@ import {
                     }
                   </td>
                   <td class="px-3 py-2">
-                    <code class="text-xs text-black/70 dark:text-white/70">{{
+                    <code class="text-xs text-ink/70">{{
                       item.values ? item.values.join(' | ') : item.type
                     }}</code>
                   </td>
                   <td class="px-3 py-2 whitespace-nowrap">
                     <code class="text-xs">{{ item.defaultValue ?? '-' }}</code>
                   </td>
-                  <td class="px-3 py-2 text-black/70 dark:text-white/70">
+                  <td class="px-3 py-2 text-ink/70">
                     @if (item.deprecated) {
                       <p class="text-amber-700 dark:text-amber-300">
                         Deprecated: {{ item.deprecated }}
@@ -92,7 +92,7 @@ import {
                     }
                     <p class="whitespace-pre-line">{{ item.description }}</p>
                     @if (item.forwardedFrom) {
-                      <p class="mt-1 text-xs text-black/50 dark:text-white/50">
+                      <p class="mt-1 text-xs text-ink/50">
                         From <code>{{ item.forwardedFrom }}</code>
                       </p>
                     }
@@ -105,28 +105,28 @@ import {
       }
 
       @if (directive.outputs.length > 0) {
-        <div class="mb-4 overflow-x-auto rounded-lg ring-1 ring-black/10 dark:ring-white/15">
+        <div class="mb-4 overflow-x-auto rounded-lg ring-1 ring-line">
           <table class="w-full text-left text-sm">
-            <thead class="bg-black/3 text-xs text-black/60 dark:bg-white/5 dark:text-white/60">
+            <thead class="bg-ink/3 text-xs text-ink/60">
               <tr>
                 <th class="px-3 py-2 font-medium">Output</th>
                 <th class="px-3 py-2 font-medium">Type</th>
                 <th class="px-3 py-2 font-medium">Description</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-black/10 dark:divide-white/15">
+            <tbody class="divide-y divide-line">
               @for (item of directive.outputs; track item.name) {
                 <tr class="align-top">
                   <td class="px-3 py-2 whitespace-nowrap">
                     <code>{{ item.name }}</code>
                   </td>
                   <td class="px-3 py-2">
-                    <code class="text-xs text-black/70 dark:text-white/70">{{ item.type }}</code>
+                    <code class="text-xs text-ink/70">{{ item.type }}</code>
                   </td>
-                  <td class="px-3 py-2 text-black/70 dark:text-white/70">
+                  <td class="px-3 py-2 text-ink/70">
                     <p class="whitespace-pre-line">{{ item.description }}</p>
                     @if (item.forwardedFrom) {
-                      <p class="mt-1 text-xs text-black/50 dark:text-white/50">
+                      <p class="mt-1 text-xs text-ink/50">
                         From <code>{{ item.forwardedFrom }}</code>
                       </p>
                     }
@@ -140,7 +140,7 @@ import {
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'not-prose block text-black dark:text-white' },
+  host: { class: 'not-prose block text-ink' },
 })
 export class AppMetadata {
   private readonly _elementRef = inject<ElementRef<HTMLElement>>(ElementRef);

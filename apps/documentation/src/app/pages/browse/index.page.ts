@@ -26,7 +26,7 @@ import { RouterLink } from '@angular/router';
       <div class="flex flex-wrap items-center gap-2">
         <div class="relative basis-full sm:flex-1 sm:basis-auto">
           <ng-icon
-            class="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-black/40 dark:text-white/40"
+            class="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-ink/40"
             name="heroMagnifyingGlass" />
           <input
             class="w-full pl-8"
@@ -38,7 +38,7 @@ import { RouterLink } from '@angular/router';
             (input)="query.set($any($event.target).value)" />
         </div>
         <div
-          class="flex items-center gap-1 rounded-lg p-0.5 ring-1 ring-black/10 dark:ring-white/15"
+          class="flex items-center gap-1 rounded-lg p-0.5 ring-1 ring-line"
           role="group"
           aria-label="Filter by package">
           @for (option of packageOptions; track option.value) {
@@ -69,18 +69,17 @@ import { RouterLink } from '@angular/router';
         [class.light]="gridTheme() === 'light'">
         @for (component of filteredComponents(); track component.slug) {
           <a
-            class="group flex flex-col overflow-hidden rounded-xl bg-white text-black ring-1 ring-black/10 transition hover:ring-black/30 dark:bg-black dark:text-white dark:ring-white/15 dark:hover:ring-white/40"
+            class="group flex flex-col overflow-hidden rounded-xl bg-surface text-ink ring-1 ring-line transition hover:ring-ink/30"
             [routerLink]="['/browse', component.slug]">
             <app-thumbnail
               class="h-44"
               [name]="component.slug" />
-            <span
-              class="border-t border-black/10 px-3 py-2 text-sm font-medium dark:border-white/15">
+            <span class="border-t border-line px-3 py-2 text-sm font-medium">
               {{ component.name }}
             </span>
           </a>
         } @empty {
-          <p class="col-span-full py-12 text-center text-sm text-black/60 dark:text-white/60">
+          <p class="col-span-full py-12 text-center text-sm text-ink/60">
             No component matches your search.
           </p>
         }

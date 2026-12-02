@@ -24,12 +24,12 @@ interface Heading {
   selector: 'app-quick-links',
   template: `
     @if (links().length > 0) {
-      <p class="mb-2 text-sm font-medium text-black dark:text-white">On this page</p>
-      <ul class="flex flex-col gap-px border-l border-black/10 dark:border-white/15">
+      <p class="mb-2 text-sm font-medium text-ink">On this page</p>
+      <ul class="flex flex-col gap-px border-l border-line">
         @for (link of links(); track link.id) {
           <li>
             <a
-              class="-ml-px block truncate border-l border-transparent py-1 text-sm text-black/60 transition-colors hover:border-black/40 hover:text-black dark:text-white/60 dark:hover:border-white/40 dark:hover:text-white"
+              class="-ml-px block truncate border-l border-transparent py-1 text-sm text-ink/60 transition-colors hover:border-ink/40 hover:text-ink"
               [class]="link.level === 3 ? 'pl-6' : 'pl-3'"
               [href]="'#' + link.id"
               (click)="scrollTo($event, link.id)">

@@ -29,26 +29,21 @@ import { codeToHtml } from 'shiki';
       <div class="flex items-center justify-between gap-x-2">
         <div class="flex items-center gap-x-2">
           <!-- Preview/Source Toggle -->
-          <div
-            class="rounded-lg border border-black/10 bg-black/5 p-0.5 leading-6 transition-colors dark:border-white/15 dark:bg-white/10">
+          <div class="rounded-lg border border-line bg-ink/5 p-0.5 leading-6 transition-colors">
             <button
-              class="w-16 rounded-md border-black/10 px-2 py-1.5 text-xs font-medium outline-hidden transition-colors hover:cursor-pointer dark:border-white/15"
+              class="w-16 rounded-md border-line px-2 py-1.5 text-xs font-medium outline-hidden transition-colors hover:cursor-pointer"
               [ngClass]="{
-                'border bg-white text-black shadow-xs dark:bg-black dark:text-white':
-                  mode() === 'preview',
-                'text-black/75 hover:text-black dark:text-white/75 dark:hover:text-white':
-                  mode() !== 'preview',
+                'border border-line bg-page text-ink shadow-xs': mode() === 'preview',
+                'text-ink/75 hover:text-ink': mode() !== 'preview',
               }"
               (click)="mode.set('preview')">
               Preview
             </button>
             <button
-              class="w-16 rounded-md border-black/10 px-2 py-1.5 text-xs font-medium outline-hidden transition-colors hover:cursor-pointer dark:border-white/15"
+              class="w-16 rounded-md border-line px-2 py-1.5 text-xs font-medium outline-hidden transition-colors hover:cursor-pointer"
               [ngClass]="{
-                'border bg-white text-black shadow-xs dark:bg-black dark:text-white':
-                  mode() === 'source',
-                'text-black/75 hover:text-black dark:text-white/75 dark:hover:text-white':
-                  mode() !== 'source',
+                'border border-line bg-page text-ink shadow-xs': mode() === 'source',
+                'text-ink/75 hover:text-ink': mode() !== 'source',
               }"
               (click)="mode.set('source')">
               Source
@@ -71,7 +66,7 @@ import { codeToHtml } from 'shiki';
       <div class="mt-2 w-full flex-1">
         @if (mode() === 'preview') {
           <div
-            class="not-prose flex h-full min-h-70 w-full items-center justify-center rounded-xl border border-black/10 bg-white p-8 text-black transition-colors *:contents dark:border-white/15 dark:bg-black dark:text-white">
+            class="not-prose flex h-full min-h-70 w-full items-center justify-center rounded-xl border border-line bg-surface p-8 text-ink transition-colors *:contents">
             <ng-container [ngComponentOutlet]="preview()" />
           </div>
         }

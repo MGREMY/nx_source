@@ -11,16 +11,16 @@ interface PaletteColor {
 @Component({
   selector: 'app-palette',
   template: `
-    <div class="overflow-x-auto rounded-lg ring-1 ring-black/10 dark:ring-white/15">
+    <div class="overflow-x-auto rounded-lg ring-1 ring-line">
       <table class="w-full text-left text-sm">
-        <thead class="bg-black/3 text-xs text-black/60 dark:bg-white/5 dark:text-white/60">
+        <thead class="bg-ink/3 text-xs text-ink/60">
           <tr>
             <th class="px-3 py-2 font-medium">Variant</th>
             <th class="px-3 py-2 font-medium">Color</th>
             <th class="px-3 py-2 font-medium">Shades</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-black/10 dark:divide-white/15">
+        <tbody class="divide-y divide-line">
           @for (color of colors; track color.variant) {
             <tr>
               <td class="px-3 py-2">
@@ -34,11 +34,9 @@ interface PaletteColor {
                   @for (shade of color.shades; track shade.shade) {
                     <div class="flex flex-col items-center gap-1">
                       <span
-                        class="size-8 rounded-md ring-1 ring-black/10 ring-inset dark:ring-white/15"
+                        class="size-8 rounded-md ring-1 ring-line ring-inset"
                         [class]="shade.class"></span>
-                      <span class="font-mono text-xs text-black/60 dark:text-white/60">{{
-                        shade.shade
-                      }}</span>
+                      <span class="font-mono text-xs text-ink/60">{{ shade.shade }}</span>
                     </div>
                   }
                 </div>
@@ -50,7 +48,7 @@ interface PaletteColor {
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'not-prose block text-black dark:text-white' },
+  host: { class: 'not-prose block text-ink' },
 })
 export class AppPalette {
   protected readonly colors: PaletteColor[] = [

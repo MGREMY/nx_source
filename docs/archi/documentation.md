@@ -22,6 +22,11 @@ the right ("On this page"). The grid takes the whole width.
 The site uses the libraries it documents: the chrome is built with `mg*` components, and
 `src/mg.css` imports the CSS of `@mgremy/styles` from its sources.
 
+The colors of the site are its own "ink" palette (`src/styles.css`), distinct from the neutral grays
+of the components so that their colors and contrasts stay readable: `page` (background), `ink`
+(text, with its opacities: `text-ink/70`), `surface` (code blocks and previews) and `line`
+(borders). They flip with the theme, so the chrome needs no `dark:` variant.
+
 ## Pages
 
 Front matter of a page:

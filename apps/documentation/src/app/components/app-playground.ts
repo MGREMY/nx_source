@@ -52,10 +52,10 @@ import { codeToHtml } from 'shiki';
     MgSwitchThumb,
   ],
   template: `
-    <div class="overflow-hidden rounded-xl ring-1 ring-black/10 dark:ring-white/15">
+    <div class="overflow-hidden rounded-xl ring-1 ring-line">
       <div class="flex flex-col md:flex-row">
         <div
-          class="relative flex min-h-72 min-w-0 flex-1 items-center justify-center bg-white p-10 text-black dark:bg-black dark:text-white"
+          class="relative flex min-h-72 min-w-0 flex-1 items-center justify-center bg-surface p-10 text-ink"
           [class.dark]="previewTheme() === 'dark'"
           [class.light]="previewTheme() === 'light'">
           <div class="absolute top-2 right-2 flex gap-1">
@@ -89,11 +89,11 @@ import { codeToHtml } from 'shiki';
 
         @if (controls().length > 0) {
           <div
-            class="flex w-full shrink-0 flex-col gap-4 border-t border-black/10 p-4 md:w-60 md:border-t-0 md:border-l dark:border-white/15">
+            class="flex w-full shrink-0 flex-col gap-4 border-t border-line p-4 md:w-60 md:border-t-0 md:border-l">
             @for (control of controls(); track control.name) {
               <div class="flex flex-col gap-1.5">
                 <span
-                  class="font-mono text-xs text-black/60 dark:text-white/60"
+                  class="font-mono text-xs text-ink/60"
                   [id]="'playground-' + name() + '-' + control.name">
                   {{ control.name }}
                 </span>
@@ -149,7 +149,7 @@ import { codeToHtml } from 'shiki';
 
       @if (code()) {
         <div
-          class="border-t border-black/10 text-sm *:m-0! *:overflow-x-auto *:rounded-none! *:p-4! dark:border-white/15"
+          class="border-t border-line text-sm *:m-0! *:overflow-x-auto *:rounded-none! *:p-4!"
           [innerHTML]="code()"></div>
       }
     </div>

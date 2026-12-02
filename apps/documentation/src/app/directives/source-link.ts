@@ -145,7 +145,7 @@ export class SourceLink implements AfterViewInit {
     this._renderer.setAttribute(
       anchor,
       'class',
-      'inline-flex items-center justify-center w-7 h-7 text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white [&>svg]:w-5 [&>svg]:h-5'
+      'inline-flex items-center justify-center w-7 h-7 text-ink/50 hover:text-ink [&>svg]:w-5 [&>svg]:h-5'
     );
 
     // Add code icon from ng-icons
@@ -173,7 +173,7 @@ export class SourceLink implements AfterViewInit {
     this._renderer.setAttribute(
       anchor,
       'class',
-      'inline-flex items-center justify-center w-7 h-7 text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white [&>svg]:w-5 [&>svg]:h-5'
+      'inline-flex items-center justify-center w-7 h-7 text-ink/50 hover:text-ink [&>svg]:w-5 [&>svg]:h-5'
     );
 
     // Add code icon from ng-icons

@@ -16,20 +16,45 @@
 
 @theme inline {
   --default-font-family: 'roboto';
+
+  /* Colors of the site (not of the components): they flip with the theme, so no dark: variant is needed */
+  --color-page: var(--doc-page);
+  --color-ink: var(--doc-ink);
+  --color-surface: var(--doc-surface);
+  --color-line: var(--doc-line);
+}
+
+/*
+ * "Ink" palette: blue-tinted paper and navy ink, distinct from the neutral grays of the components so that their
+ * colors and contrasts stay readable. The surface sets the code blocks and the previews apart from the page.
+ */
+:root,
+.light {
+  --doc-page: #eef2f6;
+  --doc-ink: #14213d;
+  --doc-surface: #e2e8f0;
+  --doc-line: color-mix(in srgb, var(--doc-ink) 12%, transparent);
+}
+
+.dark {
+  --doc-page: #0d1526;
+  --doc-ink: #dbe3f0;
+  --doc-surface: #152039;
+  --doc-line: color-mix(in srgb, var(--doc-ink) 14%, transparent);
 }
 
 @layer base {
-  @apply **:scrollbar-thumb-black/40 dark:**:scrollbar-thumb-white/40;
+  @apply **:scrollbar-thumb-ink/40;
 
   .prose {
     @apply transition-colors;
   }
 
   .prose .heading-anchor {
-    @apply ml-2 inline-flex text-black/50! transition-colors dark:text-white/50!;
+    @apply ml-2 inline-flex text-ink/50! transition-colors;
 
     @variant hover {
-      @apply text-black! dark:text-white!;
+      @apply text-ink!;
     }
   }
 
@@ -44,11 +69,7 @@
 
   /* Code highlighted with the light and dark themes of shiki: the dark one is in the --shiki-dark* variables */
   .shiki {
-    background-color: color-mix(
-      in srgb,
-      light-dark(#fff, #000),
-      light-dark(#000, #fff) 2%
-    ) !important;
+    background-color: var(--color-surface) !important;
   }
 
   .dark .shiki,
@@ -61,45 +82,25 @@
 }
 
 /*
- * Black and white documentation: replaces the colors (gray) of the typography plugin. Outside any layer, as the
- * plugin styles are in the utilities layer.
+ * Ink documentation: replaces the colors (gray) of the typography plugin. Outside any layer, as the plugin styles are
+ * in the utilities layer. The variables flip with the theme, so one rule covers both modes.
  */
 .prose {
-  --tw-prose-body: var(--color-black);
-  --tw-prose-headings: var(--color-black);
-  --tw-prose-lead: var(--color-black);
-  --tw-prose-links: var(--color-black);
-  --tw-prose-bold: var(--color-black);
-  --tw-prose-counters: var(--color-black);
-  --tw-prose-bullets: var(--color-black);
-  --tw-prose-quotes: var(--color-black);
-  --tw-prose-captions: var(--color-black);
-  --tw-prose-kbd: var(--color-black);
-  --tw-prose-code: var(--color-black);
-  --tw-prose-pre-code: var(--color-black);
-  --tw-prose-hr: --alpha(var(--color-black) / 10%);
-  --tw-prose-quote-borders: --alpha(var(--color-black) / 10%);
-  --tw-prose-th-borders: --alpha(var(--color-black) / 10%);
-  --tw-prose-td-borders: --alpha(var(--color-black) / 10%);
-  --tw-prose-pre-bg: var(--color-white);
-}
-
-.dark .prose {
-  --tw-prose-body: var(--color-white);
-  --tw-prose-headings: var(--color-white);
-  --tw-prose-lead: var(--color-white);
-  --tw-prose-links: var(--color-white);
-  --tw-prose-bold: var(--color-white);
-  --tw-prose-counters: var(--color-white);
-  --tw-prose-bullets: var(--color-white);
-  --tw-prose-quotes: var(--color-white);
-  --tw-prose-captions: var(--color-white);
-  --tw-prose-kbd: var(--color-white);
-  --tw-prose-code: var(--color-white);
-  --tw-prose-pre-code: var(--color-white);
-  --tw-prose-hr: --alpha(var(--color-white) / 15%);
-  --tw-prose-quote-borders: --alpha(var(--color-white) / 15%);
-  --tw-prose-th-borders: --alpha(var(--color-white) / 15%);
-  --tw-prose-td-borders: --alpha(var(--color-white) / 15%);
-  --tw-prose-pre-bg: var(--color-black);
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-lead: var(--color-ink);
+  --tw-prose-links: var(--color-ink);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-counters: var(--color-ink);
+  --tw-prose-bullets: var(--color-ink);
+  --tw-prose-quotes: var(--color-ink);
+  --tw-prose-captions: var(--color-ink);
+  --tw-prose-kbd: var(--color-ink);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-pre-code: var(--color-ink);
+  --tw-prose-hr: var(--color-line);
+  --tw-prose-quote-borders: var(--color-line);
+  --tw-prose-th-borders: var(--color-line);
+  --tw-prose-td-borders: var(--color-line);
+  --tw-prose-pre-bg: var(--color-surface);
 }

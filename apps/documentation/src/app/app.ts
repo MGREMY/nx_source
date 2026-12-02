@@ -24,7 +24,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   template: `
     <header class="sticky top-0 z-50">
       <nav
-        class="py-3"
+        class="border-line bg-page py-3"
         mgNavbar>
         <a
           class="font-semibold"

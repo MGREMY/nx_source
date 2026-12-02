@@ -32,7 +32,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
     <div class="mx-auto flex w-full max-w-screen-2xl">
       @if (!wide()) {
         <aside
-          class="sticky top-14 hidden h-[calc(100dvh-(--spacing(14)))] w-64 shrink-0 overflow-y-auto border-r border-black/10 px-4 py-8 lg:block dark:border-white/15">
+          class="sticky top-14 hidden h-[calc(100dvh-(--spacing(14)))] w-64 shrink-0 overflow-y-auto border-r border-line px-4 py-8 lg:block">
           <app-sidebar [sections]="sections()" />
         </aside>
       }
@@ -57,11 +57,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
           appHeadingAnchor
           appSourceLink
           #headingAnchor="appHeadingAnchor"
-          [class]="
-            wide()
-              ? 'mx-auto w-full max-w-7xl'
-              : 'mx-auto prose prose-sm max-w-3xl dark:prose-invert'
-          "
+          [class]="wide() ? 'mx-auto w-full max-w-7xl' : 'mx-auto prose prose-sm max-w-3xl'"
           (examplesLoaded)="quickLinks.updateLinks(); headingAnchor.updateAnchors()"
           (metadatasLoaded)="quickLinks.updateLinks(); headingAnchor.updateAnchors()">
           <ng-content />
