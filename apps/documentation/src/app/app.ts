@@ -1,8 +1,9 @@
 import { THEME_SERVICE } from '@mgremy/core';
+import { MgNavbar, MgNavbarContent, MgNavbarItem } from '@mgremy/ng-primitives-extended/navbar';
 import { MgButton } from '@mgremy/ng-primitives/button';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { heroMoon, heroSun } from '@ng-icons/heroicons/outline';
+import { heroBars3, heroMoon, heroSun } from '@ng-icons/heroicons/outline';
 import { octMarkGithub } from '@ng-icons/octicons';
 
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
@@ -10,33 +11,46 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, MgButton, NgIcon],
+  imports: [
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    MgButton,
+    MgNavbar,
+    MgNavbarContent,
+    MgNavbarItem,
+    NgIcon,
+  ],
   template: `
-    <header
-      class="sticky top-0 z-50 border-b border-black/10 bg-white/80 backdrop-blur-sm dark:border-white/15 dark:bg-black/80">
-      <div class="mx-auto flex h-14 max-w-screen-2xl items-center gap-4 px-6">
+    <header class="sticky top-0 z-50">
+      <nav
+        class="py-3"
+        mgNavbar>
         <a
-          class="mr-2 font-semibold"
+          class="font-semibold"
           routerLink="/">
           &#64;mgremy
         </a>
 
-        <nav class="flex items-center gap-1">
-          @for (link of links; track link.path) {
-            <a
-              class="aria-[current=page]:bg-black/5 aria-[current=page]:text-black dark:aria-[current=page]:bg-white/10 dark:aria-[current=page]:text-white"
-              mgButton
-              variant="ghost"
-              size="sm"
-              [routerLink]="link.path"
-              routerLinkActive
-              ariaCurrentWhenActive="page">
-              {{ link.label }}
-            </a>
-          }
-        </nav>
+        <div
+          mgNavbarContent
+          #navbarContent="mgNavbarContent">
+          <ul>
+            @for (link of links; track link.path) {
+              <li>
+                <a
+                  mgNavbarItem
+                  [routerLink]="link.path"
+                  routerLinkActive
+                  ariaCurrentWhenActive="page">
+                  {{ link.label }}
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
 
-        <div class="ml-auto flex items-center gap-1">
+        <div class="ml-auto flex items-center gap-1 md:ml-0">
           <a
             mgButton
             variant="ghost"
@@ -55,13 +69,23 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
             (click)="toggleTheme()">
             <ng-icon [name]="theme() === 'dark' ? 'heroSun' : 'heroMoon'" />
           </button>
+          <button
+            class="md:hidden!"
+            mgButton
+            variant="ghost"
+            size="sm"
+            aria-label="Toggle the navigation"
+            [attr.aria-expanded]="navbarContent.isOpen()"
+            (click)="navbarContent.toggle()">
+            <ng-icon name="heroBars3" />
+          </button>
         </div>
-      </div>
+      </nav>
     </header>
 
     <router-outlet />
   `,
-  providers: [provideIcons({ heroSun, heroMoon, octMarkGithub })],
+  providers: [provideIcons({ heroBars3, heroSun, heroMoon, octMarkGithub })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block min-h-screen' },
 })

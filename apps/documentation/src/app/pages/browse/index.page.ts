@@ -23,8 +23,8 @@ import { RouterLink } from '@angular/router';
   imports: [AppThumbnail, MgButton, MgInput, NgIcon, RouterLink],
   template: `
     <div class="flex flex-col gap-6">
-      <div class="flex items-center gap-2">
-        <div class="relative flex-1">
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="relative basis-full sm:flex-1 sm:basis-auto">
           <ng-icon
             class="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-black/40 dark:text-white/40"
             name="heroMagnifyingGlass" />
