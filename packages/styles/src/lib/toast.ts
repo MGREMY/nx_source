@@ -7,7 +7,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
  */
 export const toast = cva(
   [
-    'mg:group/toast mg:absolute mg:z-(--ngp-toast-z-index) mg:box-border mg:inline-flex mg:h-fit mg:w-87.5',
+    'mg:group/toast mg:absolute mg:z-(--ngp-toast-z-index) mg:box-border mg:inline-flex mg:h-fit mg:w-80 mg:md:w-96',
     'mg:touch-none mg:items-center mg:justify-between mg:gap-3 mg:rounded-lg mg:p-4 mg:text-sm mg:shadow-lg mg:ring-1',
     'mg:transform-(--mg-toast-y)',
     // Entry and exit
@@ -32,11 +32,11 @@ export const toast = cva(
     'mg:data-[expanded=false]:data-[front=false]:[--mg-toast-scale:calc(1-var(--ngp-toasts-before)*0.05)]',
     'mg:data-[expanded=false]:data-[front=false]:[--mg-toast-y:translateY(calc(var(--mg-toast-lift-amount)*var(--ngp-toasts-before)))_scale(var(--mg-toast-scale))]',
     // Swipe: follows the pointer and fades out from 45px to 100px
-    'mg:data-[swiping=true]:[transform:var(--mg-toast-y)_translateY(var(--ngp-toast-swipe-amount-y,0))_translateX(var(--ngp-toast-swipe-amount-x,0))]',
-    'mg:data-[swiping=true]:data-[swipe-direction=left]:[opacity:calc(1-clamp(0,((-1*var(--ngp-toast-swipe-x,0px))-45)/55,1))]',
-    'mg:data-[swiping=true]:data-[swipe-direction=right]:[opacity:calc(1-clamp(0,(var(--ngp-toast-swipe-x,0px)-45)/55,1))]',
-    'mg:data-[swiping=true]:data-[swipe-direction=top]:[opacity:calc(1-clamp(0,((-1*var(--ngp-toast-swipe-y,0px))-45)/55,1))]',
-    'mg:data-[swiping=true]:data-[swipe-direction=bottom]:[opacity:calc(1-clamp(0,(var(--ngp-toast-swipe-y,0px)-45)/55,1))]',
+    'mg:data-[swiping=true]:transform-[var(--mg-toast-y)_translateY(var(--ngp-toast-swipe-amount-y,0))_translateX(var(--ngp-toast-swipe-amount-x,0))]',
+    'mg:data-[swiping=true]:data-[swipe-direction=left]:opacity-[calc(1-clamp(0,((-1*var(--ngp-toast-swipe-x,0px))-45)/55,1))]',
+    'mg:data-[swiping=true]:data-[swipe-direction=right]:opacity-[calc(1-clamp(0,(var(--ngp-toast-swipe-x,0px)-45)/55,1))]',
+    'mg:data-[swiping=true]:data-[swipe-direction=top]:opacity-[calc(1-clamp(0,((-1*var(--ngp-toast-swipe-y,0px))-45)/55,1))]',
+    'mg:data-[swiping=true]:data-[swipe-direction=bottom]:opacity-[calc(1-clamp(0,(var(--ngp-toast-swipe-y,0px)-45)/55,1))]',
   ],
   {
     variants: {
