@@ -79,9 +79,12 @@ import { codeToHtml } from 'shiki';
             </button>
           </div>
 
-          @if (component(); as component) {
-            <ng-container *ngComponentOutlet="component; inputs: values()" />
-          }
+          <!-- The host of the component takes the whole width, so that the width of a w-full component does not follow its content -->
+          <div class="w-full *:flex *:justify-center">
+            @if (component(); as component) {
+              <ng-container *ngComponentOutlet="component; inputs: values()" />
+            }
+          </div>
         </div>
 
         @if (controls().length > 0) {
