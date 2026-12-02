@@ -11,8 +11,6 @@ import { heroCheck, heroClipboard } from '@ng-icons/heroicons/outline';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-const INSTALL = 'pnpm add @mgremy/ng-primitives @mgremy/styles';
-
 @Component({
   imports: [RouterLink, MgButton, MgSwitch, MgSwitchThumb, NgIcon, HomeSnippet, HomeEventForm],
   template: `
@@ -99,15 +97,15 @@ const INSTALL = 'pnpm add @mgremy/ng-primitives @mgremy/styles';
       </section>
 
       <section class="grid gap-12 md:grid-cols-2">
-        <div class="flex flex-col gap-5">
+        <div class="flex min-w-0 flex-col gap-5">
           <div class="flex flex-col gap-3">
             <h2 class="text-2xl font-semibold tracking-tight">The application around them</h2>
             <p class="text-ink/70">
               <a
                 class="font-medium text-ink underline underline-offset-4"
-                routerLink="/documentation/core">
-                &#64;mgremy/core
-              </a>
+                routerLink="/documentation/core"
+                >&#64;mgremy/core</a
+              >
               gives the services most applications need, each set up in
               <code class="text-ink">app.config.ts</code>.
             </p>
@@ -129,25 +127,21 @@ const INSTALL = 'pnpm add @mgremy/ng-primitives @mgremy/styles';
           </dl>
         </div>
 
-        <div class="flex flex-col gap-5">
+        <div class="flex min-w-0 flex-col gap-5">
           <div class="flex flex-col gap-3">
             <h2 class="text-2xl font-semibold tracking-tight">A new application, ready to run</h2>
             <p class="text-ink/70">
               The
               <a
                 class="font-medium text-ink underline underline-offset-4"
-                routerLink="/documentation/plugin/generator">
-                Nx generators
-              </a>
+                routerLink="/documentation/plugin/generator"
+                >Nx generators</a
+              >
               create a workspace and an application that already use every library.
             </p>
           </div>
           <pre
-            class="overflow-x-auto rounded-lg bg-surface px-4 py-3 font-mono text-sm ring-1 ring-line">
-            <code>
-              npx create-nx-workspace --preset=&#64;mgremy/plugin nx g &#64;mgremy/plugin:app
-            </code>
-          </pre>
+            class="overflow-x-auto rounded-lg bg-surface px-4 py-3 font-mono text-xs ring-1 ring-line sm:text-sm"><code><span class="block">npx create-nx-workspace --preset=&#64;mgremy/plugin</span><span class="block">nx g &#64;mgremy/plugin:app</span></code></pre>
           <ul class="flex list-disc flex-col gap-1.5 pl-5 text-sm text-ink/70 marker:text-ink/30">
             <li>The libraries, Tailwind and the configuration of every service</li>
             <li>Translations and a runtime configuration read at startup</li>
@@ -160,33 +154,35 @@ const INSTALL = 'pnpm add @mgremy/ng-primitives @mgremy/styles';
               class="font-medium text-ink underline underline-offset-4"
               href="https://github.com/MGREMY/my-app_back"
               target="_blank"
-              rel="noopener noreferrer">
-              my-app_back
-            </a>
+              rel="noopener noreferrer"
+              >my-app_back</a
+            >
             in front of the application.
           </p>
         </div>
       </section>
     </main>
 
-    <footer
-      class="mx-auto flex max-w-5xl flex-wrap justify-between gap-4 border-t border-line px-5 py-8 text-sm text-ink/60 sm:px-8">
-      <span>Apache License 2.0</span>
-      <div class="flex gap-5">
-        <a
-          class="hover:text-ink"
-          href="https://github.com/MGREMY/nx_source"
-          target="_blank"
-          rel="noopener noreferrer">
-          GitHub
-        </a>
-        <a
-          class="hover:text-ink"
-          href="https://www.npmjs.com/org/mgremy"
-          target="_blank"
-          rel="noopener noreferrer">
-          npm
-        </a>
+    <footer class="mx-auto max-w-5xl px-5 sm:px-8">
+      <div
+        class="flex flex-wrap justify-between gap-4 border-t border-line py-8 text-sm text-ink/60">
+        <span>Apache License 2.0</span>
+        <div class="flex gap-5">
+          <a
+            class="hover:text-ink"
+            href="https://github.com/MGREMY/nx_source"
+            target="_blank"
+            rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a
+            class="hover:text-ink"
+            href="https://www.npmjs.com/org/mgremy"
+            target="_blank"
+            rel="noopener noreferrer">
+            npm
+          </a>
+        </div>
       </div>
     </footer>
   `,
@@ -196,7 +192,7 @@ const INSTALL = 'pnpm add @mgremy/ng-primitives @mgremy/styles';
 export default class HomePage {
   private readonly _themeService = inject(THEME_SERVICE);
 
-  protected readonly install = INSTALL;
+  protected readonly install = 'pnpm add @mgremy/ng-primitives @mgremy/styles';
   protected readonly copied = signal(false);
   protected readonly opposite = signal(false);
   protected readonly oppositeTheme = computed(() =>
@@ -233,7 +229,7 @@ export default class HomePage {
   ];
 
   protected async copy(): Promise<void> {
-    await navigator.clipboard.writeText(INSTALL);
+    await navigator.clipboard.writeText(this.install);
     this.copied.set(true);
     setTimeout(() => this.copied.set(false), 2000);
   }
