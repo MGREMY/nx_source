@@ -48,8 +48,6 @@
   `data-focus-visible`, `data-open`, `data-selected`, `data-disabled`, `data-orientation`... A part
   ng-primitives gives no interaction to (the accordion trigger) uses the native `hover:`.
 - Combinations of variants (a drawer on the start side) use `compoundVariants`.
-- Variants: `variant` (`default`, `ghost` for the button, `primary`, `accent`, `info`, `success`,
-  `warning`, `danger`), `size` (`sm`, `md`, `lg`).
 - Prettier sorts the classes of every string given to `cva` against the library theme (override in
   `prettier.config.mjs`). In VS Code, the Tailwind CSS IntelliSense extension completes them
   (`.vscode/settings.json`: `cva` as a class function, `packages/styles/src/styles.css` as the
