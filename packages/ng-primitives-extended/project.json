@@ -12,7 +12,6 @@
     }
   },
   "tags": ["ui", "ng-primitives", "tailwind", "tailwindcss"],
-  "implicitDependencies": ["ng-primitives"],
   "targets": {
     "build": {
       "executor": "@nx/angular:package",

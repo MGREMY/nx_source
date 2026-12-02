@@ -1,6 +1,6 @@
 {
   "name": "@mgremy/ng-primitives",
-  "version": "0.23.1",
+  "version": "0.24.0",
   "homepage": "https://doc.mgremy.xyz/ng-primitives",
   "repository": {
     "url": "https://github.com/MGREMY/nx_source"
@@ -12,7 +12,7 @@
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
     "@angular/forms": "^22.0.0",
-    "@mgremy/styles": "^0.23.1",
+    "@mgremy/styles": "0.24.0",
     "ng-primitives": "^0.131.2",
     "rxjs": "^7.8.0"
   },

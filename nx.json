@@ -71,7 +71,9 @@
     "projectsRelationship": "fixed",
     "version": {
       "preVersionCommand": "pnpm exec nx run-many --target=build",
-      "conventionalCommits": true
+      "conventionalCommits": true,
+      "updateDependents": "always",
+      "applyPreidToDependents": true
     },
     "changelog": {
       "workspaceChangelog": {

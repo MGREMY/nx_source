@@ -5,7 +5,6 @@
   "prefix": "app",
   "sourceRoot": "apps/documentation/src",
   "tags": ["app"],
-  "implicitDependencies": ["ng-primitives", "ng-primitives-extended"],
   "targets": {
     "build": {
       "executor": "@analogjs/platform:vite",
