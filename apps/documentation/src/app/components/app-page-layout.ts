@@ -59,7 +59,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
           #headingAnchor="appHeadingAnchor"
           [class]="
             wide()
-              ? 'mx-auto w-full max-w-screen-xl'
+              ? 'mx-auto w-full max-w-7xl'
               : 'mx-auto prose prose-sm max-w-3xl dark:prose-invert'
           "
           (examplesLoaded)="quickLinks.updateLinks(); headingAnchor.updateAnchors()"
