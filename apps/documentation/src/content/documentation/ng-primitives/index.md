@@ -15,25 +15,35 @@ Every component can be tried in [Browse](/browse).
 ## Installation
 
 ```bash
-pnpm add @angular/cdk ng-primitives @mgremy/ng-primitives @mgremy/styles class-variance-authority
-pnpm add -D tailwindcss @tailwindcss/postcss postcss
+pnpm add @mgremy/ng-primitives @mgremy/styles
 ```
+
+The other dependencies (Angular CDK, ng-primitives, cva) are peer dependencies, installed by pnpm
+and npm. **@mgremy/styles** is listed because the application imports its CSS, and pnpm only lets an
+application import its own dependencies: add **ng-primitives** too if you import it directly.
 
 The extended components (loader, navbar, table) are in a separate package, see
 [Extended](/documentation/ng-primitives/extended).
 
 ## CSS
 
-Import Tailwind and the library CSS in the global stylesheet of the application:
+Import the library CSS in the global stylesheet of the application:
+
+```css
+@import '@mgremy/styles';
+```
+
+**@mgremy/styles** is plain CSS, already compiled: the application does not need Tailwind. Its
+classes are prefixed with `mg` (`mg:bg-neutral-100`), so they never collide with the application
+ones, and they are declared in the `components` layer: the styles of the application always win.
+
+The library does not reset the browser styles (no preflight): use the reset of your choice. With
+Tailwind, its preflight is that reset; import Tailwind before the library:
 
 ```css
 @import 'tailwindcss';
 @import '@mgremy/styles';
 ```
-
-**@mgremy/styles** is already compiled: the application does not need to scan the library sources
-(`@source`). Its classes are prefixed with `mg` (`mg:bg-neutral-100`), so they never collide with
-the application ones, and they are declared in the `components` layer, without any preflight.
 
 ## Usage
 

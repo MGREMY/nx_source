@@ -13,13 +13,12 @@ follow the same rules as **@mgremy/ng-primitives**: style options, config provid
 ## Installation
 
 ```bash
-pnpm add @mgremy/ng-primitives-extended
+pnpm add @mgremy/ng-primitives-extended @mgremy/styles
 ```
 
-It needs the same dependencies as [@mgremy/ng-primitives](/documentation/ng-primitives), and its
-styles are in the same CSS:
+Its styles are in the CSS of **@mgremy/styles**, set up as for
+[@mgremy/ng-primitives](/documentation/ng-primitives#css):
 
 ```css
-@import 'tailwindcss';
 @import '@mgremy/styles';
 ```

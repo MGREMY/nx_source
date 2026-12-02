@@ -10,35 +10,34 @@ It provides styled directives: their classes come from the recipes of `@mgremy/s
 Install the library by running this command in your project:
 
 ```bash
-npm i --save-dev ng-primitives @mgremy/ng-primitives @mgremy/ng-primitives-extended tailwindcss @tailwindcss/postcss
+npm i @mgremy/ng-primitives-extended @mgremy/styles
 ```
 
-Then import the CSS of the recipes once in your global css file (e.g `styles.css`), after Tailwind
-CSS if the application uses it (its classes then win over the library ones):
+The other dependencies (Angular CDK, ng-primitives, cva) are peer dependencies, installed by npm and
+pnpm. `@mgremy/styles` is listed because the application imports its CSS (pnpm only lets an
+application import its own dependencies).
+
+Then import the library CSS once in the global stylesheet (e.g. `styles.css`):
 
 ```css
-@import 'tailwindcss';
 @import '@mgremy/styles';
 ```
 
+It is plain CSS, already compiled: Tailwind is not needed. The library does not reset the browser
+styles: use the reset of your choice, or Tailwind (`@import 'tailwindcss';` before the library).
+
 ## Usage
 
-In your template, when you are using a primitive from `ng-primitives`, add the corresponding styling
-directive:
+Import a component from its entry point:
 
 ```typescript
-import { MgButton } from '@mgremy/ng-primitives/button';
-import { NgpButton } from 'ng-primitives/button';
+import { MgLoader } from '@mgremy/ng-primitives-extended/loader';
 
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [NgpButton, MgButton],
-  template: `<button
-    ngpButton
-    mgButton>
-    Default
-  </button>`,
+  imports: [MgLoader],
+  template: `<mg-loader />`,
 })
 export default class MyComponent {}
 ```

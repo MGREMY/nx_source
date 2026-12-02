@@ -44,16 +44,21 @@ of every service, and a page per component with a playground and its API.
 ### Components
 
 ```bash
-pnpm add @angular/cdk ng-primitives @mgremy/ng-primitives @mgremy/styles class-variance-authority
-pnpm add -D tailwindcss @tailwindcss/postcss postcss
+pnpm add @mgremy/ng-primitives @mgremy/styles
 ```
 
-Import Tailwind and the library CSS in the global stylesheet:
+The other dependencies (Angular CDK, ng-primitives, cva) are peer dependencies, installed by pnpm
+and npm. `@mgremy/styles` is listed because the application imports its CSS, and pnpm only lets an
+application import its own dependencies.
+
+Import the library CSS in the global stylesheet:
 
 ```css
-@import 'tailwindcss';
 @import '@mgremy/styles';
 ```
+
+It is plain CSS, already compiled: Tailwind is not needed. The library does not reset the browser
+styles: use the reset of your choice, or Tailwind (`@import 'tailwindcss';` before the library).
 
 Then use the directives on your own elements:
 
@@ -72,9 +77,9 @@ import { MgButton } from '@mgremy/ng-primitives/button';
 export class SaveButton {}
 ```
 
-The library classes are in the `components` layer: the classes of the application always win over
-them. The dark mode follows the `dark` class (set by the theme service of `@mgremy/core`), or the
-system preference.
+The library classes are in the `components` layer: the styles of the application, and the Tailwind
+utilities, always win over them. The dark mode follows the `dark` class (set by the theme service of
+`@mgremy/core`), or the system preference.
 
 ### Core
 
