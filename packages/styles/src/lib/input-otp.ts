@@ -55,7 +55,7 @@ export const inputOtpSlot = cva(
     variants: {
       variant: {
         default: [
-          'mg:border-neutral-200 mg:text-neutral-900 mg:dark:border-white/15 mg:dark:bg-white/5 mg:dark:text-neutral-100',
+          'mg:border-neutral-200 mg:bg-white mg:text-neutral-900 mg:dark:border-white/15 mg:dark:bg-neutral-900 mg:dark:text-neutral-100',
           'mg:data-active:border-neutral-400 mg:data-active:ring-neutral-400/50',
           'mg:data-caret:after:bg-neutral-900 mg:dark:data-caret:after:bg-neutral-100',
         ],

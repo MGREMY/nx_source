@@ -4,7 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 export const checkbox = cva(
   [
     'mg:group/checkbox mg:flex mg:shrink-0 mg:cursor-pointer mg:items-center mg:justify-center mg:rounded-[4px]',
-    'mg:border mg:border-neutral-200 mg:transition-colors mg:outline-none mg:dark:border-white/15 mg:dark:bg-white/5',
+    'mg:border mg:border-neutral-200 mg:bg-white mg:transition-colors mg:outline-none mg:dark:border-white/15 mg:dark:bg-neutral-900',
     'mg:focus-visible:ring-3 mg:data-disabled:opacity-50 mg:data-focus-visible:ring-3',
     'mg:not-data-pristine:data-invalid:border-red-500 mg:not-data-pristine:data-invalid:ring-red-500/20',
   ],

@@ -4,8 +4,8 @@ import { cva, type VariantProps } from 'class-variance-authority';
 export const combobox = cva(
   [
     'mg:group/combobox mg:inline-flex mg:h-8 mg:w-full mg:items-center mg:justify-between mg:gap-1.5 mg:rounded-lg',
-    'mg:border mg:bg-transparent mg:px-2.5 mg:text-sm mg:transition-colors mg:focus-within:ring-3',
-    'mg:border-neutral-200 mg:dark:border-white/15 mg:dark:bg-white/5',
+    'mg:border mg:bg-white mg:px-2.5 mg:text-sm mg:transition-colors mg:focus-within:ring-3',
+    'mg:border-neutral-200 mg:dark:border-white/15 mg:dark:bg-neutral-900',
     'mg:not-data-pristine:data-invalid:border-red-500 mg:not-data-pristine:data-invalid:ring-red-500/20',
   ],
   {

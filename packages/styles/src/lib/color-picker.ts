@@ -26,36 +26,39 @@ export const colorField = cva(
   [
     'mg:group/color-field mg:outline-none mg:focus-visible:ring-3 mg:focus-visible:ring-neutral-400/50 mg:data-focus-visible:ring-3',
     'mg:block mg:h-8 mg:w-full mg:px-2.5 mg:text-sm mg:data-focus-visible:ring-neutral-400/50',
-    'mg:rounded-lg mg:border mg:bg-transparent mg:transition-colors',
+    'mg:rounded-lg mg:border mg:bg-white mg:transition-colors',
   ],
   {
     variants: {
       variant: {
         default: [
-          'mg:border-neutral-200 mg:text-neutral-900 mg:dark:border-white/15 mg:dark:bg-white/5',
+          'mg:border-neutral-200 mg:text-neutral-900 mg:dark:border-white/15 mg:dark:bg-neutral-900',
           'mg:dark:text-neutral-100',
         ],
         primary: [
-          'mg:border-sky-500/40 mg:text-sky-700 mg:dark:bg-white/5',
+          'mg:border-sky-500/40 mg:text-sky-700 mg:dark:bg-neutral-900',
           'mg:dark:text-sky-300',
         ],
         accent: [
-          'mg:border-emerald-500/40 mg:dark:bg-white/5',
+          'mg:border-emerald-500/40 mg:dark:bg-neutral-900',
           'mg:text-emerald-700 mg:dark:text-emerald-300',
         ],
         info: [
-          'mg:border-blue-500/40 mg:text-blue-700 mg:dark:bg-white/5',
+          'mg:border-blue-500/40 mg:text-blue-700 mg:dark:bg-neutral-900',
           'mg:dark:text-blue-300',
         ],
         success: [
-          'mg:border-green-500/40 mg:dark:bg-white/5',
+          'mg:border-green-500/40 mg:dark:bg-neutral-900',
           'mg:text-green-700 mg:dark:text-green-300',
         ],
         warning: [
-          'mg:border-yellow-500/40 mg:dark:bg-white/5',
+          'mg:border-yellow-500/40 mg:dark:bg-neutral-900',
           'mg:text-yellow-700 mg:dark:text-yellow-300',
         ],
-        danger: ['mg:border-red-500/40 mg:text-red-700 mg:dark:bg-white/5', 'mg:dark:text-red-300'],
+        danger: [
+          'mg:border-red-500/40 mg:text-red-700 mg:dark:bg-neutral-900',
+          'mg:dark:text-red-300',
+        ],
       },
     },
   }

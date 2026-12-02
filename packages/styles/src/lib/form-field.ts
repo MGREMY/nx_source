@@ -45,7 +45,7 @@ export const error = cva(
 /** Recipe of `mgFormControl` */
 export const formControl = cva(
   [
-    'mg:group/form-control mg:block mg:h-8 mg:w-full mg:min-w-0 mg:rounded-lg mg:border mg:bg-transparent mg:px-2.5',
+    'mg:group/form-control mg:block mg:h-8 mg:w-full mg:min-w-0 mg:rounded-lg mg:border mg:bg-white mg:px-2.5',
     'mg:py-1 mg:text-sm mg:transition-colors mg:outline-none mg:placeholder:text-neutral-500',
     'mg:focus-visible:ring-3 mg:data-disabled:pointer-events-none mg:data-disabled:opacity-50 mg:data-focus:ring-3',
   ],
@@ -53,7 +53,7 @@ export const formControl = cva(
     variants: {
       variant: {
         default: [
-          'mg:border-neutral-200 mg:text-neutral-900 mg:dark:border-white/15 mg:dark:bg-white/5 mg:dark:text-neutral-100',
+          'mg:border-neutral-200 mg:text-neutral-900 mg:dark:border-white/15 mg:dark:bg-neutral-900 mg:dark:text-neutral-100',
           'mg:focus-visible:border-neutral-400 mg:focus-visible:ring-neutral-400/50',
           'mg:data-focus:border-neutral-400 mg:data-focus:ring-neutral-400/50',
           'mg:not-data-pristine:data-invalid:border-red-500 mg:not-data-pristine:data-invalid:ring-red-500/20',
@@ -81,7 +81,7 @@ export const inputGroup = cva(
     variants: {
       variant: {
         default: [
-          'mg:border-neutral-200 mg:dark:border-white/15 mg:dark:bg-white/5',
+          'mg:border-neutral-200 mg:bg-white mg:dark:border-white/15 mg:dark:bg-neutral-900',
           'mg:focus-within:border-neutral-400 mg:focus-within:ring-neutral-400/50',
           'mg:has-[[data-invalid]:not([data-pristine])]:border-red-500',
           'mg:has-[[data-invalid]:not([data-pristine])]:ring-red-500/20',
