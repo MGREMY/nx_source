@@ -41,6 +41,14 @@ const config = {
         parser: 'angular',
       },
     },
+    {
+      // Recipes: sort the classes in the strings given to cva, against the library theme (prefixed "mg")
+      files: 'packages/styles/src/lib/**/*.ts',
+      options: {
+        tailwindStylesheet: './packages/styles/src/styles.css',
+        tailwindFunctions: ['cva'],
+      },
+    },
   ],
 };
 
