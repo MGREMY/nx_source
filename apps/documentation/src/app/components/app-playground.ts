@@ -146,7 +146,7 @@ import { codeToHtml } from 'shiki';
 
       @if (code()) {
         <div
-          class="border-t border-black/10 text-sm *:m-0! *:rounded-none! *:p-4! dark:border-white/15"
+          class="border-t border-black/10 text-sm *:m-0! *:overflow-x-auto *:rounded-none! *:p-4! dark:border-white/15"
           [innerHTML]="code()"></div>
       }
     </div>
