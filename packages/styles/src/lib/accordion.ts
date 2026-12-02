@@ -30,6 +30,8 @@ export const accordionItem = cva(
     'mg:group/accordion-item mg:flex',
     'mg:data-[orientation=vertical]:flex-col mg:data-[orientation=horizontal]:flex-row',
     'mg:[&_:is(h1,h2,h3,h4,h5,h6)]:m-0',
+    // The open content of the last item would touch the border of the accordion
+    'mg:last:data-open:data-[orientation=vertical]:pb-4 mg:last:data-open:data-[orientation=horizontal]:pr-4',
   ],
   {
     variants: {
@@ -43,22 +45,20 @@ export const accordionItem = cva(
 /** Recipe of `mgAccordionTrigger`: the `ng-icon` it contains turns over when the item is open */
 export const accordionTrigger = cva(
   [
-    'mg:group/accordion-trigger mg:flex mg:items-center mg:justify-between mg:gap-2 mg:rounded-lg mg:text-start',
+    'mg:group/accordion-trigger mg:flex mg:items-center mg:justify-between mg:gap-2 mg:rounded-lg mg:text-start mg:px-3',
     'mg:text-sm mg:font-medium mg:transition-all mg:outline-none mg:hover:underline',
     'mg:focus-visible:ring-3 mg:data-focus-visible:ring-3 mg:data-disabled:pointer-events-none mg:data-disabled:opacity-50',
     'mg:[&_ng-icon]:shrink-0 mg:[&_ng-icon]:[--ng-icon__color:var(--mg-color-neutral-500)] mg:[&_ng-icon]:motion-safe:transition-transform',
     'mg:data-open:[&_ng-icon]:rotate-180',
-    'mg:data-[orientation=vertical]:h-10 mg:data-[orientation=vertical]:w-full mg:data-[orientation=vertical]:px-3',
-    'mg:data-[orientation=vertical]:not-group-last/accordion-item:border-b',
-    'mg:data-[orientation=horizontal]:h-full mg:data-[orientation=horizontal]:w-10 mg:data-[orientation=horizontal]:py-3',
+    'mg:data-[orientation=vertical]:h-10 mg:data-[orientation=vertical]:w-full',
+    'mg:data-[orientation=horizontal]:h-full mg:data-[orientation=horizontal]:w-10',
     'mg:data-[orientation=horizontal]:[writing-mode:sideways-lr] mg:data-[orientation=horizontal]:[text-orientation:sideways]',
-    'mg:data-[orientation=horizontal]:not-group-last/accordion-item:border-r',
   ],
   {
     variants: {
       variant: {
         default: [
-          'mg:border-neutral-200 mg:dark:border-white/10 mg:dark:[&_ng-icon]:[--ng-icon__color:var(--mg-color-neutral-400)]',
+          'mg:dark:[&_ng-icon]:[--ng-icon__color:var(--mg-color-neutral-400)]',
           'mg:focus-visible:ring-neutral-400/50 mg:data-focus-visible:ring-neutral-400/50',
         ],
       },
