@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 /** Recipe of `mgNavbar` */
 export const navbar = cva(
   [
-    'mg:group/navbar mg:mx-auto mg:flex mg:h-14 mg:max-w-[100vw] mg:flex-wrap mg:items-center mg:gap-6 mg:px-4 mg:text-sm',
+    'mg:group/navbar mg:mx-auto mg:flex mg:max-w-[100vw] mg:flex-wrap mg:items-center mg:gap-6 mg:p-4 mg:text-sm',
     'mg:border-b',
   ],
   {
@@ -37,7 +37,6 @@ export const navbarContent = cva(
     'mg:not-data-[mg-navbar-content-is-always-open]:max-md:data-[mg-navbar-content-enter]:rounded-lg',
     'mg:not-data-[mg-navbar-content-is-always-open]:max-md:data-[mg-navbar-content-enter]:animate-show',
     'mg:not-data-[mg-navbar-content-is-always-open]:max-md:data-[mg-navbar-content-enter]:[--mg-show-y:--spacing(-2)]',
-    'mg:not-data-[mg-navbar-content-is-always-open]:max-md:data-[mg-navbar-content-enter]:[--mg-show-scale:0.95]',
     'mg:not-data-[mg-navbar-content-is-always-open]:max-md:data-[mg-navbar-content-enter]:[&_ul]:flex',
     'mg:not-data-[mg-navbar-content-is-always-open]:max-md:data-[mg-navbar-content-enter]:[&_ul]:flex-col',
     'mg:not-data-[mg-navbar-content-is-always-open]:max-md:data-[mg-navbar-content-enter]:[&_ul]:gap-2',
@@ -45,10 +44,6 @@ export const navbarContent = cva(
     'mg:not-data-[mg-navbar-content-is-always-open]:max-md:data-[mg-navbar-content-enter]:[&_ul]:p-4',
     'mg:not-data-[mg-navbar-content-is-always-open]:max-md:data-[mg-navbar-content-enter]:[&_ul]:rounded-lg',
     'mg:not-data-[mg-navbar-content-is-always-open]:max-md:data-[mg-navbar-content-enter]:[&_ul]:font-medium',
-    'mg:not-data-[mg-navbar-content-is-always-open]:max-md:data-[mg-navbar-content-enter]:[&_ul]:shadow-md',
-    'mg:not-data-[mg-navbar-content-is-always-open]:max-md:data-[mg-navbar-content-enter]:[&_ul]:ring-1',
-    'mg:not-data-[mg-navbar-content-is-always-open]:max-md:data-[mg-navbar-content-enter]:[&_ul]:ring-black/10',
-    'mg:dark:not-data-[mg-navbar-content-is-always-open]:max-md:data-[mg-navbar-content-enter]:[&_ul]:ring-white/10',
     'mg:not-data-[mg-navbar-content-is-always-open]:max-md:data-[mg-navbar-content-exit]:hidden',
   ],
   {
