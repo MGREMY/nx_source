@@ -5,11 +5,11 @@
 
 ## Workflows
 
-| File                   | Trigger                               | What it does                                                                                                                                                                                           |
-| ---------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `pull_request.yml`     | Every pull request and push to `main` | Job `main`: format check, `lint:deps`, `nx sync`, `nx affected -t lint build`, `nx affected -t test --coverage`, uploads the `coverage` artifact. Job `codecov`: opt-in, calls `reusable_codecov.yml`. |
-| `reusable_codecov.yml` | `workflow_call`                       | Downloads the `coverage` artifact and uploads each Cobertura file with its own flag, authenticated with OIDC.                                                                                          |
-| `publish.yml`          | A pushed tag `v*.*.*`                 | `nx sync`, lint, test and build everything, then publishes every package to npm with provenance.                                                                                                       |
+| File                   | Trigger                               | What it does                                                                                                                                                                                                     |
+| ---------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pull_request.yml`     | Every pull request and push to `main` | Job `main`: format check, `lint:deps`, `nx sync`, `nx affected -t lint typecheck build`, `nx affected -t test --coverage`, uploads the `coverage` artifact. Job `codecov`: opt-in, calls `reusable_codecov.yml`. |
+| `reusable_codecov.yml` | `workflow_call`                       | Downloads the `coverage` artifact and uploads each Cobertura file with its own flag, authenticated with OIDC.                                                                                                    |
+| `publish.yml`          | A pushed tag `v*.*.*`                 | `nx sync`, lint, test and build everything, then publishes every package to npm with provenance.                                                                                                                 |
 
 `nrwl/nx-set-shas` gives the affected base: the base of the pull request, or on `main` the last
 commit with a successful run.

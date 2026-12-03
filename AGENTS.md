@@ -33,11 +33,11 @@ pnpm install
 pnpm exec nx sync
 ```
 
-Lint, test, build (one project with `nx run <project>:<target>`, the affected ones with
+Lint, typecheck, test, build (one project with `nx run <project>:<target>`, the affected ones with
 `nx affected -t ...`):
 
 ```bash
-pnpm exec nx run-many -t lint test build --all
+pnpm exec nx run-many -t lint typecheck test build --all
 pnpm exec nx run-many -t test --all --coverage
 pnpm run format:check
 pnpm run lint:deps

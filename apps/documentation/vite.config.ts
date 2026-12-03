@@ -45,13 +45,6 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       analog({
-        liveReload: true,
-        fileReplacements: [
-          {
-            replace: 'apps/documentation/src/environments/environment.ts',
-            with: `apps/documentation/src/environments/environment.${mode}.ts`,
-          },
-        ],
         content: {
           highlighter: 'shiki',
           shikiOptions: {
@@ -68,7 +61,16 @@ export default defineConfig(({ mode }) => {
           },
         },
       }),
-      angular(),
+      // Analog 3 reads these options from angular() only: analog() silently ignores them
+      angular({
+        liveReload: true,
+        fileReplacements: [
+          {
+            replace: 'apps/documentation/src/environments/environment.ts',
+            with: `apps/documentation/src/environments/environment.${mode}.ts`,
+          },
+        ],
+      }),
       sourceQueryPlugin(),
       nxReadySignal(),
     ],
