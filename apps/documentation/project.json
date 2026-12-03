@@ -44,6 +44,18 @@
           "buildTarget": "documentation:build:production"
         }
       }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "default",
+        "^production",
+        { "externalDependencies": ["@angular/compiler-cli", "typescript"] }
+      ],
+      "options": {
+        "command": "ngc -p apps/documentation/tsconfig.app.json --noEmit"
+      }
     }
   }
 }

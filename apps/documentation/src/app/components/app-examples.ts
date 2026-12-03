@@ -138,9 +138,9 @@ export class AppExamples {
     import: 'default',
     eager: false,
   });
-  private readonly _sources = import.meta.glob('../../examples/**/*.ts', {
+  private readonly _sources = import.meta.glob<string>('../../examples/**/*.ts', {
     import: 'default',
-    query: '?raw',
+    query: '?source',
     eager: false,
   });
 

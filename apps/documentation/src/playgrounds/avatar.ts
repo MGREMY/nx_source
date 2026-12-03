@@ -27,6 +27,6 @@ export const directive = 'MgAvatar';
   `,
 })
 export default class Avatar {
-  readonly _count = Array.from({ length: 5 }, (_, i) => i++);
+  readonly _count = Array.from({ length: 5 }, (_, i) => i);
   readonly variant = input<MgAvatarConfig['variant']>('default');
 }

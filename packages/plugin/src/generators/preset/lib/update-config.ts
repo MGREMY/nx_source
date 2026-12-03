@@ -81,7 +81,7 @@ export function updateConfig(tree: Tree, options: NormalizedOptions): GeneratorC
       prepare: 'husky',
     };
     packageJson['lint-staged'] = {
-      '*.{ts,html}': ['eslint --flag v10_config_lookup_from_file --fix', 'prettier --write --ignore-unknown'],
+      '*.{ts,html}': ['eslint --fix', 'prettier --write --ignore-unknown'],
       '!(*.ts|*.html)': 'prettier --write --ignore-unknown',
     };
     packageJson.packageManager = 'pnpm@11.15.1';
@@ -99,8 +99,10 @@ export function updateConfig(tree: Tree, options: NormalizedOptions): GeneratorC
       '@nx/eslint': NX_VERSION,
       '@nx/eslint-plugin': NX_VERSION,
       'angular-eslint': '^22.0.0',
-      eslint: '^9.8.0',
-      'typescript-eslint': '^8.40.0',
+      // ESLint 10 finds the config from each linted file: lint-staged, run at the root, applies the project configs
+      eslint: '^10.0.0',
+      // First release supporting ESLint 10
+      'typescript-eslint': '^8.56.0',
       '@commitlint/cli': '^20.4.3',
       '@commitlint/config-conventional': '^20.4.3',
       'dependency-cruiser': '^17.3.8',

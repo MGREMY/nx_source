@@ -12,7 +12,7 @@ export interface PlaygroundModule {
 const modules = import.meta.glob<PlaygroundModule>('../../playgrounds/*.ts');
 const sources = import.meta.glob<string>('../../playgrounds/*.ts', {
   import: 'default',
-  query: '?raw',
+  query: '?source',
 });
 
 const path = (name: string): string => `../../playgrounds/${name}.ts`;

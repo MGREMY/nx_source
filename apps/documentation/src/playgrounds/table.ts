@@ -42,7 +42,7 @@ export const directive = 'MgTable';
 export default class Table {
   readonly variant = input<MgTableConfig['variant']>('default');
 
-  data = Array.from({ length: 5 }, (_, i) => i++).map((x) => ({
+  data = Array.from({ length: 5 }, (_, i) => i).map((x) => ({
     name: `Product ${x}`,
     qty: x,
     price: x * x,

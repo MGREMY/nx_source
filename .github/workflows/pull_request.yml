@@ -57,7 +57,7 @@ jobs:
         uses: nrwl/nx-set-shas@v5
 
       - name: Lint & build the code
-        run: pnpm exec nx affected -t lint build
+        run: pnpm exec nx affected -t lint typecheck build
 
       # Coverage settings are in the vite.config.mts of each project; reports land in coverage/
       - name: Test the code
