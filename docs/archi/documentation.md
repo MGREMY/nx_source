@@ -125,8 +125,6 @@ asks for it (`sync.applyChanges`).
   `node_modules/.vite` and `apps/documentation/node_modules/.vite`, start it again.
 - After a change of the generator, run `pnpm exec nx reset` before `nx sync`: Nx keeps the previous
   plugin in its daemon.
-- A new page must be prerendered: the content folders are listed in `vite.config.ts`
-  (`prerender.routes`).
 - The headings rendered by a component (date picker label) are skipped by the anchors and "On this
   page" only inside `app-playground` and `app-example`.
 - The Markdown renderer of Analog does not escape inline code: `` `<html>` `` becomes a real element

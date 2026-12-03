@@ -14,10 +14,10 @@ import {
 import { provideNgIconsConfig } from '@ng-icons/core';
 
 import { provideContent, withMarkdownRenderer } from '@analogjs/content';
-import { withShikiHighlighter } from '@analogjs/content/shiki-highlighter';
-import { provideFileRouter, requestContextInterceptor } from '@analogjs/router';
+import { provideFileRouter } from '@analogjs/router';
+import { withContentRoutes } from '@analogjs/router/content';
 import { isPlatformBrowser } from '@angular/common';
-import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
+import { provideHttpClient } from '@angular/common/http';
 import {
   ApplicationConfig,
   inject,
@@ -35,9 +35,9 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(),
     provideClientHydration(),
     provideBrowserGlobalErrorListeners(),
-    provideHttpClient(withFetch(), withInterceptors([requestContextInterceptor])),
-    provideFileRouter(withComponentInputBinding()),
-    provideContent(withMarkdownRenderer(), withShikiHighlighter()),
+    provideHttpClient(),
+    provideFileRouter(withComponentInputBinding(), withContentRoutes()),
+    provideContent(withMarkdownRenderer()),
     provideNgIconsConfig({
       size: '16px',
     }),

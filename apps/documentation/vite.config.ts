@@ -1,6 +1,8 @@
 /// <reference types="vitest" />
 
-import analog, { PrerenderContentFile } from '@analogjs/platform';
+import analog from '@analogjs/platform';
+import angular from '@analogjs/vite-plugin-angular';
+import { nxReadySignal } from '@nx/vite/plugins/nx-ready-signal.plugin';
 import { defineConfig, Plugin } from 'vite';
 
 import { readFileSync } from 'fs';
@@ -43,8 +45,6 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       analog({
-        ssr: false,
-        static: true,
         liveReload: true,
         fileReplacements: [
           {
@@ -52,36 +52,6 @@ export default defineConfig(({ mode }) => {
             with: `apps/documentation/src/environments/environment.${mode}.ts`,
           },
         ],
-        prerender: {
-          routes: [
-            '/',
-            '/browse',
-            {
-              contentDir: 'src/content/browse',
-              transform: (file: PrerenderContentFile) => `/browse/${file.name}`,
-              staticData: true,
-            },
-            {
-              contentDir: 'src/content/documentation',
-              recursive: true,
-              transform: (file: PrerenderContentFile) => {
-                if (file.attributes['attrOnly']) {
-                  return false;
-                }
-
-                if (file.name === 'index') {
-                  return `/documentation/${file.relativePath}`;
-                }
-
-                return file.relativePath
-                  ? `/documentation/${file.relativePath}/${file.name}`
-                  : `/documentation/${file.relativePath}`;
-              },
-              staticData: true,
-            },
-          ],
-          discover: true,
-        },
         content: {
           highlighter: 'shiki',
           shikiOptions: {
@@ -98,7 +68,9 @@ export default defineConfig(({ mode }) => {
           },
         },
       }),
+      angular(),
       sourceQueryPlugin(),
+      nxReadySignal(),
     ],
     define: {
       'import.meta.vitest': mode !== 'production',

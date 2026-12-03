@@ -140,7 +140,7 @@ export class AppExamples {
   });
   private readonly _sources = import.meta.glob('../../examples/**/*.ts', {
     import: 'default',
-    query: '?raw',
+    query: '?source',
     eager: false,
   });
 

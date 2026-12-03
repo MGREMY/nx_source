@@ -71,5 +71,4 @@ Then create a workspace with `--registry=http://localhost:4873`
 
 `docker/documentation/` builds the image of the documentation site: it runs `nx sync` and the
 production build, then an unprivileged nginx (port 8080) serves `dist/apps/documentation/browser` as
-a single page application, with its security headers and the runtime configuration script. The
-prerendered pages (`dist/apps/documentation/analog/public`) are not used by the image.
+a single page application, with its security headers and the runtime configuration script.

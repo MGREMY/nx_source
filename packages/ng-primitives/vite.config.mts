@@ -4,10 +4,10 @@ import tsconfigPaths from 'vite-tsconfig-paths';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig(() => ({
-  root: __dirname,
+  root: import.meta.dirname,
   cacheDir: '../../node_modules/.vite/packages/ng-primitives',
   plugins: [
-    angular({ tsconfig: `${__dirname}/tsconfig.spec.json` }),
+    angular({ tsconfig: `${import.meta.dirname}/tsconfig.spec.json` }),
     tsconfigPaths({ root: '../..' }),
   ],
   test: {

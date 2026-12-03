@@ -81,7 +81,7 @@ export function updateConfig(tree: Tree, options: NormalizedOptions): GeneratorC
       prepare: 'husky',
     };
     packageJson['lint-staged'] = {
-      '*.{ts,html}': ['eslint --flag v10_config_lookup_from_file --fix', 'prettier --write --ignore-unknown'],
+      '*.{ts,html}': ['eslint --fix', 'prettier --write --ignore-unknown'],
       '!(*.ts|*.html)': 'prettier --write --ignore-unknown',
     };
     packageJson.packageManager = 'pnpm@11.15.1';

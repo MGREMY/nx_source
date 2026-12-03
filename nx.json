@@ -11,15 +11,6 @@
     "sharedGlobals": []
   },
   "targetDefaults": {
-    "@nx/eslint:lint": {
-      "cache": true,
-      "inputs": [
-        "default",
-        "^default",
-        "{workspaceRoot}/eslint.config.mjs",
-        "{workspaceRoot}/tools/eslint/**/*"
-      ]
-    },
     "@nx/angular:package": {
       "cache": true,
       "dependsOn": ["^build"],
@@ -29,10 +20,6 @@
       "cache": true,
       "dependsOn": ["^build"],
       "inputs": ["production", "^production"]
-    },
-    "@nx/vitest:test": {
-      "cache": true,
-      "inputs": ["default", "^production"]
     }
   },
   "plugins": [
@@ -90,5 +77,8 @@
   "neverConnectToCloud": true,
   "migrate": {
     "agentic": false
+  },
+  "affected": {
+    "legacy": true
   }
 }
